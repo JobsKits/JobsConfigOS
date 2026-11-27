@@ -72,7 +72,7 @@ initialize_catalog() {
     for item in git-lfs gh nushell rbenv node jenv fvm pnpm ruby python python@3.13 fastlane mysql hugo openjdk openjdk@17 yt-dlp ffmpeg go-task uv fzf lazygit dufs git-filter-repo; do
         add_component "brew.$item" "$item" 'Homebrew 开发工具；仅补装缺项并记录版本与依赖归属'
     done
-    for item in hammerspoon flutter trex vlc onlyoffice codex-app codex; do
+    for item in hammerspoon flutter trex iina onlyoffice codex-app codex; do
         add_component "cask.$item" "$item" 'Homebrew cask；安装器需要交互权限时返回失败并提示终端准备'
     done
     add_component git-lfs-config 'Git LFS 与传输配置' '保存原 Git 配置后初始化 LFS，反安装仅恢复未被后续修改的配置'
@@ -120,13 +120,21 @@ parse_arguments() {
             --stop-request-file) expect_stop=1 ;;
             --help|-h) ACTION=help ;;
             --*) print -u2 -r -- "未知参数：$arg"; return 2 ;;
-            *) [[ -n "${COMPONENT_NAMES[$arg]-}" ]] || { print -u2 -r -- "未知组件：$arg"; return 2; }
+            *) [[ -n "${COMPONENT_NAMES[$arg]-}" || "$arg" == cask.vlc ]] || { print -u2 -r -- "未知组件：$arg"; return 2; }
                (( ${SELECTED[(Ie)$arg]} )) || SELECTED+=("$arg") ;;
         esac
     done
     (( ! expect_location )) || { print -u2 -r -- '缺少 --brew-location 的值。'; return 2; }
     (( ! expect_stop )) || { print -u2 -r -- '缺少 --stop-request-file 的值。'; return 2; }
     [[ -n "$ACTION" ]] || ACTION=help
+    # 旧收据只用于明确点名的卸载。播放器不再进入安装清单。
+    if (( ${SELECTED[(Ie)cask.vlc]} )); then
+        if [[ "$ACTION" != uninstall ]] || ! read_receipt cask.vlc || [[ "${RECEIPT[kind]-}" != brew-cask ]]; then
+            print -u2 -r -- 'cask.vlc 仅支持凭既有收据明确卸载。'
+            return 2
+        fi
+        add_component cask.vlc 'VLC' '旧版受管组件'
+    fi
     if [[ "$ACTION" == install || "$ACTION" == uninstall ]]; then
         (( ${#SELECTED} > 0 )) || { print -u2 -r -- '没有选择组件，未执行。'; return 2; }
         (( APPROVED || DRY_RUN )) || { print -u2 -r -- '写操作需要显式 --yes，未执行。'; return 2; }
@@ -1346,7 +1354,13 @@ install_software_repo() {
 }
 
 env_backend() {
-    local candidate="$CONFIG_ROOT/🌍JobsMacEnvVarConfigs/【MacOS】环境管理后端.command/【MacOS】环境管理后端.command"
+    local environment_root="$CONFIG_ROOT/【MacOS】🌍JobsMacEnvVarConfigs"
+    local backend_entry='【MacOS】环境管理后端.command/【MacOS】环境管理后端.command'
+    local candidate="$environment_root/安装面板/$backend_entry"
+    # 源码在面板目录，App 的资源包保留平铺路径。
+    if [[ ! -e "$candidate" && ! -L "$candidate" ]]; then
+        candidate="$environment_root/$backend_entry"
+    fi
     [[ -f "$candidate" && ! -L "$candidate" ]] || { log_message "环境配置后端尚未备妥：$candidate"; return 1; }
     /bin/zsh "$candidate" "$@"
 }
@@ -1591,6 +1605,7 @@ show_help() {
     print -r -- '      【MacOS】环境管理后端.command --install <id...> --dry-run'
     print -r -- '安装缺失 Homebrew 还需明确 --brew-location user；system 请使用原终端入口。'
     print -r -- '组件 ID 从 --catalog 获取。空选、未知 ID、未确认不会执行；不自动请求 sudo。'
+    print -r -- '旧版 cask.vlc 可凭既有收据明确指定卸载。'
 }
 
 dispatch_action() {

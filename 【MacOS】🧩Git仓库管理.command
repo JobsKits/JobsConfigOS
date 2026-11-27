@@ -5,6 +5,6 @@ ENTRY_PATH="${0:A}"
 # 保留真实文本入口，整个仓库移动后仍可使用。
 main() {
     local repository="${ENTRY_PATH:h}"
-    /bin/zsh "${repository}/Git仓库管理/MacOS/launch.command" "$@"
+    /bin/zsh "${repository}/.Git仓库管理/MacOS/launch.command" "$@"
 }
 main "$@"

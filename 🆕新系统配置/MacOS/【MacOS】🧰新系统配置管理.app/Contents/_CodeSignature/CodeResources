@@ -6,7 +6,7 @@
 	<dict>
 		<key>Resources/BuildReceipt.plist</key>
 		<data>
-		dEyXQbywh9PWoIIseGyDgWV8qyo=
+		8nO2IhQ/khZHakRdDJaI7AXEODk=
 		</data>
 		<key>Resources/JobsEnvironmentManager.icns</key>
 		<data>
@@ -22,707 +22,707 @@
 		</data>
 		<key>Resources/Payload.sha256</key>
 		<data>
-		ivBhj43s0ehWtqMl6TU5aw24bhc=
+		4WXxc5anEIyP1j9APVP3AhaZ+f8=
 		</data>
 		<key>Resources/package/【MacOS】🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/README.md</key>
 		<data>
-		p3d10i9M2a8eNozbYzVFPsz+of8=
+		EK//p0hYyR9InfbmqId7xyhoaps=
 		</data>
 		<key>Resources/package/【MacOS】🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/【MacOS】环境管理后端.command/README.md</key>
 		<data>
-		Ocp97bC11eiwyjgggloH36csOzY=
+		0cxE07Viv8RFwYb/ho5TuS2tA/w=
 		</data>
 		<key>Resources/package/【MacOS】🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/【MacOS】环境管理后端.command/【MacOS】环境管理后端.command</key>
 		<data>
-		4UD/l2BWAjtHw/d0qGC219jVovM=
+		P18UfNWIDTG8YGWJhavzxyTXOrA=
 		</data>
 		<key>Resources/package/【MacOS】🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/【MacOS】🆕新系统配置.command</key>
 		<data>
-		6BWHDHYFg6aH1yzzkt/W+oVzLxQ=
+		FPgzfW5EOndL7LCOvReT33Mfltc=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/.bash_profile</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/.bash_profile</key>
 		<data>
 		wRomZLtr6BaBxWmTOpoUTPf5a9s=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/.bashrc</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/.bashrc</key>
 		<data>
 		vZCNQbpJY58MshJXfUwlQFW/Mpc=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/.zlogin</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/.zlogin</key>
 		<data>
 		kW9InK8Edv1FcOhwOD9Svp035rE=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/.zlogout</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/.zlogout</key>
 		<data>
 		kW9InK8Edv1FcOhwOD9Svp035rE=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/.zprofile</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/.zprofile</key>
 		<data>
 		jjefLkkguAaLi0fVuPxYb8l/fGc=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/.zshenv</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/.zshenv</key>
 		<data>
 		kW9InK8Edv1FcOhwOD9Svp035rE=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/.zshrc</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/.zshrc</key>
 		<data>
 		0quMdtMaYWzUY32378TI8N0LIPw=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/README.md</key>
 		<data>
 		gMDvv3VFSuVqZh/h5L+Z1+/dg+U=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/README.md</key>
 		<data>
-		Gl8kCivJ4SK5OMik8ICidWBpMD4=
+		oqH6rbsg/SW3Rh0pn+hxfjnnY1I=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/README.md</key>
 		<data>
 		c2HjnydfjJD+lKSmGa34jEtHFX8=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/README.md</key>
 		<data>
 		CmIhvN/B47TBn7uOb3MU49nrvl8=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/git</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/git</key>
 		<data>
 		9lDTvFrZjYvLdWzEhCPsROVe0pQ=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/README.md</key>
 		<data>
 		6zHW0kn9obH/jzAM6FhtpQCwTVw=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/【MacOS】git.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/【MacOS】git.zsh</key>
 		<data>
 		2v0T6A/CWmrOVE0U3nmg8SVCIdg=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/【MacOS】rollback.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/【MacOS】rollback.command/README.md</key>
 		<data>
 		hCtoETuiSgx5QpxyBGhy5x//POk=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/【MacOS】rollback.command/【MacOS】rollback.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/【MacOS】rollback.command/【MacOS】rollback.command</key>
 		<data>
-		6DMzdHfDC9WErI66uNe8Unh7238=
+		icwuVTuOTcwHqBZf0KzPM7Mv3hQ=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK命令适配.sh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK命令适配.sh/README.md</key>
 		<data>
 		zs/LHNpkuAv66GFellVSLn/dKOY=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK命令适配.sh/【MacOS】FlutterSDK命令适配.sh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK命令适配.sh/【MacOS】FlutterSDK命令适配.sh</key>
 		<data>
 		V8Hm2wrlu9EjYjZoKHKjLOPjOvA=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络入口.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络入口.zsh/README.md</key>
 		<data>
 		gwxD8putaj7QVsPTZQqjcgyfZ4E=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络入口.zsh/【MacOS】FlutterSDK网络入口.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络入口.zsh/【MacOS】FlutterSDK网络入口.zsh</key>
 		<data>
 		ZlhbEcA+s34HS66LHjvUalVjWfQ=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络选路.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络选路.zsh/README.md</key>
 		<data>
 		Cuf4INMZAbAK4YVb0dwj9OS5BPQ=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络选路.zsh/【MacOS】FlutterSDK网络选路.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络选路.zsh/【MacOS】FlutterSDK网络选路.zsh</key>
 		<data>
 		sc9GDWOSgGBvBIt8OCaPwQPaZeI=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】SDK获取重试.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】SDK获取重试.zsh/README.md</key>
 		<data>
 		U0x1m3H0QEAEuusk1ED3dlFxjHY=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】SDK获取重试.zsh/【MacOS】SDK获取重试.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】SDK获取重试.zsh/【MacOS】SDK获取重试.zsh</key>
 		<data>
 		g8+DXlL0rTBTKbPQJ+Aue+GMGx8=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_flutter_lib.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_flutter_lib.zsh/README.md</key>
 		<data>
 		8pGwSt9wO+xdbZVLoqUm71d9YMA=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_flutter_lib.zsh/【MacOS】jobs_flutter_lib.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_flutter_lib.zsh/【MacOS】jobs_flutter_lib.zsh</key>
 		<data>
-		+UqAQNfHGobCJVo/PmrVs72FKdg=
+		9Bz5kACqfgz96egdcwX79cNnWLs=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_path_lib.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_path_lib.zsh/README.md</key>
 		<data>
 		SHSKwS7zveM+MUH9O80HEgsNLqg=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_path_lib.zsh/【MacOS】jobs_path_lib.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_path_lib.zsh/【MacOS】jobs_path_lib.zsh</key>
 		<data>
 		oPyZaAN+l/2Dzw3T9t3RJxpfLbs=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_session_lib.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_session_lib.zsh/README.md</key>
 		<data>
 		G6LMDl4zph7v8UhFItlOiyKGGuc=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_session_lib.zsh/【MacOS】jobs_session_lib.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_session_lib.zsh/【MacOS】jobs_session_lib.zsh</key>
 		<data>
 		zi2Fv2wHCD0u/Xnkbe6Yado1N3k=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】a.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】a.command/README.md</key>
 		<data>
 		KnX7Io8wAdksRXqHleapQkKSZYs=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】a.command/【MacOS】a.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】a.command/【MacOS】a.command</key>
 		<data>
-		ydsqBmxaAFKqXZUmoth0Fy38eJU=
+		5oVgEZ3abPzfeDQ3tPzs5vq4TmI=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】apk.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】apk.command/README.md</key>
 		<data>
 		wzojk9xgMlUDds7YiyczesJd9+I=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】apk.command/【MacOS】apk.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】apk.command/【MacOS】apk.command</key>
 		<data>
-		/POZpbCEYAibQ0vzPpd9TgxJe+8=
+		SULkvVau6nEk4HWpQIqyACrcwaQ=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】b.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】b.command/README.md</key>
 		<data>
 		tEF/hmy6eMcUmvkFHMlbKaEAzjA=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】b.command/【MacOS】b.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】b.command/【MacOS】b.command</key>
 		<data>
-		C9kzXVAejpntTupKGru5Q+kbWLs=
+		sU2H4W+0av8Qd40WB3IGlz3Ux5I=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】buildCheck.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】buildCheck.command/README.md</key>
 		<data>
 		TMJCTrPWgdeZjf5w9hQZgyCIJsY=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】buildCheck.command/【MacOS】buildCheck.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】buildCheck.command/【MacOS】buildCheck.command</key>
 		<data>
-		8mhItV6VWjitHccT0yxUzEt1VWY=
+		5Hu1IvqAsgcz9I32xJtAY/HLTCM=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】c.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】c.command/README.md</key>
 		<data>
 		JNoeL+nHR/eob1MktAnRZuWSqJw=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】c.command/【MacOS】c.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】c.command/【MacOS】c.command</key>
 		<data>
-		+MpEXi3X3cXlIPWi4VIfVBR3lf8=
+		gEDj4/jLVQHVkXlPhF+tALNNzB4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】check.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】check.command/README.md</key>
 		<data>
 		snRP7yb0rYh/7eMp88AVfv6OYHA=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】check.command/【MacOS】check.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】check.command/【MacOS】check.command</key>
 		<data>
-		DoJ9BhIYDp6NcGu0ZBtXwnYydK8=
+		AYvvWFhZcerVmGLNBuEpr087lJA=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】check1.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】check1.command/README.md</key>
 		<data>
 		WQmAbysdxaQ84WO+X5Ze/yEymw8=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】check1.command/【MacOS】check1.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】check1.command/【MacOS】check1.command</key>
 		<data>
-		cYkcwsIePF2Wp1E7agitx4qRIHs=
+		H8hqAps+N2/FFP55b6ijBAti5Pk=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clean.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clean.command/README.md</key>
 		<data>
-		xmyLGG4PpCsO4NBQ0vtDzZwIdN8=
+		B7CzJmvtLXIrdztqLEztx3EEGFc=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clean.command/【MacOS】clean.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clean.command/【MacOS】clean.command</key>
 		<data>
-		ga9uY4D843K0PGQWG/C4Og0LTxU=
+		5vRqaTI3lUP24aRZLhkx2wNk76U=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/README.md</key>
 		<data>
 		4U9GoOELzUcXNhBT3iSYlZbwlsA=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/README.md</key>
 		<data>
 		6e1APlA5ufkx43tV/iRlIFx8Tug=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/background.js</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/background.js</key>
 		<data>
 		60DLbUD1mBhxUGkGg6ckMlW8VgU=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/clear.html</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/clear.html</key>
 		<data>
 		NxdbnyJjPiG9s8SUUDFKwQ+9wgQ=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/clear.js</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/clear.js</key>
 		<data>
 		R6y2r609L7sRBp3M80cIUI+zYq0=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/manifest.json</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/manifest.json</key>
 		<data>
 		AqCwK/Z0dQODQB/A3wZAKzrNjdU=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/【MacOS】clr.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/【MacOS】clr.command</key>
 		<data>
-		N7gcBkBmooLrtLE+WPpHJYONPsc=
+		OFgmj65d21DoQplocmjRT0vI1Z4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】code.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】code.command/README.md</key>
 		<data>
 		2IdvwxxyGmBflGzKCEhcWY/XhSg=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】code.command/【MacOS】code.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】code.command/【MacOS】code.command</key>
 		<data>
-		5WXHj08GRlQXGIzT+BNbFsy7FgE=
+		ty33qu24Fqlz+H4ICcqBpSIwQTY=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】codemap.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】codemap.command/README.md</key>
 		<data>
 		kwzcMfNX8bDfy7vUqMTl1UGAGk4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】codemap.command/【MacOS】codemap.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】codemap.command/【MacOS】codemap.command</key>
 		<data>
-		JSbGfrFSJueMUoXz0oxGL6iSEDQ=
+		4NmFmz2wgi+dBelG3Er7vD8gDi0=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】config.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】config.command/README.md</key>
 		<data>
 		gHUQCwtBb77lzCVxgOcVvYw122c=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】config.command/【MacOS】config.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】config.command/【MacOS】config.command</key>
 		<data>
-		ldzYbKL4IqWhe0Ijcmp95o0d9Uo=
+		M/6yRCWXVG/eJey8pvgkVT/f2UA=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】cor.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】cor.command/README.md</key>
 		<data>
 		aoorbs7GRrjkdNmUMYKqWyygqvg=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】cor.command/【MacOS】cor.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】cor.command/【MacOS】cor.command</key>
 		<data>
-		Qa96H5w7b3DD0mvLTNCyepilb6Q=
+		n0a5vvTcJ8F5wm31P1KOFBjKjbg=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】d.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】d.command/README.md</key>
 		<data>
 		UhtmeyZOaKqpm6GjcnWYb8j9Sh4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】d.command/【MacOS】d.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】d.command/【MacOS】d.command</key>
 		<data>
-		mTtK5i4BODT3LY1ggENHu+LJDWY=
+		u0+JQLKYlyx93xTWwFdbgz5Sx1o=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】decode.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】decode.command/README.md</key>
 		<data>
 		5vb7IskKZJGMWmv0QduQpHbJX8o=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】decode.command/【MacOS】decode.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】decode.command/【MacOS】decode.command</key>
 		<data>
-		1rV1EBNUXxi9E2D3/A2vNOlFwi8=
+		MxVLePsFH0ovHzcJYLnhBSrKYH4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】df.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】df.command/README.md</key>
 		<data>
 		bR+2ew43GkOcZyUFVGHh7Wb6/KM=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】df.command/【MacOS】df.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】df.command/【MacOS】df.command</key>
 		<data>
-		miXsGFihUJdIFrghflhrSYbaT1Q=
+		P325R/4Sx9Jx7Cnn4Exyglwc4gE=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】download.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】download.command/README.md</key>
 		<data>
 		7OhMbTCjMsQd95b67LA5iYtvYrg=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】download.command/【MacOS】download.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】download.command/【MacOS】download.command</key>
 		<data>
-		SaQT4C2R/4t3r6rqySWi5VOGsR0=
+		uPcI4u54QWHHqEEgM1Wf8FPibDs=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】dq.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】dq.command/README.md</key>
 		<data>
 		xCY1ZSEJmabdrZkpTmKQdq50X8s=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】dq.command/【MacOS】dq.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】dq.command/【MacOS】dq.command</key>
 		<data>
-		ReOD9T15ljis5Fi8PHRgEAjERVE=
+		2wIB1j+N9fQ/FyL+mN7JI5alRNA=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】entrypoints.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】entrypoints.command/README.md</key>
 		<data>
-		pP3crsABRUNWEqlktuUIQjBu9Pk=
+		CKjQ8jhJZxyDYJ4Bz1yFpWD5hK4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】entrypoints.command/【MacOS】entrypoints.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】entrypoints.command/【MacOS】entrypoints.command</key>
 		<data>
 		yk5te06UQm01FIBBDXqRAlp7ZB4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】fixfvm.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】fixfvm.command/README.md</key>
 		<data>
 		+twP8bckiwIluMYcX6r5f0Ti8PA=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】fixfvm.command/【MacOS】fixfvm.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】fixfvm.command/【MacOS】fixfvm.command</key>
 		<data>
-		xiZd6CdJC3cOtGZ8GYGxOz4SbJE=
+		tD5WfpQjY39pI0y6cpuzFlnCo+U=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】flat.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】flat.command/README.md</key>
 		<data>
 		wro1K1q4djEPUZLlFWpbRpmBtA0=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】flat.command/【MacOS】flat.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】flat.command/【MacOS】flat.command</key>
 		<data>
-		YOB074FrSk9Kmsgyi2YJhtB6b/s=
+		bkJpVjRXm+q/VJGytCtI83sD6/I=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】flutter_project.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】flutter_project.command/README.md</key>
 		<data>
 		oVWO0mrxhLiSg3aEZbhJLGcfLmQ=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】flutter_project.command/【MacOS】flutter_project.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】flutter_project.command/【MacOS】flutter_project.command</key>
 		<data>
 		pAdZaKJNHe5FAFSnDx2TXqIwFXU=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】frun.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】frun.command/README.md</key>
 		<data>
-		uvf00Xejksao0sN8uWZR8wEFS+4=
+		Yw8XPUrRzsNpsMQprAZ7zSw47xA=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】frun.command/【MacOS】frun.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】frun.command/【MacOS】frun.command</key>
 		<data>
 		XzRX2LUKTwVxyHHtT+tTIcZe9/E=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】gif.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】gif.command/README.md</key>
 		<data>
 		QvhA8o3HBMi7dZn3ShZyJnClpj4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】gif.command/【MacOS】gif.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】gif.command/【MacOS】gif.command</key>
 		<data>
-		CxWqJdOl+2u+Ty4YxgFQFgKtdFA=
+		zATeE6bq9y0EUFFgirSV0+rY8/s=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】i.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】i.command/README.md</key>
 		<data>
 		q+MY1erWWmwp0R4jFAT6XDyqCRk=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】i.command/【MacOS】i.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】i.command/【MacOS】i.command</key>
 		<data>
-		Jx15FxI4zcXbLgRfa3reHxx1AB4=
+		5azkXdFJFD4c8v0oT69i1V004S4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】install.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】install.command/README.md</key>
 		<data>
-		r2wieoo5Umn8HLVCrzV0N0TgJgM=
+		Hy+9OVhvgdQ74Wj69tVQnA1AvqU=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】install.command/【MacOS】install.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】install.command/【MacOS】install.command</key>
 		<data>
-		4eMHUPLRTcViZVM9n3IXTIRsVH4=
+		mAdtn8gQfNjBcjIZ/So34nROIe8=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】install_jdk17.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】install_jdk17.command/README.md</key>
 		<data>
 		Qyn4oQccHxER4oIuEY1XtjDmc3Q=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】install_jdk17.command/【MacOS】install_jdk17.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】install_jdk17.command/【MacOS】install_jdk17.command</key>
 		<data>
-		xb4gJ9DckQ+CTVJ7es4gB0WlEfI=
+		262lz95Igpc14p0ycR4lqXyJdEw=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】ipa.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】ipa.command/README.md</key>
 		<data>
 		hNk2OwqacJXYuD7C9S9yiT/vWys=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】ipa.command/【MacOS】ipa.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】ipa.command/【MacOS】ipa.command</key>
 		<data>
-		cTfmXfjtXsJaec2i/QqfegobZM8=
+		VrK2nKF9hWIEzNLERlWNz93ifI4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsAsyncDeadline/JobsAsyncDeadline.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsAsyncDeadline/JobsAsyncDeadline.swift</key>
 		<data>
 		aWuRHqeoDILJ6Vs+cHRkyn0EyCc=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsCountdownPanel/JobsCountdownPanel.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsCountdownPanel/JobsCountdownPanel.swift</key>
 		<data>
 		nfw0qs5Rj9SkshyOkq+pDIhTTtg=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsCountdownView/JobsCountdownView.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsCountdownView/JobsCountdownView.swift</key>
 		<data>
 		XEBGBZ7D1ZnNNV77qMybXDUZuO4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecorderCLI/JobsRecorderCLI.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecorderCLI/JobsRecorderCLI.swift</key>
 		<data>
 		DuPIcfHTOlQxXlB3ll6p2vfl45o=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecorderFailure/JobsRecorderFailure.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecorderFailure/JobsRecorderFailure.swift</key>
 		<data>
 		qDM9ssdlQCVnuWqU8JS9DltbiNQ=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecorderOptions/JobsRecorderOptions.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecorderOptions/JobsRecorderOptions.swift</key>
 		<data>
 		oAa72Q0gyuxDfg0pF5gJeSpzrng=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingCountdown/JobsRecordingCountdown.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingCountdown/JobsRecordingCountdown.swift</key>
 		<data>
 		GExS25+ms6BqV/Q6Jxf4J+i7CE0=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingDestination/JobsRecordingDestination.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingDestination/JobsRecordingDestination.swift</key>
 		<data>
 		JUe03+9wm/7Ls4xOC7bbHbKoCdc=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingLifetime/JobsRecordingLifetime.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingLifetime/JobsRecordingLifetime.swift</key>
 		<data>
 		qUbdq/UwVLTiWdtE0QqbwSxBZ+g=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingSession/JobsRecordingSession.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingSession/JobsRecordingSession.swift</key>
 		<data>
 		NIN0oMRmZvIvhgZM/RwJ2LTiKQ4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsWindowCatalog/JobsWindowCatalog.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsWindowCatalog/JobsWindowCatalog.swift</key>
 		<data>
 		a22T1AFNbhtzRG/7mn5PW+pbAMs=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsWindowToken/JobsWindowToken.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsWindowToken/JobsWindowToken.swift</key>
 		<data>
 		4zAOUii3HjW9Jal6f2pFqNU8Y3k=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/README.md</key>
 		<data>
 		uvpHXhj7/NmY8xVNP0ircTxC/ns=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/README.md</key>
 		<data>
-		WR3BCFGLMDiZxRdk0VHAfTjYUcE=
+		LOgMcpklgMckHe3E49d6ew2K3n4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/【MacOS】jrecord.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/【MacOS】jrecord.command</key>
 		<data>
-		SllX7k29mf86Aycc8LHWk3ftDgs=
+		/tsc0TXnCf5RAO6f5rvfGjWG8Bg=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】list.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】list.command/README.md</key>
 		<data>
-		fd+WxDcx7j1V9RjY0NfvWJIyRq8=
+		b8dBkXaQaF6jc9nf9ii4rcsa2zE=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】list.command/【MacOS】list.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】list.command/【MacOS】list.command</key>
 		<data>
-		TGUwgIu1rpMhlomYAo2+DxX9Wu0=
+		bi/SihxpUDVlqwvr9/evS0iuJHI=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】m5c.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】m5c.command/README.md</key>
 		<data>
 		Wop1bVH2Ofveuhr4dkQXOpiWUOo=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】m5c.command/【MacOS】m5c.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】m5c.command/【MacOS】m5c.command</key>
 		<data>
-		oquJ67hOZcWi6lWxohR/IIDQY2A=
+		jLPhvudllKJdiN1Mw60/QrFCup8=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】merge.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】merge.command/README.md</key>
 		<data>
 		4yBT/to0qqIXP1I4NDEBSQQj8Gc=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】merge.command/【MacOS】merge.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】merge.command/【MacOS】merge.command</key>
 		<data>
-		T7Ec58yJDudJsI+fCVriuHuBA0Q=
+		1bN/U8msDTkkWH1H7RThBg6k0NA=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】orc.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】orc.command/README.md</key>
 		<data>
 		2aNyVm/YJnxAY66M4agDMtcjTNs=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】orc.command/【MacOS】orc.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】orc.command/【MacOS】orc.command</key>
 		<data>
 		9+jPrcaYxJCIbEpiiJmJIwzMrgw=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】pods.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】pods.command/README.md</key>
 		<data>
 		LUqBEevAVpM0/Z2DoXJ6A4MuVc4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】pods.command/【MacOS】pods.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】pods.command/【MacOS】pods.command</key>
 		<data>
-		WDFZkTZkwJzDZa3gjw5fQbPq4wM=
+		zSdMKUh9MXsHAbs+MqQvMcvs0zI=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】rb.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】rb.command/README.md</key>
 		<data>
 		KzhEYnaXG18SAFF82qylYCeO05U=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】rb.command/【MacOS】rb.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】rb.command/【MacOS】rb.command</key>
 		<data>
-		5/lgUNbnddPpQFu9yidXtyUesHU=
+		xr1RHgbsbWsSwiw40f5f/XyvLfw=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】repair_gem_extensions.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】repair_gem_extensions.command/README.md</key>
 		<data>
 		aw+5if4Hc7nc0ab/fnNKZnMeg4M=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】repair_gem_extensions.command/【MacOS】repair_gem_extensions.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】repair_gem_extensions.command/【MacOS】repair_gem_extensions.command</key>
 		<data>
-		mV6XzyQNzZzDcx5tcOtGL0E9dKI=
+		WLz5jOyq2bdZSXoqxJOijV/1eXE=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】runtime_init.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】runtime_init.command/README.md</key>
 		<data>
 		82IyHb4JbygovOtnX19SOtai/k0=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】runtime_init.command/【MacOS】runtime_init.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】runtime_init.command/【MacOS】runtime_init.command</key>
 		<data>
 		CX3yFbqd8B+/X7z/XGNBxQO/Y90=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】save.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】save.command/README.md</key>
 		<data>
 		ZSAuivwsrt2hyH5DEmk7R8PN180=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】save.command/【MacOS】save.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】save.command/【MacOS】save.command</key>
 		<data>
-		Bu0xGyMyzhQ38/GQNf2B5gqOpnA=
+		pdU8BxwZQeGbWHog6GVyW8UcJ9g=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】shell.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】shell.command/README.md</key>
 		<data>
 		Jk+e0iC5ZVUh2CTaUdYv8po2IQw=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】shell.command/【MacOS】shell.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】shell.command/【MacOS】shell.command</key>
 		<data>
-		2Rg7XaeTM9P9Q7zatsx0G0o9I+0=
+		LOgTpJTn8zEjSf0SP5Vja6ynBg8=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】simios.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】simios.command/README.md</key>
 		<data>
 		oLH3BSeIzXOOh8utL/mq2a2D3Tw=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】simios.command/【MacOS】simios.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】simios.command/【MacOS】simios.command</key>
 		<data>
-		qYnmT8qoHEkuRfWdVzQlhQjASow=
+		PUgKVhD+qDDb3i/qQ529Wtfs2rQ=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】split.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】split.command/README.md</key>
 		<data>
 		hJAsGTEGiFHIYDTHh7zKIt6+Qck=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】split.command/【MacOS】split.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】split.command/【MacOS】split.command</key>
 		<data>
-		QLux3hvnM7eBSDqM/wFjHH2vRos=
+		PgD8JkwSU0FtW62KeIHrksTWvAA=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】to.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】to.command/README.md</key>
 		<data>
-		8B7E1xys2y/E0RK5+iK9YFVkwCA=
+		5JuGJPGnkfA88z132o+JOq6mMBw=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】to.command/【MacOS】to.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】to.command/【MacOS】to.command</key>
 		<data>
-		winhMggBiK6JlWWUvUhNffaHIkM=
+		CW3F9bsHWFm2kNpbNKFjm1H4SHI=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】trs.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】trs.command/README.md</key>
 		<data>
 		hSijinGniCUv0ZAUDxHrOeQBtsU=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】trs.command/【MacOS】trs.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】trs.command/【MacOS】trs.command</key>
 		<data>
-		w/mDRA49+UvZ9TJ24UTMt7Refgo=
+		JnnQRByf9h/NhxPRhcjPfUHKp7s=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】ts.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】ts.command/README.md</key>
 		<data>
 		TRoygveZlpoHk6QpGsxRDncf+As=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】ts.command/【MacOS】ts.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】ts.command/【MacOS】ts.command</key>
 		<data>
-		rwKUYxdwRTxjg4CzGxLNzJbMuK0=
+		BPUfyOkGv2K8j6WxvYWcUwcCK6Y=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】tts.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】tts.command/README.md</key>
 		<data>
-		wBNzbSHIa8zm6ySJ+V/tFMxIeu0=
+		+4Qindrdgjayy4WVoxnMrbn82eM=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】tts.command/【MacOS】tts.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】tts.command/【MacOS】tts.command</key>
 		<data>
-		5KDPJUbcSYFIUQ+I8HfNTFXSZGs=
+		xJZoLzhbRy5yZj7d/4BZ2nZxBbI=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/README.md</key>
 		<data>
-		E164wKvB294X6RhhiShToTpj+cA=
+		/98pGHOBmn4M7xctqeU2AVP1Vrk=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/【MacOS】update.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/【MacOS】update.command</key>
 		<data>
-		xI597deugXnK53WXnCoUnN4Co4Q=
+		dl1uTAru+cvwGntAmnB6RGB6Mao=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】x.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】x.command/README.md</key>
 		<data>
 		07mTkASgOD1KmDQvLsYv0HG48Q4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】x.command/【MacOS】x.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】x.command/【MacOS】x.command</key>
 		<data>
-		AAh3ScSsP7HTbjgZZdXuyvtJuHY=
+		ubXib2EZe+prvH0/YI5cuCfHbXo=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】zz.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】zz.command/README.md</key>
 		<data>
 		M7NRP2ft9u6ds3XUGUU5doFwBoY=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】zz.command/【MacOS】zz.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】zz.command/【MacOS】zz.command</key>
 		<data>
-		w17rZgbRljXA2Pw2JE2TqpQ6QWg=
+		ZRP0gf/L6uApQ1c+Ovbemu+hMpc=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.Tests.mjs/GlobalMarkdownToc.Tests.mjs</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.Tests.mjs/GlobalMarkdownToc.Tests.mjs</key>
 		<data>
 		TqmyglLpRyOmTKdg7OBNtLI17dQ=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.Tests.mjs/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.Tests.mjs/README.md</key>
 		<data>
 		y0dlYWcguBI7ky+gJEjgkNRruMI=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.mjs/GlobalMarkdownToc.mjs</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.mjs/GlobalMarkdownToc.mjs</key>
 		<data>
 		gw7mmTqsCrSVuYJrSMDYtVmSxsk=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.mjs/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.mjs/README.md</key>
 		<data>
 		kI56vhj5WJmxLOZFNqetcdHA7oI=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/MarkdownToc.mjs/MarkdownToc.mjs</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/MarkdownToc.mjs/MarkdownToc.mjs</key>
 		<data>
 		7VbJeMoIci5AyhwOkZgJAKE7UZg=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/MarkdownToc.mjs/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/MarkdownToc.mjs/README.md</key>
 		<data>
 		qRQbI3Det2IY7HO/UUOoNP0mRsI=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/README.md</key>
 		<data>
 		zHQxtpJ0mwVxnLfFRBcKPIlMyI4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/【MacOS】⚙️配置全局Markdown目录过滤器.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/【MacOS】⚙️配置全局Markdown目录过滤器.command</key>
 		<data>
-		/7wA2p/TH4uvjSbCfaXPsJU3dh8=
+		TgoDg0XFh7j1s8MzKgzsv0Mh3bA=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/sync_env.txt</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/sync_env.txt</key>
 		<data>
 		F+xk4cKga33YHw5TXLDWNRvtCHw=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/README.md</key>
 		<data>
 		GJrn4DsWCq9L4OyQPRt/lyW3SVw=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/aliases.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/aliases.zsh</key>
 		<data>
 		sKsJe96ij4Sghs47Ih4OYSf0fAI=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】git_behavior.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】git_behavior.zsh/README.md</key>
 		<data>
 		SybEzIob0VMhPy/yCcrdLg7QiEw=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】git_behavior.zsh/【MacOS】git_behavior.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】git_behavior.zsh/【MacOS】git_behavior.zsh</key>
 		<data>
 		c50HLTVKOUf9SaviSr0NqCm3Vq8=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】local.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】local.zsh/README.md</key>
 		<data>
 		zUw79znfY/SdfBW3Rl7whQw0njQ=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】local.zsh/【MacOS】local.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】local.zsh/【MacOS】local.zsh</key>
 		<data>
 		WhibjbIdH6UECxcahSGbgHiiF+k=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】path_drag_resolver.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】path_drag_resolver.zsh/README.md</key>
 		<data>
 		vTNgcrQzq3Sw6fGsNeKdS/7NB2A=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】path_drag_resolver.zsh/【MacOS】path_drag_resolver.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】path_drag_resolver.zsh/【MacOS】path_drag_resolver.zsh</key>
 		<data>
 		pytU/BmoUUsyYDkerJLbwNihIms=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】shell_behavior.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】shell_behavior.zsh/README.md</key>
 		<data>
 		EmzdTAC0x3i4LxVkdQ85jzJE+mw=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】shell_behavior.zsh/【MacOS】shell_behavior.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】shell_behavior.zsh/【MacOS】shell_behavior.zsh</key>
 		<data>
 		3yCNP/YuwW9NnxBy2XWgDztZhlQ=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/【MacOS】bootstrap.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/【MacOS】bootstrap.zsh/README.md</key>
 		<data>
 		n2pvm272e7OWV7dDRLGCtbuup48=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/【MacOS】bootstrap.zsh/【MacOS】bootstrap.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/【MacOS】bootstrap.zsh/【MacOS】bootstrap.zsh</key>
 		<data>
 		k/UR/oLKu59E4PA4UtLrh1IZtqc=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/【MacOS】env_methods.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/【MacOS】env_methods.zsh/README.md</key>
 		<data>
 		rMMCJamNO8OnNDiwZkWtiKZgvtw=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/【MacOS】env_methods.zsh/【MacOS】env_methods.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/【MacOS】env_methods.zsh/【MacOS】env_methods.zsh</key>
 		<data>
 		GOAy3FMwSCSZT/cUGL/UJMNMPd4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/【MacOS】user_mounts.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/【MacOS】user_mounts.zsh/README.md</key>
 		<data>
 		iysCjrUwtW0lRUVjseAobg7rAV4=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/【MacOS】user_mounts.zsh/【MacOS】user_mounts.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/【MacOS】user_mounts.zsh/【MacOS】user_mounts.zsh</key>
 		<data>
 		ME1QZMqM3oju2Mkmx4cZ+Cy7k6U=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/【MacOS】环境管理后端.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/【MacOS】环境管理后端.command/README.md</key>
 		<data>
-		DhxGkBUmbOWf1gFne0Uaru6aMbo=
+		OE4r+UjOTF4wq4oGLzN3yJ+EVRQ=
 		</data>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/【MacOS】环境管理后端.command/【MacOS】环境管理后端.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/【MacOS】环境管理后端.command/【MacOS】环境管理后端.command</key>
 		<data>
-		07F2tKtth6I/C+T1Uw2opMcZAM8=
+		nEvxfG0C6vF6G6mNCg8FaNWcheM=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -731,7 +731,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			F3Nh9TwLZX4qpDrf32VLPBcFMssg0TA4O34zmmraJpc=
+			bFRdFyhLMwNUdpRa0vQQf2pQlqYAAxVEGA4wI2tIX6E=
 			</data>
 		</dict>
 		<key>Resources/JobsEnvironmentManager.icns</key>
@@ -759,1232 +759,1232 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			aLipqJTA6tCwEaJ7cMCYcQ2YkeKEXQF7vsZB/jstRUs=
+			+U0RWD2Qpr2l5hIktXG9vLfcQU9Gr02By21aGuzhIis=
 			</data>
 		</dict>
 		<key>Resources/package/【MacOS】🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			0pDAliI3NZQeL6ZX4aC5HqlAd9RdV7nG93anTWEIrOQ=
+			heIB2ul54P4qnz+n97TZynUqP7W8rC1v+yrWTimHR6I=
 			</data>
 		</dict>
 		<key>Resources/package/【MacOS】🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/【MacOS】环境管理后端.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			WcE5dGVYIffrPbBNv24u6ZIjE7PMDEGQFI+G7LlFFOM=
+			oIyT2RrRu/JptUODfdpLyeofLRGSt5pffiafEyYYN6c=
 			</data>
 		</dict>
 		<key>Resources/package/【MacOS】🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/【MacOS】环境管理后端.command/【MacOS】环境管理后端.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			SOz0Ah+XL1m36vRfvw8WIG/9Bmc5D9hOOKLMkJAQNuY=
+			z2/PR1oEbuhmQKsdveox2AGfd/03sClfVaLc8mef78I=
 			</data>
 		</dict>
 		<key>Resources/package/【MacOS】🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/【MacOS】🆕新系统配置.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			BcbyCrCMMIjvZwfbV9tIaMZb8Q5UCg7YTzvQIe+Xjv8=
+			Bn2r2NPs4ELzuDWP7WpNqSrdK66Hfe/qLm099FE6CWc=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/.bash_profile</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/.bash_profile</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			kHnrdgpR5rK0Ix3XZi9EY/EebgaISW8fP0LeTzOX4l0=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/.bashrc</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/.bashrc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			HFXhni7utGBajtNs+LCTxO0l5NIo2H1KRau+dJn8sxk=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/.zlogin</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/.zlogin</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			DaTKHjvW35u7irWSRpZeoYPASm9vWIhNlMWZlcgoLHc=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/.zlogout</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/.zlogout</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			DaTKHjvW35u7irWSRpZeoYPASm9vWIhNlMWZlcgoLHc=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/.zprofile</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/.zprofile</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			lh0t2hu9pdtK+qu2KfXySyuK4JYe2bOWBQ8+KDtscg4=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/.zshenv</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/.zshenv</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			DaTKHjvW35u7irWSRpZeoYPASm9vWIhNlMWZlcgoLHc=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/.zshrc</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/.zshrc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			dOWk5al9AD3/A9B4OgJh5ExjDDlz3UswjzpavRnL2lE=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/Sys/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			UXwkLXbosrjuyQGbBc1fGMKSYig0J/GfN68KrTBMxS4=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			HdwHCh28swyYHGYXoBI6mluKSQCfHvD0fNUQpO6bE94=
+			rzu+28jVR8zJU/+ObOyOpWhbMcxR/WeD1uxrIEbBPiU=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			W4Zf4lghZwNtEGOmoyOj4km6z0z4GXUfq3S30eAKkqY=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			8aGeY4ISQVEvAUo+WPbnTO+EkU0DETtQI//qYsxP3qI=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/git</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/git</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			4QNFfiBKrVJS5b43RWwVXynkTpWFZ89p9W4LT9+c+qo=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			YaUgdgzr6gKRgH7m14SoU0yUSpjHNrPqEZk3L5pRGJY=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/【MacOS】git.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/【MacOS】git.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			jtwsIy4g3cpJHOvsq6tnJXOjgtKX/ytp21u/eYGXrsM=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/【MacOS】rollback.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/【MacOS】rollback.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			fRUD22RFTyqzfdXxYENF9Ytstfip/Hx7zxkzow56zhE=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/【MacOS】rollback.command/【MacOS】rollback.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/【MacOS】rollback.command/【MacOS】rollback.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			PrjgncLGQ6WTQfv8MSjxOzgZyXlm0pI6mWSSYPIIGp0=
+			WwPpHfCxLACbGCdIujAwX+r/r14zOlGzEnLI0A1btis=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK命令适配.sh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK命令适配.sh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			hNqbs0VOUzUo4UxCnY1VE8GGGO7e9MO7ycWpvxTCMns=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK命令适配.sh/【MacOS】FlutterSDK命令适配.sh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK命令适配.sh/【MacOS】FlutterSDK命令适配.sh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			UM2a87OOmGXDwyIBhkzMVx4gLFTrnZyqVKk/AMs/fJE=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络入口.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络入口.zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			7ak+xhRzN/Z8wGNHZlDtQVpS9Fvt/P54k0w4peT+bGE=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络入口.zsh/【MacOS】FlutterSDK网络入口.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络入口.zsh/【MacOS】FlutterSDK网络入口.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			TXQYn4SvmLd0V3E8704pBcWo4LoMSZ3OZp0fTQTgBps=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络选路.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络选路.zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			HK4a+I5SuV8JVlN1r1aLfe0nUm3Q2JugtYbYNtLZnXs=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络选路.zsh/【MacOS】FlutterSDK网络选路.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK网络选路.zsh/【MacOS】FlutterSDK网络选路.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			NdrQeJGlDVtUxHi7jOu+nyBCgOETiJEj7/tzgUmsw9k=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】SDK获取重试.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】SDK获取重试.zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			bGMhX7co6DL6hap/drq3TXJ0psPAP8bTCGI+iAUHuAU=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】SDK获取重试.zsh/【MacOS】SDK获取重试.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】SDK获取重试.zsh/【MacOS】SDK获取重试.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			gLd5E9OXYOwD3y8glf1Da0MQqfTNoymXMsmtEYGDjSw=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_flutter_lib.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_flutter_lib.zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			SL/yvtt+rIblR+EA43+13SSTNKK5CTsG3ySU4JLij4Y=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_flutter_lib.zsh/【MacOS】jobs_flutter_lib.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_flutter_lib.zsh/【MacOS】jobs_flutter_lib.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			xIrSXEAf+DRihQlCnPE5waSiVnZYyRkOLiQH7mc8JJ4=
+			WSn6jq/V7LQU0akL7WyMt3+fo6ia2m3oFaQpS0fwT3k=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_path_lib.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_path_lib.zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			Qbb+zZyBVypTDkRQBzfNp5Ua1E1/mm26R1cubUF3Ha0=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_path_lib.zsh/【MacOS】jobs_path_lib.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_path_lib.zsh/【MacOS】jobs_path_lib.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			kfbaZfOK/CnkL+lqV1HK19psB79TzN48Wfpk4I83LtM=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_session_lib.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_session_lib.zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			loQ0DscIY0gY8p1EFnRzAhzKSeonVzDTQ3U2XCj9q0k=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_session_lib.zsh/【MacOS】jobs_session_lib.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】jobs_session_lib.zsh/【MacOS】jobs_session_lib.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			W9mAmT0UyHno5WK5nuhm3RWI6CKFevxw583ep7A0kE0=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】a.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】a.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			PvVyB/G9vjbuINGGP6T+MQERB6JCSDJdpBMBblq5XL0=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】a.command/【MacOS】a.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】a.command/【MacOS】a.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			TNFq77jixFmMWc9WdTnQfMri3VQCKXf3kzBMYb8NbXQ=
+			yCYh7QY48QptYwOe+VBXDErNznlS5AU0mQmiRdv+5mA=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】apk.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】apk.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			FRw6MR/i+E+eaJIUMlv3B+aPWik5FdD8XRygenXdAXU=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】apk.command/【MacOS】apk.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】apk.command/【MacOS】apk.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			sclDd7H5H3mBWYa+GsbG5gN1IFjnLM+SLFTdN7THx+o=
+			a55F6Wu5l90Cysks3iAB7QApIWRujgnc/RooYxpQdfI=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】b.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】b.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			mnd9NPaxEUmn7KgPjheqGyZEJWO+hEuXYvwDAWIVTfI=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】b.command/【MacOS】b.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】b.command/【MacOS】b.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			AhjRHWe7vItDRNhw/XR4A4hiwrI1jeF75JbBGg+o4/Q=
+			n2YBJ2eRQeaKQPhqrnRVPR06WCbS1owCKyFLj77FTX8=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】buildCheck.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】buildCheck.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			R16GCMZbCgUOJGFlxVbAaPKjjoj2IKuGOUo6TqvD8k4=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】buildCheck.command/【MacOS】buildCheck.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】buildCheck.command/【MacOS】buildCheck.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			jtfclwme1tjcG/T0PjGvL1a7kwyz1KwcugcYF+dAh08=
+			SJ/IF2rG4ZbjH6cFD2Q44K3oZ8LgOZuDk0U3KJF1C2s=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】c.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】c.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			KCA/eex+6GqrlTWIJhM47NgcSgF5jYLKfxhFajVnrQI=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】c.command/【MacOS】c.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】c.command/【MacOS】c.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			DfcXZylIUsPa86cNF6mG0wYbnoy1Kd9FY4v9fwzPoc8=
+			7DFNDjXQdZefkG/fJHg2Hzk0TDGJGZiiQxOrLLAY8Go=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】check.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】check.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			wuOok6h4Nmu7P6G6ec7HsLe7gSMdm4h+Cy/HQq9/DiA=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】check.command/【MacOS】check.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】check.command/【MacOS】check.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			860ZR1pkDJIwLxZlbHapwf4G5kVids+6nP0xwCnOrVo=
+			Kh1v9mnmqXO1yAlVlNjZPE4XvkysvagReCevIttn49g=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】check1.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】check1.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			j8E10/KBuBTBeW31nWNVRjTArkWDJ9wjGy0AINRQBLs=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】check1.command/【MacOS】check1.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】check1.command/【MacOS】check1.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			AuwExuZwQ7CP0C2rSvSsCAoefmbB9bKCSVh0m7wYlwk=
+			VR6uQWBar7qouxkU/O3K8AmasvMPlWX7+/eXRiafqZU=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clean.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clean.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			UEmfbPixG+6S+qvaGEnh+yz5KzJ18nxufLjnKKrvNV4=
+			CjJE98LyuHe8jFRFy0nV7DF0DBIWrNE12M8jDvzaPsI=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clean.command/【MacOS】clean.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clean.command/【MacOS】clean.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			yrM7vFDBFvVBBHVX3US4dpwAeaS8LyF3fl3z2K2dMas=
+			gMxGFSeif1HEKEbQupPg0lailXEEavqJkZzTTr4g0dk=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			tRHJD3plPMnYEo6wLKQUfGQxN6AQbT9tM34rB+gOXHQ=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			o4HYMT75ILmu8Wq9koaA4CC6Zz2kswvLoyB/j5HzVMM=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/background.js</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/background.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			lKl4lyT/lWznHFvj38bR1fI8ilXEGMPC0qtReZiwYqc=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/clear.html</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/clear.html</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			XKQ0bnnVxM9Pbbd8No50OvbRrc/MvkP9zJUkfoTC8iM=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/clear.js</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/clear.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			naAOUSr6iZDXTmBRqw4fo+SrmbfeWrnxsB0djd0N5qI=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/manifest.json</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/chrome-extension/manifest.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			4qBZeY8B5dFlMejdHE6tEle+fN3dc/BOCnq79JROHJ4=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/【MacOS】clr.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】clr.command/【MacOS】clr.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			r2VneBkqiVMuWs2tiZA4oMX/K4QTnK7+wbXihEV+jeg=
+			TbjohS64qhPXeP8GXjXL1wFT4UNrRNGHYCSUfyaPdZI=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】code.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】code.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			Noo0EYBeU7nZDeGNKYHnXOTj31d8besdDO8cl8bq1LE=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】code.command/【MacOS】code.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】code.command/【MacOS】code.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			LpLAuovO6VRaw14SBu/2nRxb5fxBWbHSGSkOeLbpnYg=
+			7voWoQ5Au6zrTgtMOj+wAfS2CAGMj1ifvc/OQc1GxRM=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】codemap.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】codemap.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			boTbbGtfXrbEDCIKQlKyPH9L8mFb6wK/Hz5lfuk28Og=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】codemap.command/【MacOS】codemap.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】codemap.command/【MacOS】codemap.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			jOAuCkJeQ0gD7fxTmIdLYi1OZXnMXmpJYZtU3PmBQC8=
+			wKUii3T7eBADTWSCfB4BDby7GWQb6UYGvjfvIWn60Vc=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】config.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】config.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			stCYfiQ3EvyKXqfbjBRGKkkOr50UkbKczvUrb6Smn2I=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】config.command/【MacOS】config.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】config.command/【MacOS】config.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			fzNbrI+vtnzvN52/9Z/0nZ4NDlfoRgzFPKR9Qbv9wf0=
+			ZpG+BJXQHYrm1nc1kFR81RyMqpE0c+LUbwt4CL/WdsA=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】cor.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】cor.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			viNYOPu9VTN3uwy0I/bMYi2PmZgRkEn/15g/VxArBLk=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】cor.command/【MacOS】cor.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】cor.command/【MacOS】cor.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			g/7FzVUD61VvVuk4qEOCcF2/ifosTonmDPXXTAlM2lU=
+			5rwfbJ0GHfqVYjgSvUgmENzOSzQ2D/jqEZ3iiDn0zlw=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】d.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】d.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			0gJZCT9YLFzOjZpHgSTl6pYy0v196S9VsH3ww0kVP6Q=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】d.command/【MacOS】d.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】d.command/【MacOS】d.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ju56KDh6g3iiJPEvonDLuCIB4Z8ZB0uexhOweamCQmA=
+			grdZv/I/0y958tOB3+fXDxNgyLDg8kS6mnd98nW4xgs=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】decode.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】decode.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			9+xze3Q3z9+V78q2hVerCk0FBxL//r8RSVWm1gs2fGM=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】decode.command/【MacOS】decode.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】decode.command/【MacOS】decode.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			LphjA9+LjOtFCTflMLqBW4ffGfPfe/qgdzDZctSitx8=
+			J/kxwxCVEnQm4mFsTW4My4try1rCOIpXK/k6vHfw4+8=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】df.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】df.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			MZmwuqXkO5pa0PIQzcMRGSIWxc19sBrSrIsFa9t7RJQ=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】df.command/【MacOS】df.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】df.command/【MacOS】df.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vqq1akiKfV1GrNbj8uM4M1/I/ZMR+6ViFFdauw8zkdY=
+			zPJO9DNPGBruFqavIkWH3v0pj55orsDnHvj/hYQi+xc=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】download.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】download.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			g4BE+7LFbKJ+lgJRAQCvF797cGYGmBHi/yzv9V2meXw=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】download.command/【MacOS】download.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】download.command/【MacOS】download.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Kg9Sr352/A/IRLja+3eerM6bzmpH6llsh558ajaIz2A=
+			uLClXH3EaMOb5Xw6WzqJA/mSXB41HdSjj1GHqvDdnp8=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】dq.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】dq.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			AJ4Yjsoc2EEFR5a8xL3v/flqsPcGUo9cDbAJqJBZjcA=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】dq.command/【MacOS】dq.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】dq.command/【MacOS】dq.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			RBkAl/yBnDGjr3XGiPbcVtAnQA97wqhN3cp9By0jFvs=
+			XX6A48cnW3GlsvmonhYuI80ZSJNvT5/leOfHHSV32YY=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】entrypoints.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】entrypoints.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			/FqqS/4dfqtsJCfXdDi7Mx6qW01FamYIsTWuw9Bpq0g=
+			M9zolzMhZmVCfYhovK0dHpHC5x2ozY8A14SbMVFR2QQ=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】entrypoints.command/【MacOS】entrypoints.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】entrypoints.command/【MacOS】entrypoints.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			zDQ5YzL79jcVSKwbjRGPte0D18l6pgsO+PxJvKM2yZg=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】fixfvm.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】fixfvm.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			Vu1E/xyO4LQ+nEF0WNGDWbT09Q/H6sGjhbq7hO/pAiQ=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】fixfvm.command/【MacOS】fixfvm.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】fixfvm.command/【MacOS】fixfvm.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			+kZdMVZBqCB08QSK+vviPsHMMlEG8xeexsWEScrkJJg=
+			v+jd6hA3Jk/1IRAP4RlIJl2YJpKgrIMOqb6jXMq248U=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】flat.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】flat.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			AixoWO70vXy8qvwMUb6U95nWPPcjleptCmPWULpL2/o=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】flat.command/【MacOS】flat.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】flat.command/【MacOS】flat.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			q5NT9GMDAcHOphmsvsrQL06cVU8NDi9tyMZHXsSc8bE=
+			cPWJ1aC/zdtrUoxVPm32fB5UCxOJlc/QIP9rRwhXnYE=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】flutter_project.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】flutter_project.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			zDGzloasx/00ZlrJgmWbUK68njSH+SI8CNQ2f3fecbA=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】flutter_project.command/【MacOS】flutter_project.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】flutter_project.command/【MacOS】flutter_project.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			65z13b4NStjz6YzE8uB3rdbyiaMZeDylnIsRD4br8jQ=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】frun.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】frun.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ki/CmSAhAvsf2QqzXud4zFsRwqVguqueeYCPZg/CFkQ=
+			6DxOIs2R8f3aAQCq3Hwv79XPVUBqRqT8PZtYzwEtUTo=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】frun.command/【MacOS】frun.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】frun.command/【MacOS】frun.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			36oSJAmxtHVrS7ct6r3ZdAnq1PNGiSmIr8JPdfeD3lM=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】gif.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】gif.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			5/r/g93uvhkvtDqQgdv3RW5y20YLeFk7BpL9X+dx8lc=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】gif.command/【MacOS】gif.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】gif.command/【MacOS】gif.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			QhKK4elGSd/Ieeu7y2rjIuiYBLIxdJCLp82VbBtwuTY=
+			NljpbkCdebxaqAeSVX+PsbpfZGSiZJzRL55lAzSxNG0=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】i.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】i.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			FbZtyu7Qp4dg+NaTHl3jTwLeIwFTaBM+xBf1rL1a7zY=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】i.command/【MacOS】i.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】i.command/【MacOS】i.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			U+KBtJrC07AonQ9iNZD+E37ai6AaOObIS2y5AZZSycA=
+			kkYBaLX4vp9dOUCBD/qgFDd51q60YOFKY2jnY/FQnFM=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】install.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】install.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			zodxbOveu3q5i3ulvt08ocmRUzs+HbloWa84u051P4w=
+			Mg8/CQBs3K8Ha+NOb8CMJCfE8bLCAGo3aWZ7gTv5aMc=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】install.command/【MacOS】install.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】install.command/【MacOS】install.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ujkFPMfPEJFjdSgNdwftw5bwN+4VO2JK3slzzc1m7PA=
+			Om/Cfha22G7P4ckAlbOdOhmCN9MpNlKFWwVV9EK3DRg=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】install_jdk17.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】install_jdk17.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			kB5V1S/S9+r1GyzyfGnTfBRCo89cq3HSUtxjN1IcgtY=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】install_jdk17.command/【MacOS】install_jdk17.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】install_jdk17.command/【MacOS】install_jdk17.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			DI1wlgDArVK2TkXMuff42EN8VtZNbff67GfgISWQd3U=
+			5hKugNShFGti/uGQwhHLFpr7m+8Ar2qcVP60eERviWY=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】ipa.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】ipa.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			VrPQgkvjxWIZfZ/BM1xjJ3WJARNqy8d4doahmy3M5Bo=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】ipa.command/【MacOS】ipa.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】ipa.command/【MacOS】ipa.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			bwY/tzb1QlF7L+QJUFBuCxDCExbS4dnMuefRsq7YhNo=
+			SWBo5Zm1qoZMgHRjc3BCoIj/Dbq8SXbNFesVZatE6II=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsAsyncDeadline/JobsAsyncDeadline.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsAsyncDeadline/JobsAsyncDeadline.swift</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			yGuLwnC6OJsV8jFphwiDxd11nrP4MU3Yjb1A2+p/jLQ=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsCountdownPanel/JobsCountdownPanel.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsCountdownPanel/JobsCountdownPanel.swift</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			CIOQu1CGxUE6WRwXURGBSf2DuXCxKsR/nXxFWb1RU/E=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsCountdownView/JobsCountdownView.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsCountdownView/JobsCountdownView.swift</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			fHV6zfnrRBwSUdFlkSY9mkLu/d2075PQ8Dlwh8lNI9E=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecorderCLI/JobsRecorderCLI.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecorderCLI/JobsRecorderCLI.swift</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			nIBnluRt6mv6xBpjPTSeuWgMkY8EE1l7IwZHKM0g3CI=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecorderFailure/JobsRecorderFailure.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecorderFailure/JobsRecorderFailure.swift</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			UtgrvxVnL1iZNPcG4/EEtvCj2iLmkS7yrEBnbRJobII=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecorderOptions/JobsRecorderOptions.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecorderOptions/JobsRecorderOptions.swift</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			wmIjKumhxLpNVu81wJ6HqZBewKupacJHhUGWK/cPEP8=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingCountdown/JobsRecordingCountdown.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingCountdown/JobsRecordingCountdown.swift</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			PFViZkHXvu2vmMwf4FKtlDMJSFFv/miyLp48icRmoJw=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingDestination/JobsRecordingDestination.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingDestination/JobsRecordingDestination.swift</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			xf5PZtpGBqB5Vo/thM7vhU7pQKVGyJxJ38CghRRFMqU=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingLifetime/JobsRecordingLifetime.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingLifetime/JobsRecordingLifetime.swift</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			LlSFDUxCCPa0NOtaycp9ISgZKYS+O+bvo6X8lAc/fmQ=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingSession/JobsRecordingSession.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsRecordingSession/JobsRecordingSession.swift</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			lt2p0BZgPon+d/ip1o0yF7iuma5eCvo/e6olIY2TWEw=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsWindowCatalog/JobsWindowCatalog.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsWindowCatalog/JobsWindowCatalog.swift</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			NnLO5GvoW1bIGD8iF8To97G5XZly43LGvFnjssplGII=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsWindowToken/JobsWindowToken.swift</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/JobsWindowToken/JobsWindowToken.swift</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			0SVF7CMlE5MZDFzPS1bD5ioRSSrrC0dzuy01Mdiap6w=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/Core/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			W7wtWv9hZrhIuMhsl07Bw2thQH7UnmrDiTFcK76S5T8=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			AE/+khzWDEHBRw0qY26upYiZuBhMu10/4H49j+eiaWs=
+			Ds2obL0PJYoPIqjtpaaVRAF0xWKX8NnMV9Uj2ZMreUs=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/【MacOS】jrecord.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】jrecord.command/【MacOS】jrecord.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Kh+thynF4a8BS55LhQigs0qVj6jq9EcNayfxF4G58IM=
+			M9Z4Jiak6lxbjkDftMtTxby2/APbuE3SPRYiSn8RAJA=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】list.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】list.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			HUUv+T+KQxpmXsc5dDbWIVJmyZKr4kBsgtywl6wYvOM=
+			8qpPNs3gSYR3XIP3iqQevgrI06ApbmgWmxvqun8UKzA=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】list.command/【MacOS】list.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】list.command/【MacOS】list.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			V2JzwSCZOCUMzqnHN76wZivTa1IxUL9kEJbqnbMqk/I=
+			vvh103vLJFzsVqGecwYB9mRX4WfyaTjqDsdtCz31Rng=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】m5c.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】m5c.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			+hhcrkm+o6YaZhi/TQeo2HjG9Qc+d7aIdF1xWIH3UtA=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】m5c.command/【MacOS】m5c.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】m5c.command/【MacOS】m5c.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			iM0LL53s7mqYp0PX+rq6hQJoDY9QFYmw9318Pie7Z6k=
+			Tnot3c7Epk1fuvsU5YJxH0+/BLyCG76aL2hrA6zQPrg=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】merge.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】merge.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			0TZegOhPCjqjG0+6Sv3K1+4Eh5fA4W6PGMA4f37eWXw=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】merge.command/【MacOS】merge.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】merge.command/【MacOS】merge.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			mUtG2HvrIPDDmOQLwcebqCMme7fANpcsE+72iQf9EQI=
+			DSCKMk+IkXZdbwzLBKEgu942+xGdbOHd0IAZwuH1QTY=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】orc.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】orc.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			jwVG1FsEYAwwPZAQQR9yjpLunZeEt/yVb9AS5S3V7G4=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】orc.command/【MacOS】orc.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】orc.command/【MacOS】orc.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			1gTh60MFmCpPi4cPE1MxsI+OAHDHHg5NF96b+e1pUF0=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】pods.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】pods.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			t7MnlQOsDV3iUpjiHsrffoFB0oW9YicV/p0onlJ/Ozg=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】pods.command/【MacOS】pods.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】pods.command/【MacOS】pods.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			qbwhlSw91LIURt0O2O1j7qsssP0EazsPVpoBjDkaUuM=
+			qltJIBCnbvRebswK5D2nY0ZXmdj1o+Ae25w9Bik+auY=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】rb.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】rb.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			s83vHRSYGnGP8/2+ONOfC6zsJhV4Pka/d6cs4VIw+LI=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】rb.command/【MacOS】rb.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】rb.command/【MacOS】rb.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			1KfQ7gPAiYY2vUDn7UiHmfmqPf7SL4RunDWRMrD4NiU=
+			Z/BXd3+S7wCDCYrzj3OaTFG82rSh5sLbTBYgjbY0DcI=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】repair_gem_extensions.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】repair_gem_extensions.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			d2Hz5bGxS5b49nxlVvg9YjpGfIQ/0IncJvTXxziT/Hs=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】repair_gem_extensions.command/【MacOS】repair_gem_extensions.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】repair_gem_extensions.command/【MacOS】repair_gem_extensions.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			h4qhN20HDcTr87xtxDDPYnVQ0s4I7jB+AygIBSRZA2k=
+			r921ui3R58drfilK14CneSp8TID05goPeNR798ecat0=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】runtime_init.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】runtime_init.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			cLfqHs4veIdTd5zgZJkTi9E30q+5ibCK4sRA5LlvsA4=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】runtime_init.command/【MacOS】runtime_init.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】runtime_init.command/【MacOS】runtime_init.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			YdWlL5Zu7myskDXsncUB74y5Cf0Ou9jLL8UI4r0MSDg=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】save.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】save.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			pyy+8SHAKEeCuQ31fft8m5qmwVE1+mmMSNzXbrqwFKo=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】save.command/【MacOS】save.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】save.command/【MacOS】save.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			KDzM2q+LC+f0weQU8hmIOtBZFDVnGlZLmOTz+UCRIOA=
+			J0/x+bWLeN2xhQtDlGFMil+zNUFHOkOzx6DH/jh5T5U=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】shell.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】shell.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			n9q0QW37bO+x0YPQjm8+J5x6TUTWjnWNp2Y2LBD1u50=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】shell.command/【MacOS】shell.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】shell.command/【MacOS】shell.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			tqbB+LhZ36uj+rB0l2rJfOTNu97PN9dPCz1wuEw6ZHw=
+			qioz0++wJllizL5NdoWaQt4cBBT0EWdCdmmevrJKpRE=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】simios.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】simios.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			l7SuBaZlZjlK/TNR2F4sORwCK1LQhiqVSNzva8HNtg4=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】simios.command/【MacOS】simios.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】simios.command/【MacOS】simios.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			dFiBzHjsGCbUuKlHvpI39VPYlkF0WIKs9y2IBnkCeXI=
+			ruwcg9HFNpZICv7Q79bWgC1Mhmrkj2xtfsgz0usS1+M=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】split.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】split.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			0fRm+B61vmzTH7sZuK1QKXzLwcF9Xfn8pc3Va29p0OY=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】split.command/【MacOS】split.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】split.command/【MacOS】split.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			apqs+YCgv0PyjTgaKZxOY800nIL9ciylmieoAICjzAw=
+			phJw7MPFtuXhvvi3OJdGt2gpYuhDVlLxrH1XIOCqiIk=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】to.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】to.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			KZYc1r4aCrDgB6UnMHOOnPui1Eq3h6MFmjWp8aAyMLM=
+			svfQXU5rsZIdqGKW2wCTJGFlFnz4YkFmuL0fklho8Ss=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】to.command/【MacOS】to.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】to.command/【MacOS】to.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			GwQs8LQJ74EohFiTcT/2qE9jN81+YA+QImUFmpsC1IU=
+			P+3WXuGvk7iOAIRfd5tCLZCSt+MrIAkTGNQOemXFXNA=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】trs.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】trs.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			bauGUJryYTAL5TMGCoVqF1tLGSAtROFZ4V1REhlZrWw=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】trs.command/【MacOS】trs.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】trs.command/【MacOS】trs.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			X2VaWiQX1ioGOoKVM+zIh2BZjkh3pArbwk/lR9eanB8=
+			Bao2Ulpnp9RRWBv6igCBZesSbaveG0VV/OJWb09mM1k=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】ts.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】ts.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			kr1BIMc/F0WVxAc45Ygu6OzBJga+TAHHI2uW6atWVjA=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】ts.command/【MacOS】ts.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】ts.command/【MacOS】ts.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			e2BHRFrhYJePPABJReY8ZJpgcfYKJbTJcBtUsaiccSI=
+			5YzIU7bc5Y2vGFJ98Hs8zUm+vN96OKyeGfQlXzKiSa8=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】tts.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】tts.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			iucJo9UQzn3QLeF5C75MeeFRpGt6h6eoBL2lUfyPwrc=
+			AyeQZTDDY41Ary3OD9RuVzB2KMnfFHgoH+1enj0qWzU=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】tts.command/【MacOS】tts.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】tts.command/【MacOS】tts.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			WY2u/6coFsXCEB8YrSwt0g6eOvM/JS5EWVRn1jvotK4=
+			8NyfuJzl3LP/k0+3W3KPhxZABgTYuE0hdCydCIYP6wE=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			MT4sS61mD46H77Kj/BAz7QBsOZDaizILXIrwh9BGY0M=
+			ZD69nCmqwk82jZ0xl2iEhm7S1kHvpKTqE3fj25ybTjA=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/【MacOS】update.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/【MacOS】update.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			BHgLemguUg/cJZzUmlCMH1cwd6hvWKmkLpWzDo/85ic=
+			zdB16NQAvAW7ZYWmjNUGUnEAkL2xhldrDiVHGSLSpCc=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】x.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】x.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			9A3gFpzi82epY1Nu58Dou/xsWq9wdo8YXpNBzXuO2NA=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】x.command/【MacOS】x.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】x.command/【MacOS】x.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			whHjnn6eo513w2Izg5GYU4dXYaV9S+1lncB8jQ6gY0M=
+			JtLPk5bmadOQwIp+8AE68yfBzvAF+5i+dL3xcugJFK8=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】zz.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】zz.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			guI4co1vFVsD0KflzkKvAXAJa+fIqxBbzXmc3h1slKI=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】zz.command/【MacOS】zz.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】zz.command/【MacOS】zz.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			1lOoh9kfyNFNh2PKLt8W2Hhk3MZK5z7QnlVSZsY9Ybg=
+			R0JJhs0kkAyqaklp2b3YPZFAuh7GTobw6TdLCBDL7c4=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.Tests.mjs/GlobalMarkdownToc.Tests.mjs</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.Tests.mjs/GlobalMarkdownToc.Tests.mjs</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			O7cQKtYz3zU/kH99qQyB92hR2X9KTuF99lSxPDOzr2Y=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.Tests.mjs/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.Tests.mjs/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			As5L2N/K06jx7IkALmjysinjAwFEBfW4WdQ98+efKpI=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.mjs/GlobalMarkdownToc.mjs</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.mjs/GlobalMarkdownToc.mjs</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			wjGilqxQk03m7anQeQ6NvqhZnw5nD7C5swdUvxJZWaw=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.mjs/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/GlobalMarkdownToc.mjs/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			WQr63baWNrHz6uUWZQKEowr0ngBl2WQZQkDExGdxgFY=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/MarkdownToc.mjs/MarkdownToc.mjs</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/MarkdownToc.mjs/MarkdownToc.mjs</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			xNxOGw0xc5DEbBOpZf+FyYyuv5rIZwgKV0CcnMOzr5M=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/MarkdownToc.mjs/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/MarkdownToc.mjs/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			cJgQ+cwjDGBf5mHWBhd1ycTvIRvFSUuGm6C1aaMlpHQ=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			MvdUa58pAO0TgYLFXkf/PJOxfQbPBexpL/j+nU0Kpag=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/【MacOS】⚙️配置全局Markdown目录过滤器.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】⚙️配置全局Markdown目录过滤器.command/【MacOS】⚙️配置全局Markdown目录过滤器.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			xDJDMmttNUkLhhIgQbn5/aH7GC8CI/Hq8kHLO0ij1Vw=
+			JgMhjRJFLRtG/B8mHZbDMalUh8akTqeN+KmlxPyFs+A=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/sync_env.txt</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/sync_env.txt</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			u72jMTksKgEw19zHGeYyd/vGqEq36yQKxvfmt1sA5zY=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			Fea/c/Vj84SQyWBF4XKcW9/BzzM/NO+yabRKBvd7XUI=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/aliases.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/aliases.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			AXqFy1hhzhVUtC4kwKfPXuV51RIxATGNsQw4gGTrr1A=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】git_behavior.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】git_behavior.zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			6cJTdM8jyHHi1hlEUlITl6tzjPBXN91Jzrpb7aPQOZ8=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】git_behavior.zsh/【MacOS】git_behavior.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】git_behavior.zsh/【MacOS】git_behavior.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			sGxaEvXunmYyRhbwEwgAhlDDnYi+6O3cQhZj1z1sPsQ=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】local.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】local.zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			IS9xNlvYC+mJD5H7D6t9/M/tfzbIQ/savLh9qxuMIAw=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】local.zsh/【MacOS】local.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】local.zsh/【MacOS】local.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			VlkSz5XlCkyanNMLNPElMoyc3zpIpb5YfoS7kXC/zxM=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】path_drag_resolver.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】path_drag_resolver.zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			SVlIoda0PSFqeiBN6GbvAaY6/VwNNMfLiWo2o6s0AyU=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】path_drag_resolver.zsh/【MacOS】path_drag_resolver.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】path_drag_resolver.zsh/【MacOS】path_drag_resolver.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			zZ83i/zbEe9PG6ZHT6D2FJG7oDr605jh8sal/WoT7Zo=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】shell_behavior.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】shell_behavior.zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			xEKeV4XMdz8lcbifrYDLIeNMWopEA9j6bpvrYDGYyP8=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】shell_behavior.zsh/【MacOS】shell_behavior.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/custom/【MacOS】shell_behavior.zsh/【MacOS】shell_behavior.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			u7uFkLFb4bSDamTtXHdXO7Smeg7KceJNs38W9x6zwyw=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/【MacOS】bootstrap.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/【MacOS】bootstrap.zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			4rIG+uFejg2vBbMdHrsVX25p6QymurGjd6pAC2U2EEY=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/【MacOS】bootstrap.zsh/【MacOS】bootstrap.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/【MacOS】bootstrap.zsh/【MacOS】bootstrap.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			KbXImaN3/XGYtsG2vwtFdIuKunwbUW4npvEL+OaPVQ8=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/【MacOS】env_methods.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/【MacOS】env_methods.zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			bBCZRer/n4/Qd8Cgi+gdWO+5C+J481obd55UUZM3a54=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/【MacOS】env_methods.zsh/【MacOS】env_methods.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/【MacOS】env_methods.zsh/【MacOS】env_methods.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			B4mhJFJlhdASUhJOdLNsZCZFI/1oIE6L7zP4LOwHgKQ=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/【MacOS】user_mounts.zsh/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/【MacOS】user_mounts.zsh/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			IU84htQHsgTmc6qINKxPKgsGjU5YBuv5+lodJ92Z09I=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/zsh/【MacOS】user_mounts.zsh/【MacOS】user_mounts.zsh</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/zsh/【MacOS】user_mounts.zsh/【MacOS】user_mounts.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			7a5LKQ6djOMfu/L96lkD6ssncfUcZFjSk0bvn1bM8Yo=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/【MacOS】环境管理后端.command/README.md</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/【MacOS】环境管理后端.command/README.md</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4u9inErEy7cEKUzxzUYqHKfT3I2oOde2dbMeKPSNEQ4=
+			WfUCIsAa9sr6BYizFZPYoxioi49ptZMJUop1ti4Y/nE=
 			</data>
 		</dict>
-		<key>Resources/package/🌍JobsMacEnvVarConfigs/【MacOS】环境管理后端.command/【MacOS】环境管理后端.command</key>
+		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/【MacOS】环境管理后端.command/【MacOS】环境管理后端.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4WPXQ3/wgCcEB9rKG5vcE58NK7uxLR6BqNVa8Ty5wmU=
+			8dq5uYOyTz+rJKSI7rM4GZRNn82AEpcHwO7rz8NzRJY=
 			</data>
 		</dict>
 	</dict>

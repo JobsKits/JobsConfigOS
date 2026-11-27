@@ -42,7 +42,7 @@ python3 './PackageGuiDeliverables.py' --yes
 | 交付项 | 源码包 | 成品运行包 |
 | --- | --- | --- |
 | `MacOS-System` | MacOS/安装面板源码/翻译/构建器、图标、Mac原CLI后端及Xcode工程、环境子仓必需配置与脚本；保留完整 `JobsConfigOS/` 相对树 | 现成新系统管理 `.app`，含完整签名及随包资源 |
-| `MacOS-Environment` | 环境子仓安装面板、图标、scripts/zsh/Sys/管理后端/sync_env；若存在相应工程也纳入 | 现成环境配置管理 `.app` |
+| `MacOS-Environment` | 环境子仓 `安装面板/` 源码、构建器、管理后端与终端卸载入口，以及根目录的终端安装入口、图标和运行资源；若存在相应工程也纳入 | 从子仓 `安装面板/` 读取环境配置管理 `.app`，在成品 ZIP 根目录提供启动 |
 | `WindowsOS` | 整个WindowsOS源码、Launcher工程/锁文件、CLI、资源、Tests与README | 真实 `JobsSystemSetupManager.exe`及相邻`.exe.config`、构建回执、同平台GUI脚本/运行资源/CLI；排除Launcher工程及Tests |
 | 六套Unix | 各自平台源码与公共Tcl/Tk安装面板，含测试 | 同平台启动器/CLI和公共Tcl/Tk完整运行资源，排除Tests |
 
@@ -74,7 +74,7 @@ JobsConfigOS/🆕新系统配置/交付产物/GUI源码与成品/
 
 ## 三、<span id="verification">核验、过滤与失败处理</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-- Mac必须有 `BuildReceipt.plist`，其profile、当前Swift源SHA及真实构建时间必须匹配；`Payload.sha256` 逐文件核验，并要求覆盖完整资源集合；还将全部 `Resources/package/` 资源逐项映射到当前仓库源文件核对SHA。新系统App映射JobsConfigOS根，其中包内既有 `【MacOS】🆕新系统配置/` 精确映射到当前源树 `🆕新系统配置/`；环境App映射环境子仓根。该映射仍逐文件核对摘要，不回退到旧目录；当前源文件缺失或内容变化而App未刷新时拒绝归档，避免新源码包与旧后端产品混装。在Mac打包时另调用只读 `codesign --verify --deep --strict`；没有回执不能只凭App存在就放行。
+- Mac必须有 `BuildReceipt.plist`，其profile、当前Swift源SHA及真实构建时间必须匹配；`Payload.sha256` 逐文件核验，并要求覆盖完整资源集合。新系统 App 的 `package/【MacOS】🆕新系统配置/` 映射到当前源树 `🆕新系统配置/`，两套 App 中平铺的环境后端都映射到环境子仓的 `安装面板/【MacOS】环境管理后端.command/`。旧版子模块只有根目录后端时，以该版本实际提供的源码位置为准。当前源文件缺失或摘要与 App 不一致时拒绝归档。在 Mac 打包时另调用只读 `codesign --verify --deep --strict`。
 - Windows必须是实际存在、具备MZ/PE头及已知机器类型的EXE。还必须存在`LauncherBuildReceipt.json`，逐项核对其中5份工程/源码/锁文件，以及EXE与config的SHA和产物大小；真实构建时间、工具链和`nativeWindowsRun`原文写入交付manifest。格式或托管构建检查不冒充Windows运行验收。Launcher工程和完整PowerShell实现留在源码包中，成品包保留原相对结构。
 - 每个ZIP写入后执行CRC及逐文件SHA读回；记录当前源码/产品快照，在本套完成及九套最终发布前重新对账。任何文件、清单或权限变化均停止整轮发布，避免源码与产物混用不同版本。
 - 跳过 `.git`、依赖目录、构建/测试缓存、运行日志、备份和用户运行状态；源码保留Tests。仅对Launcher下的 `bin/obj` 排除编译缓存，不全局排除业务 `bin/`。不会跟随目录链接，树内安全相对链接以链接保存，绝对或逃出输入树的链接拒绝。

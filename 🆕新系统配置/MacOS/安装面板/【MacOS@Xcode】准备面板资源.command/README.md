@@ -29,7 +29,7 @@
 
 ## 二、<span id="payload">资源与影响范围</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-- 将新系统组件后端和环境子模块必需的脚本、Shell配置按原布局放入 `Contents/Resources/package/`，保留真实运行权限；排除Git、依赖、测试和已有App产物。
+- 将新系统组件后端和环境子模块必需的脚本、Shell 配置放入 `Contents/Resources/package/`。环境后端从子模块 `安装面板/` 读取并在包内平铺，兼容旧子模块的根目录后端；保留运行权限，排除 Git、依赖、测试和已有 App 产物。
 - 从仓库既有 `icon.png` 生成ICNS，复制十语翻译并生成当前profile的 `PanelConfiguration.json`。
 - 以当前Swift源码SHA-256写入 `BuildReceipt.plist`；`Payload.sha256`记录并核验本阶段全部资源。Xcode的Info.plist与签名仍由原生target管理。
 - 临时App仅在本次 `TARGET_TEMP_DIR` 中创建，完成后替换本次构建产物的明确资源项，清理只涉及本轮精确临时目录。阶段失败使Xcode构建失败；不据此把不完整产物标为可发布。

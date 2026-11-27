@@ -8,11 +8,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-这个 [**zsh**](https://zsh.sourceforge.io/) 入口为图形管理面板和[终端反安装入口](../../../../【MacOS】↩️卸载新系统配置.command/README.md)提供同一套组件清单、计划、受管安装与卸载。普通使用打开仓库根目录的管理 App；这个入口适合明确传参的自动化调用。
+这个 [**zsh**](https://zsh.sourceforge.io/) 入口为图形管理面板和[终端反安装入口](../../【MacOS】↩️卸载新系统配置.command/README.md)提供同一套组件清单、计划、受管安装与卸载。普通使用打开 MacOS 目录的[管理 App](../../【MacOS】🧰新系统配置管理.app)，源码与构建入口见[安装面板说明](../../安装面板/README.md)；这个入口适合明确传参的自动化调用。
 
 ## 一、<span id="components">组件与边界</span>
 
 基础清单有 42 项：4 项基础环境、24 项 [**Homebrew**](https://brew.sh/) formula、7 项 cask、Git LFS 配置、CodeGraph、quicktype、CocoaPods、REA、Jobs 环境配置和 Jobs 软件仓。python 与 python3 指向同一 formula，面板合为一项；go-task/tap/go-task 使用稳定 ID brew.go-task。所选任务自动新装的依赖会以 dependency.公式名 动态加入清单，因而实际总数可以增加；这些依赖支持从面板单独选择反安装。
+
+视频播放器是 [**IINA**](https://iina.io/download/)，组件 ID 为 `cask.iina`。
 
 | 类型 | 安装行为 | 反安装行为 |
 | --- | --- | --- |
@@ -53,7 +55,7 @@
 
     zsh ./【MacOS】环境管理后端.command --uninstall rea quicktype --yes
 
-组件选择只接受清单内 ID；空选、未知参数、输入结束、未传 --yes 均不写入。安装按清单依赖顺序执行，反安装逆序执行。单项失败后继续其它明确选择的组件，批次最终返回 1；参数错误返回 2。后端不等待终端输入，也不自动请求 sudo；管理员权限、系统协议和必须的图形确认交给原终端或系统界面准备。
+组件选择使用清单内 ID。旧版受管 VLC 的收据仍可通过 `--uninstall cask.vlc` 明确撤回，先加 `--dry-run` 查看计划，确认后使用 `--yes`。空选、未知参数、输入结束、未传 --yes 均不写入。安装按清单依赖顺序执行，反安装逆序执行。单项失败后继续其它明确选择的组件，批次最终返回 1；参数错误返回 2。后端不等待终端输入，也不自动请求 sudo；管理员权限、系统协议和必须的图形确认交给原终端或系统界面准备。
 
 每项开始和结束输出 JOBS_MANAGER_EVENT、组件 ID、running/success/failed/skipped、消息，共四列 TSV。--catalog 不输出事件；计划事件使用 planned 消息，不能据此写成已安装。嵌套 Jobs 环境后端的事件也会出现在日志中，面板只按本轮所选顶级 ID 统计。
 

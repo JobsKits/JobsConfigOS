@@ -517,19 +517,62 @@ proc ::ui::quit {} {
     if {$::manager::logChannel ne ""} { close $::manager::logChannel }
     destroy .
 }
+# 恢复原窗口并保留现有关闭确认与当前任务。
+proc ::ui::restoreWindow {} {
+    if {[wm state .] in {withdrawn iconic}} { wm deiconify . }
+    raise .
+    if {[winfo exists .close]} { raise .close }
+}
+# 通过 X11 专用选区接收固定的唤醒动作。
+proc ::ui::receiveActivation {offset maxChars} {
+    if {$offset == 0} { after idle ::ui::restoreWindow }
+    return [string range ready $offset [expr {$offset + $maxChars - 1}]]
+}
+# X 服务器原子分配唯一名称，关闭连接后下一次注册即可回收。
+proc ::ui::claimInstance {platform} {
+    if {[tk windowingsystem] ne "x11"} {
+        error "The $platform manager requires an X11 or XWayland desktop."
+    }
+    set uid [exec id -u]
+    set name "org.jobskits.NewSystemSetup.${platform}.u${uid}"
+    set activation "${name}.Activate"
+    set deadline [expr {[clock clicks -milliseconds] + 1000}]
+    while {1} {
+        if {[tk appname $name] eq $name} {
+            selection handle -selection $activation . ::ui::receiveActivation
+            selection own -selection $activation .
+            return 1
+        }
+        if {![catch {selection get -selection $activation -type STRING} reply] && $reply eq "ready"} {
+            return 0
+        }
+        if {[clock clicks -milliseconds] >= $deadline} {
+            error "The $platform manager is already running, but its window could not be activated: $reply"
+        }
+        after 50
+    }
+}
 # 核验运行时和资源，再建立界面并只读加载目录。
 proc main {args} {
     if {[llength $args] != 1} { puts stderr "Usage: wish UnixManager.tcl <platform>"; exit 2 }
     package require Tk
+    wm withdraw .
     if {[package vcompare [package present Tcl] 8.6] < 0 || [package vcompare [package present Tk] 8.6] < 0} {
         puts stderr "Tcl/Tk 8.6 or later is required"
         exit 2
     }
-    if {[catch {::manager::initialize [lindex $args 0]} message]} {
+    set platform [lindex $args 0]
+    if {[catch {::ui::claimInstance $platform} ownsInstance]} {
+        puts stderr $ownsInstance
+        exit 1
+    }
+    if {!$ownsInstance} { exit 0 }
+    if {[catch {::manager::initialize $platform} message]} {
         tk_messageBox -icon error -message $message
         exit 1
     }
     ::ui::build
+    wm deiconify .
     after idle ::ui::reload
 }
 if {[file normalize [info script]] eq [file normalize $argv0]} { main {*}$argv }

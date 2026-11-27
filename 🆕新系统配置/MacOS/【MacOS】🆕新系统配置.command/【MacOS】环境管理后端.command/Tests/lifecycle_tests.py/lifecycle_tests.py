@@ -417,6 +417,44 @@ def test_brew_modified(fixture: Fixture) -> None:
     assert target.exists()
 
 
+def test_iina_and_legacy_vlc_receipt(fixture: Fixture) -> None:
+    # 模拟旧版受管安装，再用当前入口验证原有收据可明确撤回。
+    current_backend = fixture.backend
+    previous_backend = current_backend.with_name("previous-backend.zsh")
+    before_legacy_guard, guard_start, rest = current_backend.read_text().partition(
+        "    # 旧收据只用于明确点名的卸载。播放器不再进入安装清单。\n"
+    )
+    _, guard_end, after_legacy_guard = rest.partition('    if [[ "$ACTION" == install || "$ACTION" == uninstall ]]; then\n')
+    assert guard_start and guard_end
+    previous_backend.write_text(
+        before_legacy_guard.replace("trex iina onlyoffice", "trex vlc onlyoffice")
+        + guard_end
+        + after_legacy_guard
+    )
+    try:
+        fixture.backend = previous_backend
+        fixture.run("--install", "cask.vlc", "--yes")
+    finally:
+        fixture.backend = current_backend
+
+    rows = fixture.run("--catalog").stdout.splitlines()
+    assert any(row.startswith("cask.iina\t") for row in rows)
+    assert not any(row.startswith("cask.vlc\t") for row in rows)
+    assert fixture.run("--install", "cask.vlc", "--yes", success=False).returncode == 2
+    fixture.run("--install", "cask.iina", "--yes")
+    receipt = fixture.state / "receipts/cask.vlc.tsv"
+    original = receipt.read_bytes()
+    assert "cask.vlc\tsuccess\tplanned" in fixture.run("--uninstall", "cask.vlc", "--dry-run").stdout
+    assert receipt.read_bytes() == original
+    fixture.run("--uninstall", "cask.vlc", "--yes")
+    assert not receipt.exists()
+    assert (fixture.root / "brew/Caskroom/iina/1.0.0/data").exists()
+    assert fixture.run("--uninstall", "cask.vlc", "--yes", success=False).returncode == 2
+    assert (fixture.root / "brew.calls").read_text().splitlines() == [
+        "install --cask vlc", "install --cask iina", "uninstall --cask vlc",
+    ]
+
+
 def test_symlink_and_lock(fixture: Fixture) -> None:
     fixture.state.mkdir(parents=True)
     fixture.state.joinpath("transaction.lock").mkdir()
@@ -466,11 +504,16 @@ def test_env_all_dispatch(fixture: Fixture) -> None:
     local_backend = fixture.root / "🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/【MacOS】环境管理后端.command/【MacOS】环境管理后端.command"
     local_backend.parent.mkdir(parents=True)
     local_backend.write_text(source)
-    env_backend = fixture.root / "🌍JobsMacEnvVarConfigs/【MacOS】环境管理后端.command/【MacOS】环境管理后端.command"
+    env_root = fixture.root / "【MacOS】🌍JobsMacEnvVarConfigs"
+    backend_entry = "【MacOS】环境管理后端.command/【MacOS】环境管理后端.command"
+    env_backend = env_root / "安装面板" / backend_entry
     env_backend.parent.mkdir(parents=True)
     env_backend.write_text(
         '#!/bin/zsh\nprintf "%s\\n" "$*" >> "$TEST_ROOT/env.calls"\nexit "${TEST_ENV_EXIT:-0}"\n'
     )
+    bundled_backend = env_root / backend_entry
+    bundled_backend.parent.mkdir()
+    bundled_backend.write_text("#!/bin/zsh\nexit 42\n")
     fixture.backend = local_backend
     fixture.run("--install", "jobs-env", "--yes")
     fixture.run("--uninstall", "jobs-env", "--yes")
@@ -479,6 +522,10 @@ def test_env_all_dispatch(fixture: Fixture) -> None:
     assert "JOBS_MANAGER_EVENT\tjobs-env\tfailed\texit=3" in result.stdout
     calls = fixture.root.joinpath("env.calls").read_text().splitlines()
     assert calls == ["--install all --yes", "--uninstall all --yes", "--uninstall all --yes"]
+    env_backend.rename(bundled_backend)
+    del fixture.env["TEST_ENV_EXIT"]
+    fixture.run("--install", "jobs-env", "--yes")
+    assert fixture.root.joinpath("env.calls").read_text().splitlines() == calls + ["--install all --yes"]
 
 
 def configure_node_provider(fixture: Fixture) -> None:
@@ -1099,6 +1146,7 @@ def main() -> None:
         test_existing_support_targets_unready,
         test_brew_receipt_and_shared,
         test_brew_modified,
+        test_iina_and_legacy_vlc_receipt,
         test_symlink_and_lock,
         test_private_logs,
         test_homebrew_empty_owned_prefix,

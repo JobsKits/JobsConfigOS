@@ -56,22 +56,22 @@
 | [GUI源码与成品双交付](./项目相关报告/GUI源码与成品交付审计.md) | 2026-11-16两套Mac面板及11-17七平台扩展的源码、工程／构建入口与成品包逐项对应 | [交付目录](./🆕新系统配置/交付产物/GUI源码与成品/README.md)；附版本、SHA256与运行依赖 |
 | [MacOS面板源码与Xcode工程](./🆕新系统配置/MacOS/安装面板/README.md) | 可读Swift源码、原生App target、共享Scheme与资源构建阶段 | 打开工程直接Build／Run；保留独立命令行构建器 |
 | [新系统配置管理面板](./🆕新系统配置/README.md#gui-entrypoints) | 八平台分别提供 GUI 入口，按本平台组件预览／安装／卸载，十语与三主题 | MacOS 双击 `🆕新系统配置/MacOS/【MacOS】🧰新系统配置管理.app`；其它平台见入口表；默认空选，明确确认后执行 |
-| [终端环境管理面板](./🌍JobsMacEnvVarConfigs/安装面板/README.md) | 环境模块与短命令自定义安装／卸载、覆盖前备份与受管恢复 | 双击子仓 `【MacOS】🌍环境配置管理.app`；原终端安装入口继续保留 |
-| [终端环境与命令](./🌍JobsMacEnvVarConfigs/README.md) | Shell 环境声明、短命令注册、Flutter / iOS 辅助、文件与媒体工具、开发工具维护 | 部署用户环境并注册命令；[命令目录](./🌍JobsMacEnvVarConfigs/scripts/README.md)逐项说明用途；`update` 的[桌面右键入口](../OS@Extension/MacOS@Extension/JobsEnvironmentUpdater/README.md)通过 Finder 面板独立安装 |
-| [编辑器配置](./⚙️VScodeConfigs/README.md) | VS Code 配置及按项目类型组织的开发设置 | 按对应子目录选择配置和部署入口 |
-| [代码片段](./🍎JobsCodeSnippets/README.md) | Xcode 自定义代码片段的保存与安装 | 将片段部署到当前用户的 Xcode 代码片段目录 |
-| [快捷键](./🔨JobsConfigHotKeyByHammerspoon/README.md) | Hammerspoon 热键、应用与隐私相关快捷操作 | 安装配置、授权后按快捷键触发对应动作 |
-| [Codex 配置](./💻JobsCodexConfigs/README.md) | 全局指导部署、用户级 Skills 识别与配置管理入口 | 按独立说明管理标准源和运行配置 |
-| [永久记忆](./📒CodexByObsidian/README.md) | Obsidian Vault、长期偏好、工作流与项目笔记 | 按记忆入口检索与维护跨项目上下文 |
-| [软件与压缩分卷](./⏬JobsSoftware.MacOS/README.md) | 官网下载导航、文件压缩拆分及分卷合并 | 打开所选官网，或在选择的目标位置生成分卷 / 合并文件 |
-| [OpenClaw 安装](./🦞JobsInstallOpenClaw/README.md) | OpenClaw 安装与环境准备入口 | 按独立说明检查依赖并安装目标程序 |
-| [Git 父／子仓管理](./Git仓库管理/README.md) | 双端 Python GUI：下载同步、精确对齐引用、增量登记子仓 | 根普通启动器按相对路径定位成品；写前计划与确认，不自动提交／推送 |
+| [终端环境管理面板](./【MacOS】🌍JobsMacEnvVarConfigs/安装面板/README.md) | 环境模块与短命令自定义安装／卸载、覆盖前备份与受管恢复 | 双击子仓 `安装面板/【MacOS】🌍环境配置管理.app`；原终端安装入口继续保留 |
+| [终端环境与命令](./【MacOS】🌍JobsMacEnvVarConfigs/README.md) | Shell 环境声明、短命令注册、Flutter / iOS 辅助、文件与媒体工具、开发工具维护 | 部署用户环境并注册命令；[命令目录](./【MacOS】🌍JobsMacEnvVarConfigs/scripts/README.md)逐项说明用途；`update` 的[桌面右键入口](../OS@Extension/MacOS@Extension/【MacOS】JobsEnvironmentUpdater/README.md)通过 Finder 面板独立安装 |
+| [编辑器配置](./【MacOS】⚙️VScodeConfigs/README.md) | VS Code 配置及按项目类型组织的开发设置 | 按对应子目录选择配置和部署入口 |
+| [代码片段](./【MacOS】🍎JobsCodeSnippets/README.md) | Xcode 自定义代码片段的保存与安装 | 将片段部署到当前用户的 Xcode 代码片段目录 |
+| [快捷键](./【MacOS】🔨JobsConfigHotKeyByHammerspoon/README.md) | Hammerspoon 热键、应用与隐私相关快捷操作 | 安装配置、授权后按快捷键触发对应动作 |
+| [Codex 配置](./【MacOS】💻JobsCodexConfigs/README.md) | 全局指导部署、用户级 Skills 识别与配置管理入口 | 按独立说明管理标准源和运行配置 |
+| [永久记忆](./【MacOS】📒CodexByObsidian/README.md) | Obsidian Vault、长期偏好、工作流与项目笔记 | 按记忆入口检索与维护跨项目上下文 |
+| [软件与压缩分卷](./【MacOS】⏬JobsSoftware/README.md) | 官网下载导航、文件压缩拆分及分卷合并 | 打开所选官网，或在选择的目标位置生成分卷 / 合并文件 |
+| [OpenClaw 安装](./【MacOS】🦞JobsInstallOpenClaw/README.md) | OpenClaw 安装与环境准备入口 | 按独立说明检查依赖并安装目标程序 |
+| [Git 父／子仓管理](./.Git仓库管理/README.md) | 双端 Python GUI：下载同步、精确对齐引用、增量登记子仓 | 根普通启动器按相对路径定位成品；写前计划与确认，不自动提交／推送 |
 
 [**Git**](https://git-scm.com/) 父／子仓面板的入口与操作见[专章说明](#git-submodule-scripts)。
 
 <strong id="markdown-toc-sync">Git 父／子仓统一管理</strong>
 
-仓根旧三份 Git 终端入口已集中到 [Python GUI](./Git仓库管理/README.md)：本仓有 8 个登记子仓，打开只扫描，选择目标后预览计划并明确确认才执行。主标题体现父／子仓并带 Git 图标，语言与主题同排，选择按钮不带省略号；不再显示常驻扫描提示。
+仓根旧三份 Git 终端入口已集中到[隐藏源码目录中的 Python GUI](./.Git仓库管理/README.md)：本仓有 8 个登记子仓，打开只扫描，选择目标后预览计划并明确确认才执行。主标题体现父／子仓并带 Git 图标，语言与主题同排，选择按钮不带省略号；不再显示常驻扫描提示。
 
 | 功能 | 当前行为 | 写入边界 |
 | --- | --- | --- |
@@ -79,7 +79,7 @@
 | 对齐父子仓引用 | 预览所选子仓当前提交与父仓 gitlink 的关系 | 确认后仅精确更新所选 gitlink 索引，不暂存其它文件 |
 | 补齐 .gitmodules | 发现独立子仓并增量登记；保留已有字段 | 配置留工作区审阅；必要 gitlink、本地登记及元数据归集明确列入计划 |
 
-已配置文档目录过滤器时，更新前后使用该仓工具恢复并验证，未配置则跳过，不自动安装。新 GUI 不继承旧终端的自动提交／推送、危险舍弃、私有下载完成标记与缓存协议；既有 Git 缓存和配置保留。完整旧源码及原 README 已归档至 [legacy](./Git仓库管理/legacy/README.md)，实际平台验证见 [本仓资产盘点](./项目相关报告/Git父子仓管理资产盘点.md)。
+已配置文档目录过滤器时，更新前后使用该仓工具恢复并验证，未配置则跳过，不自动安装。新 GUI 不继承旧终端的自动提交／推送、危险舍弃、私有下载完成标记与缓存协议；既有 Git 缓存和配置保留。完整旧源码及原 README 已归档至[legacy](./.Git仓库管理/legacy/README.md)，实际平台验证见[本仓资产盘点](./项目相关报告/Git父子仓管理资产盘点.md)。
 
 <strong id="submodule-quick-look">父子仓多平台地址速览</strong>
 
@@ -87,7 +87,7 @@
 
 ```ini
 [submodule "💻JobsCodexConfigs"]
-    path = 💻JobsCodexConfigs
+    path = 【MacOS】💻JobsCodexConfigs
     url = ../JobsCodexConfigs.git
     branch = main
 ```
@@ -102,18 +102,18 @@
 
 `path` 是本地目录，`url` 是远端仓库位置；相对 URL 跟随父仓默认远端的平台、组织、协议与端口，前提是该平台已有对应子仓及父仓锁定的提交。已有克隆须核对默认远端和本地子模块配置，仅新增 remote 不会切换线路。
 
-本仓 `🍎JobsCodeSnippets` 是明确例外：两平台仓名不同，使用已确认的 Gitee HTTPS 地址，不能机械替换平台或仓名。
+本仓 `【MacOS】🍎JobsCodeSnippets` 是明确例外：两平台仓名不同，使用已确认的 Gitee HTTPS 地址，不能机械替换平台或仓名。
 
 ```ini
 [submodule "🍎JobsCodeSnippets"]
-    path = 🍎JobsCodeSnippets
+    path = 【MacOS】🍎JobsCodeSnippets
     url = https://gitee.com/JobsGo/jobs-code-snippetsJobsCodeSnippets.git
     branch = main
 ```
 
 这个仓库提供可选择阶段的 macOS 新系统初始化入口。先展示脚本内置自述并等待回车，随后每个阶段都采用“直接回车跳过，输入任意字符后回车执行”。缓存删除另需精确输入 `YES`。
 
-[Git 父／子仓面板](./Git仓库管理/README.md)维护本仓库的子模块。[**Sourcetree**](https://www.sourcetreeapp.com/) 脚本统一使用上一级的 [SourceTree.command](../SourceTree.command/README.md)，由总仓管理；本仓库不再重复克隆或登记该脚本库。
+[Git 父／子仓面板](./.Git仓库管理/README.md)维护本仓库的子模块。[**Sourcetree**](https://www.sourcetreeapp.com/) 脚本统一使用上一级的 [JobsCommand@SourceTree](../JobsCommand@SourceTree/README.md)，由总仓管理；本仓库不再重复克隆或登记该脚本库。
 
 MacOS 入口保留同名完整脚本包；外层按平台组织：
 
@@ -160,7 +160,7 @@ zsh './🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/【MacOS
 | 6 | CodeGraph 代码地图 CLI | 调用相邻 `JobsCommand@iOS` 的独立安装器，逐层体检依赖并复检 CLI |
 | 7 | npm / quicktype | 先验证 Node.js 版本与实际执行、npm 版本，再按原有 `sudo npm install -g quicktype` 方式安装 |
 | 8 | gem / CocoaPods | 验证 RubyGems 后，按原有 `sudo gem install cocoapods` 方式安装 |
-| 9 | Jobs 环境配置 | 准备 Jobs 软件仓，运行本仓 `🌍JobsMacEnvVarConfigs` 的安装入口 |
+| 9 | Jobs 环境配置 | 准备 Jobs 软件仓，运行本仓 `【MacOS】🌍JobsMacEnvVarConfigs` 的安装入口 |
 | 10 | REA 逆向工具 | 安装官方 `rea-agents` 包，严格核对 Node.js/npm；MCP、Skill 注册和分析引擎按需另外配置 |
 
 手动下载页面另行询问；确认后才打开 [**Visual Studio Code**](https://code.visualstudio.com)、[**Android Studio**](https://developer.android.com/studio?hl=zh-c) 与 [**Python**](https://www.python.org) 官网。阶段失败会记入摘要，后续独立阶段仍可以选择；最后返回非零退出码，不把失败标记成完成。
@@ -250,7 +250,7 @@ flowchart TD
     H --> I["返回实际结果，不对仓库建图"]
 ```
 
-终端命令 `codemap` 由[环境配置仓库](./🌍JobsMacEnvVarConfigs/README.md)的脚本目录注册。Jobs 环境配置阶段会执行本仓的环境配置安装入口。
+终端命令 `codemap` 由[环境配置仓库](./【MacOS】🌍JobsMacEnvVarConfigs/README.md)的脚本目录注册。Jobs 环境配置阶段会执行本仓的环境配置安装入口。
 
 ```shell
 # 对当前目录建立代码地图。
@@ -264,7 +264,7 @@ codemap './目标项目'
 
 ## 五、<span id="jobs-config">Jobs 工作区与配置同步</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-Jobs 阶段使用本仓 `./🌍JobsMacEnvVarConfigs/install.command/install.command`，不再另行克隆旧名称的环境配置仓库。安装入口缺失时提示先准备子模块。
+Jobs 阶段使用本仓 `./【MacOS】🌍JobsMacEnvVarConfigs/【MacOS】install.command/【MacOS】install.command`。安装入口缺失时提示先准备子模块。
 
 [**JobsSoftware.MacOS**](https://github.com/JobsKits/JobsSoftware.MacOS) 仍准备在当前用户桌面的 `JobsKits` 工作目录中。缺失时克隆；已有干净工作区只做快进更新；存在未提交改动时保留并跳过 pull；目标存在但不是有效仓库时失败，不覆盖。
 
@@ -281,7 +281,7 @@ Jobs 阶段使用本仓 `./🌍JobsMacEnvVarConfigs/install.command/install.comm
 | Xcode 模拟器步骤失败 | 检查完整 Xcode 的选择、首次初始化、Apple 网络与磁盘空间 |
 | Homebrew 体检失败 | 根据 `doctor` 诊断修复，修复前不继续 Brew / CodeGraph 安装 |
 | CodeGraph 安装器缺失 | 核对相邻仓库布局与提示路径 |
-| 子模块入口缺失 | 准备 `🌍JobsMacEnvVarConfigs` 子模块 |
+| 子模块入口缺失 | 准备 `【MacOS】🌍JobsMacEnvVarConfigs` 子模块 |
 | 软件仓跳过 pull | 本地存在未提交改动，工作区已保留 |
 | quicktype / CocoaPods 失败 | 查看 Node.js / npm 或 RubyGems 体检与管理员授权输出 |
 | GitHub 或安装源不可访问 | 检查网络、代理与官方服务，按失败阶段重试 |
@@ -298,16 +298,16 @@ Jobs 阶段使用本仓 `./🌍JobsMacEnvVarConfigs/install.command/install.comm
 
 - 普通文本入口从自身位置解析本仓，读取功能目录内的成功构建清单并启动 MacOS 成品；不是 Finder 替身，不依赖启动目录。
 - 勾选子仓，选择下载、对齐引用或补齐登记，先预览、再确认；正在执行时可请求取消，完成步骤不会自动回滚。
-- 语言与主题即时切换并持久保存。源码、构建与备份／日志说明见 [完整 README](./Git仓库管理/README.md)。
+- 语言与主题即时切换并持久保存。源码、构建与备份／日志说明见[完整 README](./.Git仓库管理/README.md)。
 
 ### <span id="jobs-toc-heading-10" data-jobs-toc="v2">[【Windows】🧩Git仓库管理.cmd](./【Windows】🧩Git仓库管理.cmd)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 用相同 GUI 源码在 Windows 本机管理此仓。
 
-- 普通相对路径入口调用本端辅助程序；首次在 Windows 使用前先运行功能目录内的 [生成 EXE 入口](./Git仓库管理/【Windows】📦生成exe.bat/【Windows】📦生成exe.bat)。
+- 普通相对路径入口调用本端辅助程序；首次在 Windows 使用前先运行隐藏源码目录内的[生成 EXE 入口](./.Git仓库管理/【Windows】📦生成exe.bat/【Windows】📦生成exe.bat)。
 - Windows 成品和实机验收尚未执行，不将 MacOS 包冒充 Windows EXE。
 
-旧三份脚本已完整归档至 [legacy](./Git仓库管理/legacy/README.md)，不再保留根可运行旧入口。本面板不含缓存清理能力；已有安装／反安装面板与系统配置入口继续独立维护。
+旧三份脚本已完整归档至[legacy](./.Git仓库管理/legacy/README.md)，不再保留根可运行旧入口。本面板不含缓存清理能力；已有安装／反安装面板与系统配置入口继续独立维护。
 
 ## 八、<span id="repository-layout">实际目录结构</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -315,15 +315,15 @@ Jobs 阶段使用本仓 `./🌍JobsMacEnvVarConfigs/install.command/install.comm
 JobsConfigOS/
 ├── README.md / .gitmodules                 # 父仓说明与子模块登记
 ├── assets/ / icon.png / LICENSE
-├── ⏬JobsSoftware.MacOS/                    # 独立 Git 仓：软件包与下载辅助
-├── ⚙️VScodeConfigs/                         # 独立 Git 仓：编辑器配置父仓
-├── 🌍JobsMacEnvVarConfigs/                  # 独立 Git 仓：终端环境与命令
-├── 🍎JobsCodeSnippets/                      # 独立 Git 仓：Xcode 代码片段
-├── 💻JobsCodexConfigs/                      # 独立 Git 仓：Codex 配置标准源
-├── 📒CodexByObsidian/                       # 独立 Git 仓：记忆 Vault 与同步入口
-├── 🔨JobsConfigHotKeyByHammerspoon/         # 独立 Git 仓：桌面热键
-├── 🦞JobsInstallOpenClaw/                    # 独立 Git 仓：OpenClaw 安装入口
-├── Git仓库管理/                           # Python源码、双端构建、当前成品与归档
+├── 【MacOS】⏬JobsSoftware/                    # 独立 Git 仓：软件包与下载辅助
+├── 【MacOS】⚙️VScodeConfigs/                         # 独立 Git 仓：编辑器配置父仓
+├── 【MacOS】🌍JobsMacEnvVarConfigs/                  # 独立 Git 仓：终端环境与命令
+├── 【MacOS】🍎JobsCodeSnippets/                      # 独立 Git 仓：Xcode 代码片段
+├── 【MacOS】💻JobsCodexConfigs/                      # 独立 Git 仓：Codex 配置标准源
+├── 【MacOS】📒CodexByObsidian/                       # 独立 Git 仓：记忆 Vault 与同步入口
+├── 【MacOS】🔨JobsConfigHotKeyByHammerspoon/         # 独立 Git 仓：桌面热键
+├── 【MacOS】🦞JobsInstallOpenClaw/                    # 独立 Git 仓：OpenClaw 安装入口
+├── .Git仓库管理/                          # 隐藏的 Python源码、双端构建、当前成品与归档
 ├── 【MacOS】🧩Git仓库管理.command           # 本仓MacOS相对路径入口
 ├── 【Windows】🧩Git仓库管理.cmd            # 本仓Windows相对路径入口
 ├── 项目相关报告/                           # 资产盘点与验证边界
@@ -343,14 +343,14 @@ JobsConfigOS/
 
 | 独立子仓 | 根说明 |
 | --- | --- |
-| 软件包与下载辅助 | [⏬JobsSoftware.MacOS](./⏬JobsSoftware.MacOS/README.md) |
-| 编辑器配置父仓 | [⚙️VScodeConfigs](./⚙️VScodeConfigs/README.md) |
-| 终端环境与命令 | [🌍JobsMacEnvVarConfigs](./🌍JobsMacEnvVarConfigs/README.md) |
-| Xcode 代码片段 | [🍎JobsCodeSnippets](./🍎JobsCodeSnippets/README.md) |
-| Codex 配置标准源 | [💻JobsCodexConfigs](./💻JobsCodexConfigs/README.md) |
-| 永久记忆与同步 | [📒CodexByObsidian](./📒CodexByObsidian/README.md) |
-| 桌面热键 | [🔨JobsConfigHotKeyByHammerspoon](./🔨JobsConfigHotKeyByHammerspoon/README.md) |
-| OpenClaw 安装入口 | [🦞JobsInstallOpenClaw](./🦞JobsInstallOpenClaw/README.md) |
+| 软件包与下载辅助 | [【MacOS】⏬JobsSoftware](./【MacOS】⏬JobsSoftware/README.md) |
+| 编辑器配置父仓 | [【MacOS】⚙️VScodeConfigs](./【MacOS】⚙️VScodeConfigs/README.md) |
+| 终端环境与命令 | [【MacOS】🌍JobsMacEnvVarConfigs](./【MacOS】🌍JobsMacEnvVarConfigs/README.md) |
+| Xcode 代码片段 | [【MacOS】🍎JobsCodeSnippets](./【MacOS】🍎JobsCodeSnippets/README.md) |
+| Codex 配置标准源 | [【MacOS】💻JobsCodexConfigs](./【MacOS】💻JobsCodexConfigs/README.md) |
+| 永久记忆与同步 | [【MacOS】📒CodexByObsidian](./【MacOS】📒CodexByObsidian/README.md) |
+| 桌面热键 | [【MacOS】🔨JobsConfigHotKeyByHammerspoon](./【MacOS】🔨JobsConfigHotKeyByHammerspoon/README.md) |
+| OpenClaw 安装入口 | [【MacOS】🦞JobsInstallOpenClaw](./【MacOS】🦞JobsInstallOpenClaw/README.md) |
 
 ## 九、<span id="repository-script-flows">新系统配置脚本</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -434,7 +434,7 @@ JobsConfigOS/
 
 ## 十、<span id="management-panels">安装与反安装面板</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-本仓的 `🆕新系统配置/MacOS/【MacOS】🧰新系统配置管理.app` 管理 MacOS 开发环境组件，子仓的 `【MacOS】🌍环境配置管理.app` 管理终端配置与短命令。两者均保留原有终端安装入口，各自携带运行必需的二进制、后端和配置，不依赖构建电脑的目录。WindowsOS 另有 WinForms 面板，六个 Linux／FreeBSD 平台各有 GUI 启动入口，见[八平台入口表](./🆕新系统配置/README.md)；下列 Homebrew、系统状态栏与自动修复细节限定 MacOS 面板，其它平台能力按就近说明验收。
+本仓的 `🆕新系统配置/MacOS/【MacOS】🧰新系统配置管理.app` 管理 MacOS 开发环境组件，子仓的 `安装面板/【MacOS】🌍环境配置管理.app` 管理终端配置与短命令。两者均保留原有终端安装入口，各自携带运行必需的二进制、后端和配置，不依赖构建电脑的目录。WindowsOS 另有 WinForms 面板，六个 Linux／FreeBSD 平台各有 GUI 启动入口，见[八平台入口表](./🆕新系统配置/README.md)；下列 Homebrew、系统状态栏与自动修复细节限定 MacOS 面板，其它平台能力按就近说明验收。
 
 - 面板默认不选择组件；可搜索、全选、清空或多选。安装和卸载先显示选择范围，取消与空选不会执行。启动及刷新读取真实后端状态，不以演示数据触发安装。
 - 新装 Homebrew 时明确选择位置；当前用户目录可在面板确认执行，系统标准目录由原终端安装器处理授权，不在后台等待密码，也不会在一路失败后暗中改走另一路。
@@ -502,6 +502,6 @@ JobsConfigOS/
   - 缺少安装凭据、共享依赖仍在使用或安装后被修改时保留并显示原因。
 - 汇总退出结果与日志；取消、空选或输入结束不扩大为全部卸载。
 
-构建及面板用法见[面板说明](./🆕新系统配置/MacOS/安装面板/README.md)，终端逐阶段安装用法见[原安装器说明](./🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/README.md)。实现与验收边界集中在[新系统配置卸载入口资产盘点](./项目相关报告/新系统配置卸载入口资产盘点.md)及[环境配置资产盘点](./🌍JobsMacEnvVarConfigs/项目相关报告/环境安装管理资产盘点.md)。构建、隔离测试和真实软件安装／卸载分别记录，不以构建成功代替整机初始化验收。
+构建及面板用法见[面板说明](./🆕新系统配置/MacOS/安装面板/README.md)，终端逐阶段安装用法见[原安装器说明](./🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/README.md)。实现与验收边界集中在[新系统配置卸载入口资产盘点](./项目相关报告/新系统配置卸载入口资产盘点.md)及[环境配置资产盘点](./【MacOS】🌍JobsMacEnvVarConfigs/项目相关报告/环境安装管理资产盘点.md)。构建、隔离测试和真实软件安装／卸载分别记录，不以构建成功代替整机初始化验收。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

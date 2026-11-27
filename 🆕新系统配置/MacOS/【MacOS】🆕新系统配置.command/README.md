@@ -70,6 +70,8 @@ zsh './【MacOS】🆕新系统配置.command'
 
 缺少可用 Homebrew 时，会单独询问安装路径：精确输入 `YES` 选择系统标准目录，其它输入或直接回车选择用户目录。系统安装器可能请求管理员密码；用户目录安装不使用 `sudo`。选定路径失败后停止，不自动换到另一路径。只有新安装才写入带边界标记、可重复运行的 shellenv 配置块，并立即激活当前进程。
 
+视频播放器使用 [**IINA**](https://iina.io/download/)。只安装播放器时可运行 `brew install iina`。 [播放器资产盘点](../../../项目相关报告/新系统配置播放器资产盘点.md)
+
 开发工具清单保留原有 `python` / `python3`，同时安装固定 3.13 系列的 [`python@3.13`](https://formulae.brew.sh/formula/python@3.13)。脚本通过 `brew --prefix python@3.13` 定位 `bin/python3.13`，检查命令可执行且实际版本为 3.13；已有健康安装直接复用，缺失时安装，已有安装损坏时只重装一次，复检失败就停止该阶段。不会将 3.13 强制设为默认 `python` / `python3`。
 
 需要指定版本时使用：
@@ -104,11 +106,11 @@ codemap
 codemap '../目标项目'
 ```
 
-代码地图保存在目标目录的 `.codegraph/` 中。新系统入口只负责调用 CLI 安装阶段；命令注册由[环境配置仓库](../../../🌍JobsMacEnvVarConfigs/README.md)维护。执行 Jobs 环境配置阶段会运行该仓库的安装入口；若仅需注册或更新终端命令，也可以单独运行它。
+代码地图保存在目标目录的 `.codegraph/` 中。新系统入口只负责调用 CLI 安装阶段；命令注册由[环境配置仓库](../../../【MacOS】🌍JobsMacEnvVarConfigs/README.md)维护。执行 Jobs 环境配置阶段会运行该仓库的安装入口；若仅需注册或更新终端命令，也可以单独运行它。
 
 ## 四、<span id="jobs">Jobs 配置与已有工作区</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-Jobs 阶段使用当前仓库内的 `../../../🌍JobsMacEnvVarConfigs/install.command/install.command`，不另外克隆旧名称的环境配置仓库。该入口不存在时提示先准备子模块。
+Jobs 阶段使用当前仓库内的 `../../../【MacOS】🌍JobsMacEnvVarConfigs/【MacOS】install.command/【MacOS】install.command`。旧版本子模块仍可通过其 `install.command/install.command` 入口运行。安装入口缺失时提示先准备子模块。
 
 软件仓库仍准备在当前用户桌面的 `JobsKits` 工作目录下：缺失时克隆 [**JobsSoftware.MacOS**](https://github.com/JobsKits/JobsSoftware.MacOS)，干净工作区只执行快进更新；已有未提交改动时保留并跳过更新。目标已存在但不是有效仓库时报告错误，不覆盖。
 
@@ -124,7 +126,7 @@ CodeGraph 和 Jobs 环境配置安装器直接使用当前终端，保留它们�
 | CLT 安装窗口已经弹出 | 先完成系统安装，再重跑需要 CLT 的阶段 |
 | Homebrew 体检失败 | 查看 `doctor` 输出，修复后重新运行；失败期间不会继续 Brew / CodeGraph 安装 |
 | CodeGraph 安装器缺失 | 按相邻仓库布局准备 `JobsCommand@iOS`，核对终端显示的完整路径 |
-| Jobs 环境配置入口缺失 | 准备当前 `JobsConfigOS` 的 `🌍JobsMacEnvVarConfigs` 子模块 |
+| Jobs 环境配置入口缺失 | 准备当前 `JobsConfigOS` 的 `【MacOS】🌍JobsMacEnvVarConfigs` 子模块 |
 | 已有软件仓存在本地改动 | 脚本保留工作区；自行处理改动后按需重新运行 Jobs 阶段 |
 | 最后摘要包含失败项 | 查看对应命令输出与日志，处理后仅选择失败的阶段重试 |
 

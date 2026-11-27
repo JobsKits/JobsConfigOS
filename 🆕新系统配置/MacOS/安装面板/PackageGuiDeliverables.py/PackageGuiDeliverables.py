@@ -30,7 +30,10 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 MULTI = "🆕新系统配置"
 SYSTEM_PANEL = f"{MULTI}/MacOS/安装面板"
 BUNDLED_SYSTEM_ROOT = "【MacOS】🆕新系统配置"
-ENVIRONMENT = "🌍JobsMacEnvVarConfigs"
+ENVIRONMENT = "【MacOS】🌍JobsMacEnvVarConfigs"
+BUNDLED_ENVIRONMENT_ROOT = "🌍JobsMacEnvVarConfigs"
+ENVIRONMENT_PANEL = "安装面板"
+ENVIRONMENT_BACKEND = "【MacOS】环境管理后端.command"
 SYSTEM_APP = "【MacOS】🧰新系统配置管理.app"
 ENVIRONMENT_APP = "【MacOS】🌍环境配置管理.app"
 SYSTEM_PROJECT = "【MacOS】🧰新系统配置管理.xcodeproj"
@@ -140,19 +143,40 @@ def file_sha256(path: Path) -> str:
     return result.hexdigest()
 
 
+def environment_backend_relative(environment: Path) -> PurePosixPath:
+    nested = PurePosixPath(ENVIRONMENT_PANEL) / ENVIRONMENT_BACKEND
+    nested_source = environment.joinpath(*nested.parts)
+    legacy_source = environment / ENVIRONMENT_BACKEND
+    if not nested_source.exists() and not nested_source.is_symlink() and legacy_source.exists():
+        return PurePosixPath(ENVIRONMENT_BACKEND)
+    return nested
+
+
 # 返回明确映射，源码保持可重建所需的完整相对层级。
 def delivery_specs(root: Path) -> List[DeliverySpec]:
     multi = root / MULTI
     environment = root / ENVIRONMENT
     system_app = multi / "MacOS" / SYSTEM_APP
-    env_app = environment / ENVIRONMENT_APP
+    env_panel = environment / ENVIRONMENT_PANEL
+    env_app = env_panel / ENVIRONMENT_APP
     system_swift = root / SYSTEM_PANEL / "Sources/EnvironmentManager.swift"
     env_swift = environment / "安装面板/Sources/EnvironmentManager.swift"
-    environment_payload = ["scripts", "zsh", "Sys", "【MacOS】环境管理后端.command", "sync_env.txt"]
+    environment_payload = ["scripts", "zsh", "Sys", "sync_env.txt"]
+    environment_backend = environment_backend_relative(environment)
+    environment_profile = f"{ENVIRONMENT_PANEL}/Resources/BuildProfile.txt"
+    environment_install = "【MacOS】install.command"
+    if not (environment / environment_install).is_dir() and (environment / "install.command").is_dir():
+        environment_install = "install.command"
     common_verified = ["打包器复核归档逐文件SHA-256与ZIP完整性；此项不是目标系统GUI运行结论"]
     system_source_paths = [SYSTEM_PANEL, "icon.png", f"{MULTI}/MacOS/【MacOS】🆕新系统配置.command", f"{MULTI}/MacOS/{SYSTEM_PROJECT}"]
-    system_source_paths += [f"{ENVIRONMENT}/{name}" for name in environment_payload]
-    env_source_paths = ["安装面板", "icon.png"] + environment_payload
+    system_environment_paths = [
+        *environment_payload, environment_backend.as_posix(), environment_profile,
+        environment_install, "README.md",
+    ]
+    system_source_paths += [f"{ENVIRONMENT}/{name}" for name in system_environment_paths]
+    env_source_paths = [ENVIRONMENT_PANEL, "icon.png", environment_install, "README.md", *environment_payload]
+    if len(environment_backend.parts) == 1:
+        env_source_paths.append(environment_backend.as_posix())
     # 环境工程若由本任务新增，按它真实存在的位置纳入；无工程仍保留swiftc构建器。
     if (environment / ENVIRONMENT_PROJECT).is_dir():
         env_source_paths.append(ENVIRONMENT_PROJECT)
@@ -179,7 +203,12 @@ def delivery_specs(root: Path) -> List[DeliverySpec]:
             dependencies=["macOS 13+；App自带GUI二进制、后端和终端配置运行资源", "实际环境安装/卸载遵循用户授权与受管收据；重建需要Xcode/Swift命令行工具"],
             source_trees=[InputTree(environment / name, PurePosixPath("JobsMacEnvVarConfigs") / name) for name in env_source_paths],
             product_trees=[InputTree(env_app, PurePosixPath(ENVIRONMENT_APP), True, True)],
-            required=[environment / name for name in env_source_paths] + [env_swift, environment / "安装面板/Resources/PanelTranslations.json", environment / "安装面板/【MacOS】构建安装面板.command/【MacOS】构建安装面板.command"], app=env_app, swift_source=env_swift, profile="env",
+            required=[environment / name for name in env_source_paths] + [
+                env_swift, environment / environment_profile, env_panel / "Resources/PanelTranslations.json",
+                env_panel / "【MacOS】构建安装面板.command/【MacOS】构建安装面板.command",
+                env_panel / "【MacOS】卸载终端环境.command/【MacOS】卸载终端环境.command",
+                environment.joinpath(*environment_backend.parts) / ENVIRONMENT_BACKEND,
+            ], app=env_app, swift_source=env_swift, profile="env",
             verified=common_verified + ["Mac构建收据Swift源码SHA、完整Payload及package资源与当前源树逐项SHA校验"],
             pending=["另一台Mac/AirDrop、所有组件真实部署/恢复及权限验收未由打包器执行"],
         ),
@@ -330,6 +359,14 @@ def verify_mac_app(spec: DeliverySpec, source_root: Optional[Path] = None) -> di
             # App 内沿用既有目录合同，仓库入口使用当前多平台目录名。
             if spec.profile == "system" and source_relative.parts[0] == BUNDLED_SYSTEM_ROOT:
                 source_relative = PurePosixPath(MULTI).joinpath(*source_relative.parts[1:])
+            elif spec.profile == "system" and source_relative.parts[0] in {ENVIRONMENT, BUNDLED_ENVIRONMENT_ROOT}:
+                source_relative = PurePosixPath(ENVIRONMENT).joinpath(*source_relative.parts[1:])
+                if source_relative.parts[1:2] == (ENVIRONMENT_BACKEND,):
+                    current_backend = environment_backend_relative(current_root / ENVIRONMENT)
+                    source_relative = PurePosixPath(ENVIRONMENT) / current_backend.joinpath(*source_relative.parts[2:])
+            elif spec.profile == "env" and source_relative.parts[0] == ENVIRONMENT_BACKEND:
+                current_backend = environment_backend_relative(current_root)
+                source_relative = current_backend.joinpath(*source_relative.parts[1:])
             current_source = current_root.joinpath(*source_relative.parts)
             if not current_source.is_file() or current_source.is_symlink():
                 raise PackagingError(f"{spec.key}包内源码在当前源树缺失或不是普通文件：{source_relative}")

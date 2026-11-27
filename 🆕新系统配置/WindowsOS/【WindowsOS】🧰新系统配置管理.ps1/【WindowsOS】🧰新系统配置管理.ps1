@@ -299,6 +299,54 @@ function Start-PanelOperation {
     } catch { if ($worker -and -not $script:PanelWorker) { $worker.Dispose() }; Add-PanelLog $_.Exception.Message 'error'; $script:PanelStatusKey='Task failed' }
     Update-PanelAvailability
 }
+# 两个内核对象共用一个会话内的面板身份，复制或改名不会改变它。
+function Open-PanelInstance {
+    param([string]$Name)
+    $activation = $null
+    $mutex = $null
+    $ownsMutex = $false
+    try {
+        $activation = [Threading.EventWaitHandle]::new($false, [Threading.EventResetMode]::AutoReset, "${Name}.Activate")
+        $mutex = [Threading.Mutex]::new($false, "${Name}.Mutex")
+        try {
+            $ownsMutex = $mutex.WaitOne(0)
+        } catch [Threading.AbandonedMutexException] {
+            $ownsMutex = $true
+        }
+        if (-not $ownsMutex) {
+            [void]$activation.Set()
+            return
+        }
+        return [pscustomobject]@{ Mutex = $mutex; Activation = $activation }
+    } finally {
+        if (-not $ownsMutex) {
+            if ($mutex) { $mutex.Dispose() }
+            if ($activation) { $activation.Dispose() }
+        }
+    }
+}
+# 仅由持有互斥的 GUI 线程在消息循环结束后释放。
+function Close-PanelInstance {
+    param($Instance)
+    try {
+        $Instance.Mutex.ReleaseMutex()
+    } finally {
+        $Instance.Mutex.Dispose()
+        $Instance.Activation.Dispose()
+    }
+}
+# 托盘和重复启动都恢复原窗，也保留正在显示的关闭确认。
+function Show-PanelWindow {
+    if ($script:PanelCloseDialog -and $script:PanelCloseDialog.Visible) {
+        $script:PanelCloseDialog.Activate()
+        return
+    }
+    $script:PanelForm.Show()
+    if ($script:PanelForm.WindowState -eq 'Minimized') {
+        $script:PanelForm.WindowState = 'Normal'
+    }
+    $script:PanelForm.Activate()
+}
 # 安全退出只在真正空闲时放行；隐藏窗口不会结束消息循环或释放 worker。
 function Request-PanelClose {
     if ($script:PanelWorker) { $script:PanelForm.Hide(); return }
@@ -388,11 +436,17 @@ function Connect-PanelEvents {
     $script:PanelFollow.Add_CheckedChanged({ $script:PanelLog.AutoFollow=$script:PanelFollow.Checked; if ($script:PanelFollow.Checked) { $script:PanelLog.Select($script:PanelLog.TextLength,0); $script:PanelLog.ScrollToCaret() } })
     $script:PanelThemeBox.Add_SelectedIndexChanged({ if ($script:PanelUpdatingLanguage) { return }; $script:PanelTheme=@('system','light','dark')[$script:PanelThemeBox.SelectedIndex]; Set-PanelTheme; Save-PanelPreferences })
     $script:PanelLanguageBox.Add_SelectedIndexChanged({ if ($script:PanelUpdatingLanguage) { return }; $script:PanelLanguage=$script:PanelLanguageIds[$script:PanelLanguageBox.SelectedIndex]; Set-PanelLanguage; Save-PanelPreferences })
-    $script:PanelTrayShow.Add_Click({ $script:PanelForm.Show(); $script:PanelForm.WindowState='Normal'; $script:PanelForm.Activate() })
-    $script:PanelTray.Add_DoubleClick({ $script:PanelForm.Show(); $script:PanelForm.WindowState='Normal'; $script:PanelForm.Activate() })
+    $script:PanelTrayShow.Add_Click({ Show-PanelWindow })
+    $script:PanelTray.Add_DoubleClick({ Show-PanelWindow })
     $script:PanelTrayExit.Add_Click({ if (-not $script:PanelWorker) { $script:PanelCanExit=$true; $script:PanelForm.Close() } })
     $script:PanelForm.Add_FormClosing({ param($sender,$eventArgs) if (-not $script:PanelCanExit -or $script:PanelWorker) { $eventArgs.Cancel=$true; Request-PanelClose } })
-    $script:PanelTimer=New-Object Windows.Forms.Timer; $script:PanelTimer.Interval=100; $script:PanelTimer.Add_Tick({ Update-PanelWorker }); $script:PanelTimer.Start()
+    $script:PanelTimer = New-Object Windows.Forms.Timer
+    $script:PanelTimer.Interval = 100
+    $script:PanelTimer.Add_Tick({
+        if ($script:PanelActivation.WaitOne(0)) { Show-PanelWindow }
+        Update-PanelWorker
+    })
+    $script:PanelTimer.Start()
 }
 # 输出全部排空且进程退出后才冻结计时，未收到完成事件不能推断成功。
 function Update-PanelWorker {
@@ -439,15 +493,10 @@ function Test-PanelResources {
         if (-not (Test-Path -LiteralPath (Join-Path $script:PanelRoot $resource) -PathType Leaf)) { throw ('Missing resource: '+$resource) }
     }
 }
-# 按显式模式选择只读诊断或 Windows GUI，资源释放只在消息循环真正结束后进行。
-function Invoke-PanelRequestedMode {
-    if ($Check) {
-        Write-Output ('Catalog: '+$script:PanelCatalog.Count)
-        Write-Output 'Resources: OK; no package queries or writes.'
-        return
-    }
-    if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) { throw 'This native WinForms panel requires Windows. Use -Check for portable resource checks.' }
-    if ([Threading.Thread]::CurrentThread.ApartmentState -ne 'STA') { throw 'Start with powershell.exe -STA -File, or use the adjacent CMD launcher.' }
+# 资源释放只在消息循环真正结束后进行。
+function Start-PanelWindowSession {
+    Initialize-PanelPaths
+    Test-PanelResources
     Initialize-PanelPreferences
     Initialize-PanelNativeTypes
     [Windows.Forms.Application]::EnableVisualStyles()
@@ -461,11 +510,35 @@ function Invoke-PanelRequestedMode {
         if ($script:PanelForm) { $script:PanelForm.Dispose() }
     }
 }
-# 入口只编排路径、资源验证和所请求的运行模式。
+# 只读诊断无需 Windows，实际 GUI 在读取偏好或创建控件前取得互斥。
 function Main {
-    Initialize-PanelPaths # 以本脚本位置定位同平台实施脚本和资源。
-    Test-PanelResources # 核对当前目录与十语界面资源完整性。
-    Invoke-PanelRequestedMode # 只读检查直接返回，正常模式启动受保护的 GUI 会话。
+    $script:ErrorActionPreference = 'Stop'
+    if ($Check) {
+        Initialize-PanelPaths
+        Test-PanelResources
+        Write-Output ('Catalog: '+$script:PanelCatalog.Count)
+        Write-Output 'Resources: OK; no package queries or writes.'
+        return
+    }
+    if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) { throw 'This native WinForms panel requires Windows. Use -Check for portable resource checks.' }
+    if ([Threading.Thread]::CurrentThread.ApartmentState -ne 'STA') { throw 'Start with powershell.exe -STA -File, or use the adjacent CMD launcher.' }
+
+    $user = [Security.Principal.WindowsIdentity]::GetCurrent()
+    try {
+        $name = 'Local\JobsKits.SystemSetupManager.' + $user.User.Value
+    } finally {
+        $user.Dispose()
+    }
+    $instance = Open-PanelInstance $name
+    if (-not $instance) { return }
+
+    try {
+        $script:PanelActivation = $instance.Activation
+        Start-PanelWindowSession
+    } finally {
+        $script:PanelActivation = $null
+        Close-PanelInstance $instance
+    }
 }
 if ($MyInvocation.InvocationName -ne '.') {
     try { Main; exit 0 }

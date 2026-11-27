@@ -147,9 +147,13 @@ class PackagingTests(unittest.TestCase):
         for profile in ("system", "env"):
             with self.subTest(profile=profile):
                 source_root = self.root / profile
+                backend = PACKAGER.ENVIRONMENT_BACKEND
+                source_prefix = f"{PACKAGER.ENVIRONMENT}/" if profile == "system" else ""
+                bundle_prefix = f"{PACKAGER.BUNDLED_ENVIRONMENT_ROOT}/" if profile == "system" else ""
                 self.app_fixture(f"{profile}/Manager.app", f"{profile}/安装面板/Sources/EnvironmentManager.swift", profile)
-                current_source = self.write(f"{profile}/scripts/active.sh", b"current backend before update\n")
-                bundled_source = self.write(f"{profile}/Manager.app/Contents/Resources/package/scripts/active.sh", current_source.read_bytes())
+                backend_entry = f"{backend}/{backend}"
+                current_source = self.write(f"{profile}/{source_prefix}安装面板/{backend_entry}", b"current backend before update\n")
+                bundled_source = self.write(f"{profile}/Manager.app/Contents/Resources/package/{bundle_prefix}{backend_entry}", current_source.read_bytes())
                 resource = source_root / "Manager.app/Contents/Resources"
                 payload_files = sorted(path for path in resource.rglob("*") if path.is_file() and path.name != "Payload.sha256")
                 (resource / "Payload.sha256").write_text("".join(PACKAGER.file_sha256(path) + "  ./" + path.relative_to(resource).as_posix() + "\n" for path in payload_files))
@@ -215,7 +219,7 @@ class PackagingTests(unittest.TestCase):
         multi = PACKAGER.MULTI
         env = PACKAGER.ENVIRONMENT
         self.app_fixture(f"{multi}/MacOS/{PACKAGER.SYSTEM_APP}", f"{PACKAGER.SYSTEM_PANEL}/Sources/EnvironmentManager.swift", "system")
-        self.app_fixture(f"{env}/{PACKAGER.ENVIRONMENT_APP}", f"{env}/安装面板/Sources/EnvironmentManager.swift", "env")
+        self.app_fixture(f"{env}/安装面板/{PACKAGER.ENVIRONMENT_APP}", f"{env}/安装面板/Sources/EnvironmentManager.swift", "env")
         self.write("icon.png")
         self.write(f"{env}/icon.png")
         for item in ("安装面板/Resources/PanelTranslations.json", "安装面板/【MacOS】构建安装面板.command/【MacOS】构建安装面板.command"):
@@ -224,7 +228,13 @@ class PackagingTests(unittest.TestCase):
         self.write(f"{PACKAGER.SYSTEM_PANEL}/【MacOS@Xcode】准备面板资源.command/【MacOS@Xcode】准备面板资源.command")
         self.write(f"{multi}/MacOS/【MacOS】🆕新系统配置.command/【MacOS】🆕新系统配置.command")
         self.write(f"{multi}/MacOS/{PACKAGER.SYSTEM_PROJECT}/project.pbxproj")
-        for item in ("scripts/tool.sh", "zsh/custom.zsh", "Sys/module.sh", "【MacOS】环境管理后端.command/【MacOS】环境管理后端.command", "sync_env.txt"):
+        for item in (
+            "scripts/tool.sh", "zsh/custom.zsh", "Sys/module.sh", "sync_env.txt", "README.md",
+            "安装面板/Resources/BuildProfile.txt",
+            "安装面板/【MacOS】环境管理后端.command/【MacOS】环境管理后端.command",
+            "安装面板/【MacOS】卸载终端环境.command/【MacOS】卸载终端环境.command",
+            "【MacOS】install.command/【MacOS】install.command",
+        ):
             self.write(f"{env}/{item}")
         windows = f"{multi}/WindowsOS/{PACKAGER.WINDOWS_GUI}"
         self.write(f"{windows}/{PACKAGER.WINDOWS_GUI}")
@@ -268,6 +278,14 @@ class PackagingTests(unittest.TestCase):
         with zipfile.ZipFile(published / "MacOS-System/source.zip") as archive:
             self.assertIn(f"JobsConfigOS/{multi}/MacOS/{PACKAGER.SYSTEM_PROJECT}/project.pbxproj", archive.namelist())
             self.assertIn(f"JobsConfigOS/{PACKAGER.SYSTEM_PANEL}/Sources/EnvironmentManager.swift", archive.namelist())
+            self.assertIn(f"JobsConfigOS/{env}/安装面板/{PACKAGER.ENVIRONMENT_BACKEND}/{PACKAGER.ENVIRONMENT_BACKEND}", archive.namelist())
+            self.assertIn(f"JobsConfigOS/{env}/安装面板/Resources/BuildProfile.txt", archive.namelist())
+        with zipfile.ZipFile(published / "MacOS-Environment/source.zip") as archive:
+            self.assertIn("JobsMacEnvVarConfigs/安装面板/【MacOS】卸载终端环境.command/【MacOS】卸载终端环境.command", archive.namelist())
+            self.assertIn("JobsMacEnvVarConfigs/【MacOS】install.command/【MacOS】install.command", archive.namelist())
+            self.assertFalse(any(".app/" in item for item in archive.namelist()))
+        with zipfile.ZipFile(published / "MacOS-Environment/product.zip") as archive:
+            self.assertIn(f"{PACKAGER.ENVIRONMENT_APP}/Contents/MacOS/JobsEnvironmentManager", archive.namelist())
         with zipfile.ZipFile(published / "WindowsOS/source.zip") as archive:
             self.assertFalse(any("Launcher/bin/" in item for item in archive.namelist()))
 

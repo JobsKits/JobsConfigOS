@@ -37,6 +37,60 @@ function Invoke-PanelProtocolTests {
     $frames=@(Invoke-SelectedOperation | ForEach-Object { $_.Substring(14) | ConvertFrom-Json })
     Assert-PanelCase ((($frames | ForEach-Object { $_.id+':'+$_.state }) -join ',') -ceq 'gh:running,gh:skipped,git-lfs:running,git-lfs:skipped,git:running,git:skipped') 'reverse removal order and separate no-removal results'
 }
+# 用替身覆盖重复启动和托盘共用的恢复逻辑，不创建真实窗体。
+function Invoke-PanelRestoreTests {
+    $script:PanelForm = [pscustomobject]@{ WindowState = 'Minimized'; Shows = 0; Activations = 0 }
+    $script:PanelForm | Add-Member -MemberType ScriptMethod -Name Show -Value { $this.Shows++ }
+    $script:PanelForm | Add-Member -MemberType ScriptMethod -Name Activate -Value { $this.Activations++ }
+    Show-PanelWindow
+    Assert-PanelCase ($script:PanelForm.WindowState -eq 'Normal' -and $script:PanelForm.Shows -eq 1 -and $script:PanelForm.Activations -eq 1) 'relaunch restores the existing minimized form'
+    $script:PanelForm.WindowState = 'Maximized'
+    Show-PanelWindow
+    Assert-PanelCase ($script:PanelForm.WindowState -eq 'Maximized') 'relaunch preserves a maximized form'
+    $script:PanelCloseDialog = [pscustomobject]@{ Visible = $true; Activations = 0 }
+    $script:PanelCloseDialog | Add-Member -MemberType ScriptMethod -Name Activate -Value { $this.Activations++ }
+    Show-PanelWindow
+    Assert-PanelCase ($script:PanelCloseDialog.Activations -eq 1 -and $script:PanelForm.Activations -eq 2) 'relaunch preserves the active close confirmation'
+    $script:PanelCloseDialog = $null
+    $script:PanelForm = $null
+}
+# 真正跨进程验证命名互斥与唤起事件，夹具名称与正式面板分开。
+function Invoke-PanelInstanceProbe {
+    param([string]$Panel, [string]$Name)
+    $job = Start-Job -ArgumentList $Panel, $Name -ScriptBlock {
+        param($Panel, $Name)
+        $ErrorActionPreference = 'Stop'
+        . $Panel
+        $instance = Open-PanelInstance $Name
+        if (-not $instance) { return 'duplicate' }
+        Close-PanelInstance $instance
+        return 'owner'
+    }
+    try {
+        if (-not (Wait-Job $job -Timeout 15)) { throw 'Panel instance probe timed out.' }
+        Receive-Job $job -ErrorAction Stop
+        if ($job.State -ne 'Completed') { throw ('Panel instance probe failed: ' + $job.State) }
+    } finally {
+        Remove-Job $job -Force
+    }
+}
+function Invoke-PanelInstanceTests {
+    param([string]$Panel)
+    if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
+        Write-Output 'SKIP Windows named mutex and event require Windows.'
+        return
+    }
+    $name = 'Local\JobsKits.SystemSetupManager.Tests.' + [Guid]::NewGuid().ToString('N')
+    $instance = Open-PanelInstance $name
+    Assert-PanelCase ($null -ne $instance) 'first process owns the panel identity'
+    try {
+        Assert-PanelCase ((Invoke-PanelInstanceProbe $Panel $name) -ceq 'duplicate') 'second process cannot own the same panel identity'
+        Assert-PanelCase ($instance.Activation.WaitOne(0) -and -not $instance.Activation.WaitOne(0)) 'duplicate signals the first process exactly once'
+    } finally {
+        Close-PanelInstance $instance
+    }
+    Assert-PanelCase ((Invoke-PanelInstanceProbe $Panel $name) -ceq 'owner') 'a later process may open the panel after full exit'
+}
 # 主流程只启动有界假子进程，并等待尾输出排空后核对真实非零退出码。
 function Main {
     $script:ErrorActionPreference='Stop'; $script:Assertions=0
@@ -44,6 +98,8 @@ function Main {
     $script:Backend=Join-Path $root '【WindowsOS】🆕新系统配置.ps1/【WindowsOS】🆕新系统配置.ps1'
     $panel=Join-Path $root '【WindowsOS】🧰新系统配置管理.ps1/【WindowsOS】🧰新系统配置管理.ps1'
     . $panel
+    Invoke-PanelRestoreTests
+    Invoke-PanelInstanceTests $panel
     Initialize-PanelPaths
     $script:PanelLanguage='en'
     Assert-PanelCase ($script:PanelCatalog.Count -eq 20) 'GUI reads the current backend catalog without executing it'

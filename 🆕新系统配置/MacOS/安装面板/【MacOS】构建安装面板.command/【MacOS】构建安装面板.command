@@ -675,9 +675,16 @@ copy_tree() {
 
 copy_environment_payload() {
     local source_root="$1" target_root="$2" item=""
-    for item in scripts zsh Sys 【MacOS】环境管理后端.command; do
+    local backend_name='【MacOS】环境管理后端.command'
+    local backend_source="$source_root/安装面板/$backend_name"
+    # 保留包内平铺路径，并兼容仍按旧位置提供后端的子模块。
+    if [[ ! -e "$backend_source" && ! -L "$backend_source" ]]; then
+        backend_source="$source_root/$backend_name"
+    fi
+    for item in scripts zsh Sys; do
         copy_tree "$source_root/$item" "$target_root/$item" || return 1
     done
+    copy_tree "$backend_source" "$target_root/$backend_name" || return 1
     /bin/cp -p "$source_root/sync_env.txt" "$target_root/sync_env.txt" || return 1
 }
 
@@ -688,7 +695,7 @@ stage_resources() {
     /bin/cp -p "$PANEL_ROOT/Resources/PanelTranslations.json" "$application/Contents/Resources/PanelTranslations.json" || return 1
     if [[ "$PROFILE" == system ]]; then
         copy_tree "$PROJECT_ROOT/🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command" "$package_root/【MacOS】🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command" || return 1
-        copy_environment_payload "$PROJECT_ROOT/🌍JobsMacEnvVarConfigs" "$package_root/🌍JobsMacEnvVarConfigs" || return 1
+        copy_environment_payload "$PROJECT_ROOT/【MacOS】🌍JobsMacEnvVarConfigs" "$package_root/【MacOS】🌍JobsMacEnvVarConfigs" || return 1
         backend_relative='package/【MacOS】🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/【MacOS】环境管理后端.command/【MacOS】环境管理后端.command'
     else
         copy_environment_payload "$PROJECT_ROOT" "$package_root" || return 1
