@@ -146,7 +146,7 @@ zsh './🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/【MacOS
 脚本规范覆盖、验证与待处理项见[脚本统一审查](./项目相关报告/脚本统一审查.md)。
 
 
-其它平台的默认行为是只读计划；安装和反安装使用显式组件与确认参数。WindowsOS 使用原生 PowerShell / WinGet，Linux 和 FreeBSD 使用系统 Shell 与原生包管理器。各平台入口、组件清单、权限、日志与收据位置见[多平台总览](./🆕新系统配置/README.md)；MacOS 的十阶段不代表其它系统也有 Apple 工具或 Jobs 配置能力。
+WindowsOS 直接运行 PowerShell 文件默认显示只读计划，双击 CMD 进入逐项配置，直接回车跳过该项。其它平台默认显示只读计划。显式安装和反安装仍使用组件与确认参数。WindowsOS 使用原生 PowerShell / WinGet，Linux 和 FreeBSD 使用系统 Shell 与原生包管理器。各平台入口、组件清单、权限、日志与收据位置见[多平台总览](./🆕新系统配置/README.md)；MacOS 的十阶段不代表其它系统也有 Apple 工具或 Jobs 配置能力。
 
 ## 一、<span id="stages">MacOS 十个可选阶段</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -354,7 +354,7 @@ JobsConfigOS/
 
 ## 九、<span id="repository-script-flows">新系统配置脚本</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-八个平台的安装、卸载和图形管理统一放在 [🆕新系统配置](./🆕新系统配置/README.md) 内；[独立卸载入口表](./🆕新系统配置/README.md#uninstall-entrypoints)列出全部实际脚本。MacOS 使用终端多选，WindowsOS 与六个 Unix 平台显式指定组件，各自保留现有收据保护。当前布局与验证范围见[卸载入口资产盘点](./项目相关报告/新系统配置卸载入口资产盘点.md)。
+八个平台的安装、卸载和图形管理统一放在 [🆕新系统配置](./🆕新系统配置/README.md) 内；[独立卸载入口表](./🆕新系统配置/README.md#uninstall-entrypoints)列出全部实际脚本。MacOS 与 WindowsOS 支持终端多选；WindowsOS 和六个 Unix 平台也可使用显式组件参数。各平台沿用本地收据保护。当前布局与验证范围见[卸载入口资产盘点](./项目相关报告/新系统配置卸载入口资产盘点.md)。
 
 ### <span id="jobs-toc-heading-13" data-jobs-toc="v2">[【MacOS】🆕新系统配置.command](./🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/【MacOS】🆕新系统配置.command)</span><!-- jobs-toc:heading-end -->
 
@@ -373,7 +373,7 @@ JobsConfigOS/
 
 > **目的：** 使用 Windows 原生 WinGet 准备所选开发工具，按收据核验反安装。
 
-- 由 PowerShell 或[同目录 CMD 入口](./🆕新系统配置/WindowsOS/【WindowsOS】🆕新系统配置.ps1/【WindowsOS】🆕新系统配置.cmd)启动；默认显示静态计划，不调用包管理器。
+- 由 PowerShell 或[同目录 CMD 入口](./🆕新系统配置/WindowsOS/【WindowsOS】🆕新系统配置.ps1/【WindowsOS】🆕新系统配置.cmd)启动。PowerShell 默认显示静态计划。CMD 双击先展示自述，再逐项选择，确认执行首项后才调用包管理器。
 - 查看清单并显式选择组件，确认安装或卸载后检查系统与既有 WinGet。
 - 逐项复用健康工具、补缺或定向修复，写入日志和归属收据；卸载核对版本、完整目录和注册信息，不确定项保留并报告。
 

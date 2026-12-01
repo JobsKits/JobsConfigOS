@@ -4,16 +4,18 @@
 Created by Jobs on 2026年11月17日，星期二.
 用途：显式选择 Windows 开发组件，预览、补装或按收据反安装。
 影响：写模式调用既有 WinGet，可能请求 UAC；不自动升级、不改系统代理。
-默认：Plan 只列静态清单；Install / Uninstall 必须指定组件并明确确认。
+默认：直接调用为 Plan；双击 CMD 进入 Guided，逐项选择且默认跳过。
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('Help', 'List', 'Plan', 'Install', 'Uninstall')][string]$Mode = 'Plan',
+    [ValidateSet('Help', 'List', 'Plan', 'Guided', 'Install', 'Uninstall')][string]$Mode = 'Plan',
     [string[]]$Components = @(),
     [ValidateSet('Install', 'Uninstall')][string]$Operation = 'Install',
     [switch]$Confirm,
     [string]$StateRoot = '',
-    [switch]$Events
+    [switch]$Events,
+    [string]$StopRequestFile = '',
+    [switch]$SelectForUninstall
 )
 # BEGIN JOBS_TERMINAL_STYLE_V1 - session-only colors; no profile or registry changes.
 # 创建当前控制台的配色快照与能力状态。
@@ -298,12 +300,18 @@ $script:WinGet = $null
 # 展示本入口的用途、默认值与影响范围，不读取外部文档。
 function Show-ScriptIntro {
     Write-Host 'Jobs Windows 新系统配置'
-    Write-Host '默认 Plan；Help / List / Plan 只输出静态清单，不调用 WinGet、不落盘。'
+    Write-Host '双击进入 Guided，逐项补装或修复；直接调用默认 Plan，只输出静态清单。'
     Write-Host 'Install 补装缺失组件、修复已登记但不可用的组件；健康安装直接复用。'
     Write-Host 'Uninstall 仅撤回有本工具收据、版本与完整安装目录指纹一致的新增组件。'
     Write-Host '原有工具、未知归属、目录已变化的工具和 WinGet 自动依赖保留。'
     Write-Host '实际写入会接受所选包及 winget 源许可，可能请求 UAC；不自动重启。'
     Write-Host '不安装 Xcode / CLT / Hammerspoon / JobsMacEnvVarConfigs；不更换默认 Shell。'
+    if ($Mode -eq 'Guided') {
+        Write-Host '先按回车进入选择；每项直接回车跳过，输入任意字符后回车执行。Ctrl+C 可取消。'
+    }
+    if ($SelectForUninstall) {
+        Write-Host '先多选反安装组件，查看计划后再确认。Esc 或 Ctrl+C 可取消。'
+    }
 }
 # 校验组件 ID 并构造显式清单；写模式不接受空选。
 function Initialize-Selection {
@@ -317,12 +325,13 @@ function Initialize-Selection {
 # 输出帮助、组件清单或静态计划；此调用链无目录、日志和包管理器写入。
 function Show-ReadOnlyResult {
     if ($Mode -eq 'Help') {
-        Write-Host '-Mode Help|List|Plan|Install|Uninstall  默认 Plan'
-        Write-Host '-Components git,node,python  必须使用清单 ID；省略时仅在只读模式列出全部。'
+        Write-Host '-Mode Help|List|Plan|Guided|Install|Uninstall  直接调用默认 Plan'
+        Write-Host '-Components git,node,python  必须使用清单 ID；只读与 Guided 可省略。'
         Write-Host '-Operation Install|Uninstall  Plan 的预览操作，默认 Install。'
         Write-Host '-Confirm  自动化的显式写授权；省略时使用默认取消的键盘确认。'
         Write-Host '-StateRoot 路径  可选收据与日志位置；默认当前用户本地应用数据目录。'
         Write-Host '-Events  输出 @@JOBS_EVENT@@ JSON 组件事件，供管理面板读取；默认关闭。'
+        Write-Host '-StopRequestFile  Install 可用本轮标记文件停止后续组件和重试等待。'
         return
     }
     foreach ($component in $script:Selected) {
@@ -549,6 +558,25 @@ function Read-Receipt {
     if ($receipt.Schema -ne 1 -or $receipt.Package -cne $Component.Package -or $receipt.Owner -cne 'JobsSystemBootstrap-WindowsOS') { throw ('收据身份不匹配：' + $Component.Id) }
     return $receipt
 }
+# 在组件之间或网络重试时停止，已经启动的安装器继续走原有核验与收据流程。
+function Assert-InstallNotStopped {
+    if ($Mode -eq 'Install' -and $StopRequestFile -and [IO.File]::Exists($StopRequestFile)) {
+        throw [OperationCanceledException]::new('已停止后续安装；保留已完成组件与收据。')
+    }
+}
+function Wait-PackageRetry {
+    param([int]$Seconds)
+    if ($Mode -ne 'Install' -or -not $StopRequestFile) {
+        Start-Sleep -Seconds $Seconds
+        return
+    }
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    while ($timer.Elapsed.TotalSeconds -lt $Seconds) {
+        Assert-InstallNotStopped
+        Start-Sleep -Milliseconds 250
+    }
+    Assert-InstallNotStopped
+}
 # 显示真实包源和目标后执行单个安装／修复，网络传输错误可中断退避。
 function Invoke-PackageWrite {
     param($Component, [string]$Action)
@@ -569,7 +597,7 @@ function Invoke-PackageWrite {
         $attempt++
         $delay = [Math]::Min(30, $attempt * 3)
         Write-RunMessage ('网络获取失败，第 ' + $attempt + ' 次；' + $delay + ' 秒后重试，Ctrl+C 结束。')
-        Start-Sleep -Seconds $delay
+        Wait-PackageRetry $delay
     }
 }
 # 只补装缺失工具；原有安装修复后也不取得卸载归属。
@@ -621,36 +649,143 @@ function Uninstall-Component {
 }
 # 可选机器事件不替代原日志；真实业务异常仍交给原入口返回非零退出码。
 function Write-ComponentEvent {
-    param([string]$Id, [string]$State)
+    param([string]$Id, [string]$State, [string]$Action)
     if ($Events) {
-        Write-Output ('@@JOBS_EVENT@@' + ([ordered]@{ schema=1; id=$Id; operation=$Mode; state=$State } | ConvertTo-Json -Compress))
+        Write-Output ('@@JOBS_EVENT@@' + ([ordered]@{ schema=1; id=$Id; operation=$Action; state=$State } | ConvertTo-Json -Compress))
     }
 }
 # 顺序安装、逆序卸载；首个不确定状态停止，保留已完成收据供重试。
 function Invoke-SelectedOperation {
-    $items = @($script:Selected)
-    if ($Mode -eq 'Uninstall') { [array]::Reverse($items) }
+    param([object[]]$ComponentsToRun = $script:Selected, [string]$Action = $Mode)
+    $items = @($ComponentsToRun)
+    if ($Action -eq 'Uninstall') { [array]::Reverse($items) }
     foreach ($component in $items) {
-        Write-RunMessage ('组件：' + $component.Id + '；操作：' + $Mode)
-        Write-ComponentEvent $component.Id 'running'
+        Assert-InstallNotStopped
+        Write-RunMessage ('组件：' + $component.Id + '；操作：' + $Action)
+        Write-ComponentEvent $component.Id 'running' $Action
         $script:ComponentResult = 'completed'
         try {
-            if ($Mode -eq 'Install') { Install-Component $component }
+            if ($Action -eq 'Install') { Install-Component $component }
             else { Uninstall-Component $component }
-            Write-ComponentEvent $component.Id $script:ComponentResult
+            Write-ComponentEvent $component.Id $script:ComponentResult $Action
+        } catch [OperationCanceledException] {
+            Write-ComponentEvent $component.Id 'stopped' $Action
+            throw
         } catch {
-            Write-ComponentEvent $component.Id 'failed'
+            Write-ComponentEvent $component.Id 'failed' $Action
             throw
         }
     }
+}
+# 保留空行与输入结束的区别，后者不能授权或继续剩余阶段。
+function Read-ConsoleAnswer {
+    param([string]$Prompt)
+    Write-Host $Prompt -NoNewline
+    return [Console]::ReadLine()
+}
+# 从原有组件清单多选，只生成计划。真正写入由 Main 的确认及后端收据门禁负责。
+function Select-UninstallComponents {
+    if ($Host.Name -ne 'ConsoleHost' -or [Console]::IsInputRedirected -or [Console]::IsOutputRedirected) {
+        throw '交互反安装需要终端。自动化请显式指定组件与确认。'
+    }
+    $answer = Read-ConsoleAnswer '已了解用途和影响，按回车选择反安装组件，输入其它内容取消：'
+    if ($null -eq $answer -or $answer -ne '') { return }
+    $fzf = Get-Command fzf.exe -CommandType Application -ErrorAction SilentlyContinue
+    if (-not $fzf) {
+        throw '未找到 fzf.exe。请先准备 fzf，或通过管理面板及 -Components 选择组件。'
+    }
+    $rows = @($script:Catalog | ForEach-Object { $_.Id + "`t" + $_.Name + '（' + $_.Package + '）' })
+    $consoleEncoding = [Console]::OutputEncoding
+    $fzfOptions = $env:FZF_DEFAULT_OPTS
+    $fzfOptionsFile = $env:FZF_DEFAULT_OPTS_FILE
+    try {
+        $OutputEncoding = [Text.UTF8Encoding]::new($false)
+        [Console]::OutputEncoding = $OutputEncoding
+        $env:FZF_DEFAULT_OPTS = $null
+        $env:FZF_DEFAULT_OPTS_FILE = $null
+        $selectionArguments = @(
+            '--multi', '--no-sort', '--layout=reverse', '--delimiter', "`t", '--with-nth', '2..',
+            '--prompt', '反安装组件 > ', '--header', 'Tab 多选；回车预览；Esc 取消'
+        )
+        $ErrorActionPreference = 'Continue'
+        $choices = @($rows | & $fzf.Source @selectionArguments)
+        $code = $LASTEXITCODE
+    } finally {
+        $env:FZF_DEFAULT_OPTS = $fzfOptions
+        $env:FZF_DEFAULT_OPTS_FILE = $fzfOptionsFile
+        [Console]::OutputEncoding = $consoleEncoding
+    }
+    if ($code -in @(1,130)) { return }
+    if ($code -ne 0) { throw ('fzf 选择失败，退出码：' + $code) }
+    foreach ($choice in $choices) {
+        if ($rows -cnotcontains $choice) { throw '选择器返回无效的组件记录。' }
+        $choice.Split("`t")[0]
+    }
+}
+# 双击安装按组件逐项选择，同一轮复用原安装后端与互斥保护。
+function Invoke-GuidedInstall {
+    if ($Host.Name -ne 'ConsoleHost' -or [Console]::IsInputRedirected -or [Console]::IsOutputRedirected) {
+        throw 'Guided 需要交互终端。自动化可使用 -Mode Plan 或显式指定组件和确认。'
+    }
+    $answer = Read-ConsoleAnswer '已了解用途和影响，按回车进入组件选择，输入其它内容取消：'
+    if ($null -eq $answer -or $answer -ne '') {
+        Write-Host '已取消。'
+        return
+    }
+    $completed = [System.Collections.Generic.List[string]]::new()
+    $skipped = [System.Collections.Generic.List[string]]::new()
+    $failed = [System.Collections.Generic.List[string]]::new()
+    $inputEnded = $false
+    foreach ($component in $script:Selected) {
+        $label = $component.Name + '（' + $component.Id + '，' + $component.Package + '）'
+        Write-RunMessage ('阶段：' + $label)
+        $answer = Read-ConsoleAnswer '回车跳过，输入任意字符后回车执行：'
+        if ($null -eq $answer) {
+            $inputEnded = $true
+            Write-RunMessage '输入已结束，停止选择后续阶段。'
+            break
+        }
+        if ($answer -eq '') {
+            $skipped.Add($component.Id)
+            Write-RunMessage ('已跳过：' + $component.Id)
+            continue
+        }
+        if (-not $script:LockStream) {
+            Assert-WindowsHost # 首次确认执行组件后才校验平台、建锁及检查包管理器。
+            Initialize-WriteContext
+            Resolve-WinGet
+        }
+        try {
+            Invoke-SelectedOperation -ComponentsToRun @($component) -Action Install
+            $completed.Add($component.Id)
+        } catch {
+            $failed.Add($component.Id)
+            Write-RunMessage ('阶段失败：' + $component.Id + '；' + $_.Exception.Message + '。可继续选择后续阶段。')
+        }
+    }
+    Write-RunMessage ('完成 ' + $completed.Count + ' 项，跳过 ' + $skipped.Count + ' 项，失败 ' + $failed.Count + ' 项。')
+    if ($script:LogFile) { Write-RunMessage ('日志：' + $script:LogFile) }
+    if ($failed.Count) { throw ('失败组件：' + ($failed -join '、')) }
+    if ($inputEnded) { throw '组件选择未完成。' }
 }
 # 集中编排自述、计划、确认与受管写入；锁及终端状态由外层 finally 回收。
 function Main {
     Show-ScriptIntro # 先说明用途、只读默认值、安装与反安装边界。
     $script:ErrorActionPreference = 'Stop'
+    if ($SelectForUninstall) {
+        if ($Mode -ne 'Uninstall' -or $Confirm -or $Components.Count) {
+            throw '-SelectForUninstall 仅用于没有预设组件与授权参数的交互反安装。'
+        }
+        $script:Components = @(Select-UninstallComponents)
+        if (-not $script:Components.Count) { Write-Host '已取消。'; return }
+        $script:Operation='Uninstall'
+    }
     Initialize-Selection # 解析显式组件并拒绝写模式空选或未知对象。
     if ($Mode -in @('Help','List','Plan')) { Show-ReadOnlyResult; return }
+    if ($Mode -eq 'Guided') { Invoke-GuidedInstall; return }
+    if ($SelectForUninstall) { Show-ReadOnlyResult }
     if (-not (Confirm-ScriptAction)) { Write-Host '已取消；未创建日志、锁或收据。'; return }
+    Assert-InstallNotStopped # 已收到停止请求时不创建本轮状态，也不调用 WinGet。
     Assert-WindowsHost # 明确确认后核对目标系统与位数。
     Initialize-WriteContext # 准备本轮独立日志和用户级互斥锁。
     Resolve-WinGet # 校验既有包管理器；缺失时给出官方准备入口。
@@ -660,9 +795,12 @@ function Main {
 if ($MyInvocation.InvocationName -ne '.') {
     $terminalState = $null
     try {
-        if ($Mode -in @('Install','Uninstall')) { $terminalState = New-JobsTerminalStyleState; Start-JobsTerminalStyle $terminalState }
+        if ($Mode -in @('Guided','Install','Uninstall')) { $terminalState = New-JobsTerminalStyleState; Start-JobsTerminalStyle $terminalState }
         Main
         exit 0
+    } catch [OperationCanceledException] {
+        Write-RunMessage $_.Exception.Message
+        exit 130
     } catch {
         [Console]::Error.WriteLine('失败：' + $_.Exception.Message)
         exit 1

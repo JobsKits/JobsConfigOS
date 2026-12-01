@@ -1,4 +1,4 @@
-6c545d17284b33035476945ad2f4107f6a5096a600031544180e30236b485fa1  ./BuildReceipt.plist
+6409accbb70de19affaa6ff647271c51d43bf67cfcfa6a77649ddc38953a8477  ./BuildReceipt.plist
 8b20626a4e2b79702c0df84ab9cd72e90b2bb0a517e8ae6eae6dfc4d70b9263e  ./JobsEnvironmentManager.icns
 f228426a9097586dc4290f933fac986296f7da9c4a04c3a211b70253c1327a1b  ./PanelConfiguration.json
 e1762bb430ca49a69ae1ec9250dc86aff6a0284ca1757b1bbb5804d0139f8ad7  ./PanelTranslations.json
@@ -16,10 +16,10 @@ cf6fcf475a046ee86640ab1dbdea31d8019f77fd37b0295f55a2dcf2679fefc2  ./package/【M
 517c242d76e8b2b8eec9019b05cd5f18c29262283427f19f37af0aad304cc52e  ./package/【MacOS】🌍JobsMacEnvVarConfigs/Sys/README.md
 af3bbedbc8d547ccc953ff8e6cec8ea5685b31cc51fd6783d6ec6b2046c13e25  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/README.md
 5b865fe2582167036d1063a6a323a3e249bacf4cf819751fab74b7d1e00a92a6  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/README.md
-f1a19e63821241512f014a3e58f6e74cef84914d03113b5023ffea62cc4fdea2  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/README.md
+e30994e4a776a1e429e3a2475613424ef2cd8ba05547555b4116b04a69c73545  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/README.md
 e103457e204aad5252e5be37456c155f29e44e958567cf69f56e0b4fdf9cfaaa  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/git
-61a520760cebea0291807ee6d784a8534c944a98c736b3ea1199372f9a511896  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/README.md
-8edc2c232e20ddca491cebecabab672573a382d297ff2b69db5bbf798197aec3  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/【MacOS】git.zsh
+83de331e9793a2468deb355610d785fa5b90ad9242b8d15e77a20a206579e973  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/README.md
+77c2237f27d3c0decb6cb1ca498842c1290bbffd77fd5ba351bd946cb2a69177  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/【MacOS】git.zsh
 7d1503db64454f2ab37dd5f1604345f58b6cb5f8a9fc7c7bcf1933a30e7ace11  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/【MacOS】rollback.command/README.md
 5b03e91df0b12c009b182748ba30305feaffaf5e333a51b31272c8d00d5bb62b  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/【MacOS】rollback.command/【MacOS】rollback.command
 84da9bb3454e533528e14c429d8d5513c18618eedef4c3bbc9c5a9bf14c2327b  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/【MacOS】FlutterSDK命令适配.sh/README.md
@@ -144,8 +144,8 @@ b2f7d05d4e6bb1921da86296db0093246165167cf8624166b8bd1f925868f12b  ./package/【M
 e58cc853b6dce58daf18527df07b3ccd49bebcdf7a38ac9e19f4255f32a249af  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】ts.command/【MacOS】ts.command
 0327906530c3638d40af2dce0fd46e57307628c9df1478281fed5e9e3d2a5b35  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】tts.command/README.md
 f0dc9fb89ce5dcb3ff934fb75b728f8716400604d8b84d21742c9d08860feb01  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】tts.command/【MacOS】tts.command
-643ebd9c29aac24f368d9d31976884866ed2d641efa4a4ea1377e3db9c9b4e30  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/README.md
-cdd075e8d400bc05bb6585a68cd50652710090bdb186576b0e25471922d2a427  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/【MacOS】update.command
+af4364799ba9787b5cbd326791e2533c08056e931292a5c2eb121efdd5c080c1  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/README.md
+d901da47593742183eb95587bff172159f006d634c291a0b6eb2d6ee925f45a2  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/【MacOS】update.command
 f40de0169ce2f367a963536ee7c0e8bbfc6c5aaf70768f185e9341cd7b8ed8d0  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】x.command/README.md
 26d2cf9396e669d390c08a7ef0013af327c1cef005fb98be74bdf172e80914af  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】x.command/【MacOS】x.command
 82e238728d6f155b03d0a7e5ce42af0170096be7c8ab105bcd799cde1d6c94a2  ./package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】zz.command/README.md

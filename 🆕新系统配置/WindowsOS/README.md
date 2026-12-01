@@ -22,9 +22,9 @@
 
 | 入口 | 用途 |
 | --- | --- |
-| [新系统配置](./【WindowsOS】🆕新系统配置.ps1/README.md) | `.cmd` 双击查看默认静态计划；`.ps1` 提供清单、计划、安装和卸载 |
-| [反安装快捷入口](./【WindowsOS】↩️卸载新系统配置.ps1/README.md) | 显式选择组件，转交同一收据与指纹检查流程 |
-| [原生管理面板](./【WindowsOS】🧰新系统配置管理.ps1/README.md) | 真实 EXE 或 CMD 双击打开 WinForms；多选、计划、受管执行、日志、三主题十语与后台托盘 |
+| [新系统配置](./【WindowsOS】🆕新系统配置.ps1/README.md) | `.cmd` 双击逐项选择，直接回车跳过；`.ps1` 默认查看静态计划，也可指定清单、安装和卸载 |
+| [反安装快捷入口](./【WindowsOS】↩️卸载新系统配置.ps1/README.md) | 双击用 fzf 多选并预览，确认后转交同一收据与指纹检查流程 |
+| [原生管理面板](./【WindowsOS】🧰新系统配置管理.ps1/README.md) | 真实 EXE 或 CMD 双击打开 WinForms；多选、计划、受管执行、停止后续安装、日志、三主题十语与后台托盘 |
 | [EXE 源码构建工程](./【WindowsOS】🧰新系统配置管理.ps1/Launcher/README.md) | C#／net472／AnyCPU，附官方参考包锁、可复现构建说明与成品回执 |
 | [隔离回归](./Tests/README.md) | 使用函数替身和临时目录，验证生命周期与失败边界 |
 
@@ -41,7 +41,7 @@
 在本目录打开终端；路径包含中文和空格时保留引号。
 
 ```powershell
-# 默认只读计划；没有包管理器或服务器时也可阅读。
+# PowerShell 默认只读计划；双击 CMD 则逐项选择，直接回车跳过。
 & './【WindowsOS】🆕新系统配置.ps1/【WindowsOS】🆕新系统配置.ps1'
 & './【WindowsOS】🆕新系统配置.ps1/【WindowsOS】🆕新系统配置.ps1' -Mode List
 

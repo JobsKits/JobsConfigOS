@@ -72,12 +72,12 @@ zsh "./MacOS/【MacOS】🆕新系统配置.command/【MacOS】🆕新系统配�
 
 ### 2.1、<span id="uninstall-entrypoints">各平台独立卸载入口</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-以下八个入口均位于各自平台目录，与安装入口成对。MacOS 在终端通过 fzf 多选；WindowsOS 与六个 Unix 平台显式传入组件，未指定组件不会隐式全选。图形面板也可对所选组件执行相同的受管卸载。
+以下八个入口均位于各自平台目录，与安装入口成对。MacOS 和 WindowsOS 的终端入口都可通过 fzf 多选并预览。WindowsOS 也支持显式传入组件，六个 Unix 平台使用显式组件参数。图形面板也可对所选组件执行相同的受管卸载。
 
 | 平台 | 独立卸载脚本 | 运行与安全边界 |
 | --- | --- | --- |
 | MacOS | [卸载入口](./MacOS/【MacOS】↩️卸载新系统配置.command/【MacOS】↩️卸载新系统配置.command) | 回车进入选择，查看计划后再用空格确认 |
-| WindowsOS | [卸载入口](./WindowsOS/【WindowsOS】↩️卸载新系统配置.ps1/【WindowsOS】↩️卸载新系统配置.ps1) | 指定 `-Components`；`-Confirm` 为显式执行授权 |
+| WindowsOS | [卸载入口](./WindowsOS/【WindowsOS】↩️卸载新系统配置.ps1/【WindowsOS】↩️卸载新系统配置.ps1) | 交互多选、预览并确认；自动化使用 `-Components` 与 `-Confirm` |
 | Ubuntu | [卸载入口](./Ubuntu/【Ubuntu】↩️卸载新系统配置.sh/【Ubuntu】↩️卸载新系统配置.sh) | 无参仅显示帮助；指定 `--components`，`--yes` 为显式执行授权 |
 | Debian | [卸载入口](./Debian/【Debian】↩️卸载新系统配置.sh/【Debian】↩️卸载新系统配置.sh) | 无参仅显示帮助；指定 `--components`，`--yes` 为显式执行授权 |
 | RockyLinux | [卸载入口](./RockyLinux/【RockyLinux】↩️卸载新系统配置.sh/【RockyLinux】↩️卸载新系统配置.sh) | 无参仅显示帮助；指定 `--components`，`--yes` 为显式执行授权 |

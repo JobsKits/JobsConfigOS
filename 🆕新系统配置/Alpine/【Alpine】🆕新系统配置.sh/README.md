@@ -33,6 +33,8 @@ sudo sh './【Alpine】🆕新系统配置.sh' --uninstall --components git,curl
 
 默认 `--plan`；`--list` 只列目录。所有写操作必须显式选组件；省略 `--yes` 时 fzf 默认取消，缺选择器停止。root/sudo 由用户指定；状态/日志在 `/var/lib/jobs-new-system/Alpine`。健康环境复用，所选不健康组件自动定向修复并复检；`--repair` 为兼容参数。无归属、版本变化或依赖阻断保留并返回非零，不自动清理依赖。
 
+交互式写入前确认和配色恢复确认在支持样式的终端使用红色粗体。包管理器输出实时显示，URL 使用绿色下划线，日志去除 ANSI。重定向、空值 `NO_COLOR` 及纯文本模式保留可读纯文本。
+
 ## 二、<span id="validation">验证边界</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 已做 `sh -n` 与假命令隔离回归，未运行目标OS真实安装/反安装；最低版本、软件仓、权限及终端行为待原生验证。版本收据不等于包文件快照恢复。

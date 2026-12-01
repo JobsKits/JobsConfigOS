@@ -6,7 +6,7 @@
 	<dict>
 		<key>Resources/BuildReceipt.plist</key>
 		<data>
-		8nO2IhQ/khZHakRdDJaI7AXEODk=
+		w18dpUmWu5uW7v6BvwV8qt/fRbM=
 		</data>
 		<key>Resources/JobsEnvironmentManager.icns</key>
 		<data>
@@ -22,7 +22,7 @@
 		</data>
 		<key>Resources/Payload.sha256</key>
 		<data>
-		4WXxc5anEIyP1j9APVP3AhaZ+f8=
+		OJXNcnMSINj46gsdre99HF5h4xw=
 		</data>
 		<key>Resources/package/【MacOS】🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/README.md</key>
 		<data>
@@ -82,7 +82,7 @@
 		</data>
 		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/README.md</key>
 		<data>
-		CmIhvN/B47TBn7uOb3MU49nrvl8=
+		3DrVBGt6vo4kWnbo1c5Djsv5h3o=
 		</data>
 		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/git</key>
 		<data>
@@ -90,11 +90,11 @@
 		</data>
 		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/README.md</key>
 		<data>
-		6zHW0kn9obH/jzAM6FhtpQCwTVw=
+		hKhYwrIVNBcGwVacTgx9VbDYkDQ=
 		</data>
 		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/【MacOS】git.zsh</key>
 		<data>
-		2v0T6A/CWmrOVE0U3nmg8SVCIdg=
+		M59dlatoT1RZFLywJ/frdAN2Ptk=
 		</data>
 		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/【MacOS】rollback.command/README.md</key>
 		<data>
@@ -594,11 +594,11 @@
 		</data>
 		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/README.md</key>
 		<data>
-		/98pGHOBmn4M7xctqeU2AVP1Vrk=
+		T0wdvVFgTrxavHtcJW8BYGstOxU=
 		</data>
 		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/【MacOS】update.command</key>
 		<data>
-		dl1uTAru+cvwGntAmnB6RGB6Mao=
+		hzbHkVn0ivdPmD/9ZWM2uJ/M5ME=
 		</data>
 		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】x.command/README.md</key>
 		<data>
@@ -731,7 +731,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			bFRdFyhLMwNUdpRa0vQQf2pQlqYAAxVEGA4wI2tIX6E=
+			ZAmsy7cN4Zr/qm/2RyccUdQ79nz8+mp3ZJ3cOJU6hHc=
 			</data>
 		</dict>
 		<key>Resources/JobsEnvironmentManager.icns</key>
@@ -759,7 +759,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			+U0RWD2Qpr2l5hIktXG9vLfcQU9Gr02By21aGuzhIis=
+			UT9doJFZcfmnFzajfHi+2bVcWQJfaX0Hy9wSEO0eagU=
 			</data>
 		</dict>
 		<key>Resources/package/【MacOS】🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/README.md</key>
@@ -864,7 +864,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			8aGeY4ISQVEvAUo+WPbnTO+EkU0DETtQI//qYsxP3qI=
+			4wmU5Kd2oeQp46JHVhNCTvLNi6BVR1VbQRawSmnHNUU=
 			</data>
 		</dict>
 		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/git</key>
@@ -878,14 +878,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			YaUgdgzr6gKRgH7m14SoU0yUSpjHNrPqEZk3L5pRGJY=
+			g94zHpeTokaN6zVWENeF+luQrZJCuNFed6IKIGV56XM=
 			</data>
 		</dict>
 		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/bin/【MacOS】git.zsh/【MacOS】git.zsh</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			jtwsIy4g3cpJHOvsq6tnJXOjgtKX/ytp21u/eYGXrsM=
+			d8IjfyfTwN7LbLHKSYhCwSkLv/13/VujUb2UbLKmkXc=
 			</data>
 		</dict>
 		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/_lib/jobs_git_network_strategy/【MacOS】rollback.command/README.md</key>
@@ -1760,14 +1760,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZD69nCmqwk82jZ0xl2iEhm7S1kHvpKTqE3fj25ybTjA=
+			r0NkeZupeHtcvTJnkeJTPAgFbpMSkqXC6xIe/dXAgME=
 			</data>
 		</dict>
 		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】update.command/【MacOS】update.command</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			zdB16NQAvAW7ZYWmjNUGUnEAkL2xhldrDiVHGSLSpCc=
+			2QHaR1k3Qhg+uVWHv/FyFZ8AbWNMKRoLbrLW7pJfRaI=
 			</data>
 		</dict>
 		<key>Resources/package/【MacOS】🌍JobsMacEnvVarConfigs/scripts/【MacOS】x.command/README.md</key>

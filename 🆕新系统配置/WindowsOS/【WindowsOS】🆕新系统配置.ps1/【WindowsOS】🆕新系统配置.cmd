@@ -14,12 +14,14 @@ for %%F in ("%~dp0*.ps1") do (
 if not "%jobs_count%"=="1" goto missing_script
 set "jobs_engine=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 if not exist "%jobs_engine%" goto missing_engine
+if defined jobs_pause goto guided_install
 "%jobs_engine%" -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%jobs_script%" %*
+endlocal & exit /b %errorlevel%
+:guided_install
+"%jobs_engine%" -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%jobs_script%" -Mode Guided
 set "jobs_result=%errorlevel%"
-if defined jobs_pause (
-    echo Press any key to close this window.
-    pause >nul
-)
+echo Press any key to close this window.
+pause >nul
 endlocal & exit /b %jobs_result%
 :missing_script
 >&2 echo Expected exactly one PowerShell implementation in this package.

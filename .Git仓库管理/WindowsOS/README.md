@@ -28,7 +28,7 @@
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、环境、日志与失败 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-需要系统 `powershell.exe` 和已构建本平台 EXE；缺少或清单无效时显示错误并返回非零。原生界面提示使用系统 Windows Forms；应用日志位置见[总说明](../README.md#safety)，启动器不另建业务日志。
+需要系统 `powershell.exe` 和已构建本平台 EXE；缺少或清单无效时显示错误并返回非零。终端输出失败原因，交互桌面上使用系统 Windows Forms 同步提示。启动入口查验本地辅助脚本并转交原参数；解析源码目录名时临时使用 UTF-8 代码页，调用 PowerShell 前恢复原代码页。应用日志位置见[总说明](../README.md#safety)，启动器不另建业务日志。
 
 首次使用先在 Windows 运行[本端构建入口](../【Windows】📦生成exe.bat/README.md)。本轮仅交付本端源码与构建方法，实际 Windows 构建／桌面运行待验。
 

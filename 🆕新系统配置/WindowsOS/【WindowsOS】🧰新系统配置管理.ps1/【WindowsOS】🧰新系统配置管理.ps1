@@ -39,7 +39,7 @@ function Get-PanelText {
 }
 # 只返回封闭的后端命令，不用命令行字符串拼接组件或路径。
 function New-PanelWorkerCommand {
-    param([string]$Mode,[string]$Operation,[string[]]$Ids)
+    param([string]$Mode,[string]$Operation,[string[]]$Ids,[string]$StopRequestFile='')
     if ($Mode -notin @('Plan','Install','Uninstall')) { throw 'Invalid mode.' }
     if ($Operation -notin @('Install','Uninstall')) { throw 'Invalid operation.' }
     if ($Ids.Count -eq 0) { throw 'No components selected.' }
@@ -50,6 +50,9 @@ function New-PanelWorkerCommand {
     $idLiteral = "'" + ($Ids -join ',').Replace("'", "''") + "'"
     $command = '[Console]::OutputEncoding = New-Object Text.UTF8Encoding($false); $OutputEncoding = [Console]::OutputEncoding; & ' + $pathLiteral + ' -Mode ' + $Mode + ' -Operation ' + $Operation + ' -Components ' + $idLiteral
     if ($Mode -ne 'Plan') { $command += ' -Confirm -Events' }
+    if ($Mode -eq 'Install' -and $StopRequestFile) {
+        $command += " -StopRequestFile '" + $StopRequestFile.Replace("'", "''") + "'"
+    }
     return $command
 }
 # 拒绝重解析点，偏好和日志不能穿过联接目录写入其它位置。
@@ -229,6 +232,11 @@ function Update-PanelAvailability {
     $script:PanelPreview.Enabled=(-not $busy -and $script:PanelSelected.Count -gt 0)
     $script:PanelExecute.Enabled=$script:PanelPreview.Enabled
     $script:PanelExecute.Text=Get-PanelText $(if ($script:PanelOperation.SelectedIndex -eq 1) { 'Uninstall selected' } else { 'Install selected' })
+    $canRequestStop=($busy -and [bool]$script:PanelStopFile)
+    $script:PanelStop.Visible=$canRequestStop
+    $script:PanelStop.Enabled=($canRequestStop -and -not $script:PanelStopRequested)
+    $script:PanelStop.Text=Get-PanelText $(if ($script:PanelStopRequested) { 'Stop requested' } else { 'Stop acquisition / next steps' })
+    $script:PanelStop.AccessibleName=$script:PanelStop.Text
     $script:PanelCount.Text=(Get-PanelText 'Selected {0} / {1}; visible {2}') -f $script:PanelSelected.Count,$script:PanelCatalog.Count,$script:PanelGrid.Rows.Count
     $script:PanelTrayExit.Enabled=-not $busy
 }
@@ -257,14 +265,14 @@ function Receive-PanelLine {
     if ($Line.StartsWith('@@JOBS_EVENT@@',[StringComparison]::Ordinal)) {
         $event=$Line.Substring(14) | ConvertFrom-Json -ErrorAction Stop
         if ($event.schema -ne 1 -or -not $script:PanelRunIds.ContainsKey([string]$event.id) -or $event.operation -cne $script:PanelRunOperation) { throw 'Invalid component event identity.' }
-        $keys=@{ running=$(if ($script:PanelRunOperation -eq 'Install') { 'Installing…' } else { 'Uninstalling…' }); completed='Completed'; reused='Reused existing tool'; skipped='Nothing to uninstall'; failed='Failed: see log' }
+        $keys=@{ running=$(if ($script:PanelRunOperation -eq 'Install') { 'Installing…' } else { 'Uninstalling…' }); completed='Completed'; reused='Reused existing tool'; skipped='Nothing to uninstall'; failed='Failed: see log'; stopped='Stopped' }
         if (-not $keys.ContainsKey([string]$event.state)) { throw 'Invalid component event state.' }
         $script:PanelStatuses[[string]$event.id]=$keys[[string]$event.state]
         $script:PanelRunResults[[string]$event.id]=[string]$event.state
         $kind='info'
         if ($event.state -in @('completed','reused')) { $kind='success' }
         elseif ($event.state -eq 'failed') { $kind='error' }
-        elseif ($event.state -eq 'skipped') { $kind='warning' }
+        elseif ($event.state -in @('skipped','stopped')) { $kind='warning' }
         Add-PanelLog ($event.id+': '+(Get-PanelText $keys[[string]$event.state])) $kind
         Update-PanelRows
         $done=@($script:PanelRunResults.Values | Where-Object { $_ -ne 'running' }).Count
@@ -279,9 +287,14 @@ function Start-PanelOperation {
     $mode=$(if ($Preview) { 'Plan' } else { $operation })
     $ids=@($script:PanelCatalog | Where-Object { $script:PanelSelected.ContainsKey($_.Id) } | ForEach-Object { $_.Id })
     try {
-        $command=New-PanelWorkerCommand $mode $operation $ids
         Assert-PanelPlainPath $script:PanelStateRoot
         [void][IO.Directory]::CreateDirectory($script:PanelStateRoot)
+        $script:PanelStopRequested=$false
+        $script:PanelStopFile=$null
+        if ($mode -eq 'Install') {
+            $script:PanelStopFile=Join-Path $script:PanelStateRoot ('stop-'+[Guid]::NewGuid().ToString('N')+'.request')
+        }
+        $command=New-PanelWorkerCommand $mode $operation $ids $script:PanelStopFile
         $script:PanelLogFile=Join-Path $script:PanelStateRoot ('panel-'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'-'+[Guid]::NewGuid().ToString('N')+'.log')
         [IO.File]::WriteAllText($script:PanelLogFile,'',(New-Object Text.UTF8Encoding($false)))
         $script:PanelRunIds=@{}; $script:PanelRunResults=@{}; $script:PanelRunOperation=$operation; $script:PanelRunPreview=$Preview; $script:PanelProtocolFailed=$false
@@ -298,6 +311,21 @@ function Start-PanelOperation {
         Update-PanelRows
     } catch { if ($worker -and -not $script:PanelWorker) { $worker.Dispose() }; Add-PanelLog $_.Exception.Message 'error'; $script:PanelStatusKey='Task failed' }
     Update-PanelAvailability
+}
+# 请求只属于当前安装。后端在安全检查点返回，已启动的安装器正常运行。
+function Request-PanelStop {
+    if (-not $script:PanelWorker -or -not $script:PanelStopFile -or $script:PanelStopRequested) { return }
+    try {
+        Assert-PanelPlainPath $script:PanelStopFile
+        $marker=[IO.File]::Open($script:PanelStopFile,[IO.FileMode]::CreateNew)
+        $marker.Dispose()
+        $script:PanelStopRequested=$true
+        $script:PanelStatusKey='Stop requested'
+        Add-PanelLog (Get-PanelText 'Stop requested. The current safe unit will finish before stopping.') 'warning'
+        Update-PanelAvailability
+    } catch {
+        Add-PanelLog $_.Exception.Message 'error'
+    }
 }
 # 两个内核对象共用一个会话内的面板身份，复制或改名不会改变它。
 function Open-PanelInstance {
@@ -372,6 +400,7 @@ function Request-PanelClose {
 # 构造自适应原生窗体、稳定选择表格和独立滚动日志。
 function New-PanelWindow {
     $script:PanelWorker=$null; $script:PanelCanExit=$false; $script:PanelLogFile=$null; $script:PanelLogCharacters=0
+    $script:PanelStopFile=$null; $script:PanelStopRequested=$false
     $script:PanelSegments=New-Object 'System.Collections.Generic.List[object]'
     $script:PanelSelected=@{}; $script:PanelStatuses=@{}; $script:PanelDurations=@{ Install=[TimeSpan]::Zero; Uninstall=[TimeSpan]::Zero }; $script:PanelStatusKey='Ready. Select features and choose an action.'
     foreach ($item in $script:PanelCatalog) { $script:PanelStatuses[$item.Id]='Ownership unknown' }
@@ -405,7 +434,7 @@ function New-PanelWindow {
     $script:PanelLog=New-Object Jobs.Setup.PanelLog; $script:PanelLog.Dock='Fill'; $script:PanelLog.ReadOnly=$true; $script:PanelLog.DetectUrls=$false; $script:PanelLog.WordWrap=$false; $script:PanelLog.Font=New-Object Drawing.Font('Consolas',10); $split.Panel2.Controls.Add($script:PanelLog)
     $footer=New-Object Windows.Forms.FlowLayoutPanel; $footer.AutoSize=$true; $footer.Dock='Fill'; $outer.Controls.Add($footer,0,4)
     $script:PanelOperation=New-Object Windows.Forms.ComboBox; $script:PanelOperation.DropDownStyle='DropDownList'; $script:PanelOperation.Width=160; [void]$script:PanelOperation.Items.AddRange(@('Install','Uninstall')); $script:PanelOperation.SelectedIndex=0; $footer.Controls.Add($script:PanelOperation)
-    foreach ($spec in @(@('PanelPreview','Preview plan'),@('PanelExecute','Install selected'),@('PanelCopy','Copy log'),@('PanelOpenLog','Log file'))) { $button=New-Object Windows.Forms.Button; $button.AutoSize=$true; $footer.Controls.Add($button); Set-Variable -Scope Script -Name $spec[0] -Value $button; $script:PanelLabels.Add(@{ Control=$button; Key=$spec[1] }) }
+    foreach ($spec in @(@('PanelPreview','Preview plan'),@('PanelExecute','Install selected'),@('PanelStop','Stop acquisition / next steps'),@('PanelCopy','Copy log'),@('PanelOpenLog','Log file'))) { $button=New-Object Windows.Forms.Button; $button.AutoSize=$true; $footer.Controls.Add($button); Set-Variable -Scope Script -Name $spec[0] -Value $button; $script:PanelLabels.Add(@{ Control=$button; Key=$spec[1] }) }
     $script:PanelFollow=New-Object Windows.Forms.CheckBox; $script:PanelFollow.AutoSize=$true; $script:PanelFollow.Checked=$true; $footer.Controls.Add($script:PanelFollow); $script:PanelLabels.Add(@{ Control=$script:PanelFollow; Key='Auto-scroll' })
     $bottom=New-Object Windows.Forms.TableLayoutPanel; $bottom.AutoSize=$true; $bottom.Dock='Fill'; $bottom.ColumnCount=1; $outer.Controls.Add($bottom,0,5)
     $license=New-Object Windows.Forms.Label; $license.AutoSize=$true; $license.MaximumSize=New-Object Drawing.Size(1500,0); $bottom.Controls.Add($license); $script:PanelLabels.Add(@{ Control=$license; Key='Accept the selected packages and WinGet source licenses; Windows may request UAC. No automatic restart.' })
@@ -421,6 +450,7 @@ function New-PanelWindow {
 }
 # 原生事件只在 GUI 线程处理；关闭保护覆盖窗口关闭和正常应用退出。
 function Connect-PanelEvents {
+    $script:PanelStop.Add_Click({ Request-PanelStop })
     $script:PanelGrid.Add_CellValueChanged({ param($sender,$eventArgs) if ($eventArgs.RowIndex -ge 0 -and $eventArgs.ColumnIndex -eq 0) { $row=$sender.Rows[$eventArgs.RowIndex]; if ($row.Tag) { if ($script:PanelWorker) { $row.Cells[0].Value=[bool]$script:PanelSelected.ContainsKey([string]$row.Tag); return }; if ([bool]$row.Cells[0].Value) { $script:PanelSelected[[string]$row.Tag]=$true } else { $script:PanelSelected.Remove([string]$row.Tag) }; Update-PanelAvailability } } })
     $script:PanelForm.Add_Resize({ $width=[Math]::Max(200,$script:PanelForm.ClientSize.Width-50); $script:PanelIntro.MaximumSize=New-Object Drawing.Size($width,0); $script:PanelLicense.MaximumSize=New-Object Drawing.Size($width,0); $script:PanelStatus.MaximumSize=New-Object Drawing.Size($width,0) })
     $script:PanelSearch.Add_TextChanged({ Update-PanelRows })
@@ -460,19 +490,37 @@ function Update-PanelWorker {
         if (-not $script:PanelRunPreview) { $script:PanelDurations[$script:PanelRunOperation]=$script:PanelRunWatch.Elapsed }
         if ($script:PanelWorker.Finished) {
             $code=$script:PanelWorker.ExitCode; $script:PanelRunWatch.Stop(); $script:PanelWorker.Dispose(); $script:PanelWorker=$null
+            $stopped=($code -eq 130 -and $script:PanelStopRequested -and -not $script:PanelProtocolFailed)
+            if ($script:PanelStopRequested) {
+                try {
+                    Assert-PanelPlainPath $script:PanelStopFile
+                    [IO.File]::Delete($script:PanelStopFile)
+                } catch {
+                    Add-PanelLog $_.Exception.Message 'error'
+                }
+            }
+            $script:PanelStopFile=$null
+            $script:PanelStopRequested=$false
             if ($script:PanelRunPreview) { $script:PanelStatusKey=$(if ($code -eq 0) { 'Plan ready' } else { 'Task failed' }) }
             else {
-                $counts=@{ completed=0; reused=0; skipped=0; failed=0; notrun=0 }
+                $counts=@{ completed=0; reused=0; skipped=0; failed=0; notrun=0; stopped=0 }
                 foreach ($id in $script:PanelRunIds.Keys) {
                     if (-not $script:PanelRunResults.ContainsKey($id)) { $counts.notrun++; $script:PanelStatuses[$id]='Not run' }
                     elseif ($script:PanelRunResults[$id] -eq 'running') { $counts.failed++; $script:PanelStatuses[$id]='Failed: see log' }
                     else { $counts[$script:PanelRunResults[$id]]++ }
                 }
-                $summary=(Get-PanelText 'Finished: {0} completed, {1} reused, {2} skipped, {3} failed, {4} not run') -f $counts.completed,$counts.reused,$counts.skipped,$counts.failed,$counts.notrun
-                Add-PanelLog $summary $(if ($code -ne 0 -or $script:PanelProtocolFailed -or $counts.failed -or $counts.notrun) { 'error' } else { 'success' })
-                $script:PanelStatusKey=$(if ($code -ne 0 -or $script:PanelProtocolFailed -or $counts.failed -or $counts.notrun) { 'Task failed' } else { 'Completed' })
+                if ($stopped) {
+                    $summary=(Get-PanelText 'Stopped: {0} succeeded, {1} failed, {2} stopped, {3} not run') -f ($counts.completed+$counts.reused),$counts.failed,$counts.stopped,$counts.notrun
+                    Add-PanelLog $summary 'warning'
+                    $script:PanelStatusKey='Stopped'
+                } else {
+                    $summary=(Get-PanelText 'Finished: {0} completed, {1} reused, {2} skipped, {3} failed, {4} not run') -f $counts.completed,$counts.reused,$counts.skipped,$counts.failed,$counts.notrun
+                    $failed=($code -ne 0 -or $script:PanelProtocolFailed -or $counts.failed -or $counts.notrun -or $counts.stopped)
+                    Add-PanelLog $summary $(if ($failed) { 'error' } else { 'success' })
+                    $script:PanelStatusKey=$(if ($failed) { 'Task failed' } else { 'Completed' })
+                }
             }
-            Add-PanelLog ((Get-PanelText 'Exit code: {0}') -f $code) $(if ($code -ne 0) { 'error' } else { 'info' })
+            Add-PanelLog ((Get-PanelText 'Exit code: {0}') -f $code) $(if ($stopped) { 'warning' } elseif ($code -ne 0) { 'error' } else { 'info' })
             $script:PanelProgress.Value=100; Update-PanelRows
         }
     }

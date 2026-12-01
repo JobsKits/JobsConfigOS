@@ -21,7 +21,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-[实施脚本](./【WindowsOS】🆕新系统配置.ps1)使用系统 [**Windows PowerShell 5.1**](https://learn.microsoft.com/powershell/scripting/windows-powershell/overview)；[双击入口](./【WindowsOS】🆕新系统配置.cmd)只负责解释器、路径、参数和真实退出码透传；无参数启动在显示默认计划后等待按键，便于双击阅读，有参数调用不暂停。默认 `Plan` 只输出静态清单，不联网、不调用包管理器、不创建收据、日志或锁。实际写入要求 Windows 10 1809 64 位及 [**WinGet 1.8+**](https://learn.microsoft.com/windows/package-manager/winget/)。
+[实施脚本](./【WindowsOS】🆕新系统配置.ps1)使用系统 [**Windows PowerShell 5.1**](https://learn.microsoft.com/powershell/scripting/windows-powershell/overview)；[双击入口](./【WindowsOS】🆕新系统配置.cmd)负责定位解释器与实施脚本。无参数调用进入 `Guided` 并在结束后等待按键，有参数调用直接透传参数及退出码。单独运行 PowerShell 文件默认 `Plan`，只输出静态清单，不联网、不调用包管理器、不创建收据、日志或锁。实际写入要求 Windows 10 1809 64 位及 [**WinGet 1.8+**](https://learn.microsoft.com/windows/package-manager/winget/)。
 
 ## 一、<span id="components">组件清单</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -54,8 +54,8 @@
 
 | 参数 | 默认与行为 |
 | --- | --- |
-| `-Mode` | `Plan`；支持 `Help`、`List`、`Plan`、`Install`、`Uninstall` |
-| `-Components` | 只读省略时列全部；写模式必须显式选择，支持数组或逗号分隔 ID |
+| `-Mode` | `Plan`；支持 `Help`、`List`、`Plan`、`Guided`、`Install`、`Uninstall` |
+| `-Components` | 只读与 `Guided` 省略时列出全部可选项；`Install`、`Uninstall` 须指定数组或逗号分隔 ID |
 | `-Operation` | `Install`；仅决定 `Plan` 预览安装或卸载 |
 | `-Confirm` | 默认关闭；自动化必须显式传入才允许无人值守写入 |
 | `-StateRoot` | 默认当前用户本地应用数据中的 `JobsSystemBootstrap/WindowsOS`；可以显式指定其它收据与日志目录 |
@@ -69,7 +69,9 @@
 & './【WindowsOS】🆕新系统配置.ps1' -Mode Uninstall -Components git
 ```
 
-交互确认默认取消，使用方向键或 Tab 切换至执行后回车；Esc 或默认回车取消。非交互写入未传 `-Confirm` 时失败，不把输入结束当成授权。空组件、未知 ID、错误参数均不写入。只读计划不承诺反映实际安装状态，实际执行时才复检。
+双击或显式运行 `-Mode Guided` 后先按回车进入组件选择。每项直接回车跳过，输入任意字符后回车才执行。选中首项之后才建立工作目录并探测 WinGet。单项失败后可以继续选择其它项目，最终汇总完成、跳过、失败和日志位置。全部跳过时不会写入。
+
+`Install` 和 `Uninstall` 的交互确认默认取消，使用方向键或 Tab 切换至执行后回车；Esc 或默认回车取消。非交互写入未传 `-Confirm` 时失败，不把输入结束当成授权。空组件、未知 ID、错误参数均不写入。只读计划不承诺反映实际安装状态，实际执行时才复检。
 
 ## 三、<span id="lifecycle">安装、修复与反安装边界</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -79,7 +81,7 @@
 - 独立注册信息与完整安装目录均可核对时，保存所有文件内容、目录节点（含空目录）及注册信息的 SHA-256 指纹，状态为 `Installed`。目录不存在、注册信息不唯一、安装位置缺失、无法读取或含联接／符号链接时，状态为 `InstalledManualUndo`；软件已安装，但自动反安装会保留并返回未完成。**并非全部组件都能自动反安装。**
 - 反安装逆序处理，仅操作本工具新增且版本、目录与注册信息未变的组件。原有安装、缺少收据、升级或新增／修改文件、空目录变化均保留并返回非零。收据确认的组件已被外部卸载时只更新收据；重复反安装不再启动卸载器。
 - 只调用精确包 ID 的官方卸载器，不清理 WinGet 自动依赖，不清空项目、软件用户配置、缓存、数据库、账户或其它共享环境。所选开发工具可能被工程使用，执行反安装前自行核对影响；上游卸载器对自身配置的处理以该软件行为为准。
-- 首个失败或不确定状态会停止后续组件，已完成项保留收据。可识别的 DNS、连接和传输超时错误按上限 30 秒退避重试，Ctrl+C 可结束；其它确定错误直接失败，不反复重放其它业务，不自动重启机器。
+- 显式 `Install` 和 `Uninstall` 遇到首个失败或不确定状态即停止；`Guided` 可以继续选择其它独立组件，最终返回非零。已完成项保留收据。可识别的 DNS、连接和传输超时错误按上限 30 秒退避重试，Ctrl+C 可结束；其它确定错误直接失败，不反复重放其它业务，不自动重启机器。
 
 ## 四、<span id="logs">来源、日志与运行限制</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -93,6 +95,6 @@
 
 已在 macOS 的 PowerShell 7 运行时执行[隔离生命周期回归](../Tests/README.md)，覆盖默认只读、取消、失败、收据、内容与版本变化、坏 JSON、并发锁和保守反安装；实际 WinGet、注册表、UAC、Windows PowerShell 5.1 与 CMD 透传仍待 Windows 实机验证。源码按 5.1 语法编写，中文 `.ps1` 使用 UTF-8 BOM；Parser 与本地隔离回归通过不能代替上述实机结果。
 
-管理面板可以显式传入 `-Events`，在原日志之外读取 `@@JOBS_EVENT@@` 前缀的单行 JSON：`schema=1`、`id`、`operation`、`state`。状态为 `running / completed / reused / skipped / failed`，缺省不输出事件；首项失败照常返回非零并停止后续，未开始项不发成功事件。它只增加结果通道，不改变授权、收据和卸载条件。
+管理面板可以显式传入 `-Events`，在原日志之外读取 `@@JOBS_EVENT@@` 前缀的单行 JSON：`schema=1`、`id`、`operation`、`state`。状态为 `running / completed / reused / skipped / failed`，缺省不输出事件。显式执行首项失败时返回非零并停止后续，未开始项不发成功事件。面板在安装中传入本轮 `-StopRequestFile`。重试等待或下一个组件开始前发现标记则返回 130；当前组件已完成时先核验并保存收据，重试中的组件会发出 `stopped` 事件。它只增加结果通道，不改变授权、收据和卸载条件。
 
 <a id="🔚" href="#前言">我是有底线的➤点我回到首页</a>

@@ -406,7 +406,16 @@ JOBS_STYLE_APPLIED
     if ! (umask 077; {
         printf '#!/bin/sh\n'
         printf '[ -t 0 ] && [ "$(tty)" = '\''%s'\'' ] || { printf '\''请在原终端运行恢复入口。\\n'\'' >&2; exit 1; }\n' "$jobs_style_tty"
-        printf 'printf '\''本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：'\'' >&2\n'
+        cat <<'JOBS_UNIX_RESTORE_PROMPT'
+jobs_restore_prompt='本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：'
+if [ -t 2 ] && [ -n "${TERM:-}" ] && [ "$TERM" != dumb ] && [ -z "${NO_COLOR+x}" ] &&
+   [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+   ! env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
+    printf '\033[1;31m%s\033[0m' "$jobs_restore_prompt" >&2
+else
+    printf '%s' "$jobs_restore_prompt" >&2
+fi
+JOBS_UNIX_RESTORE_PROMPT
         printf 'IFS= read -r jobs_restore_choice\n[ "$jobs_restore_choice" = YES ] || exit 1\n'
         printf 'printf '\''%%s\\033[0m'\'' '\''%s'\'' > /dev/tty\n' "$jobs_style_saved"
     } > "$jobs_style_recovery"); then
@@ -542,6 +551,124 @@ LOCK_HELD=0
 OUTCOME=0
 APT_INDEX_READY=0
 CURRENT_PENDING=''
+# 仅当前交互终端允许控制码，空值 NO_COLOR 也禁用。
+jobs_unix_color_ready() {
+    [ -n "${TERM:-}" ] && [ "$TERM" != dumb ] && [ -z "${NO_COLOR+x}" ] &&
+        [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+        ! env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'
+}
+# 保留确认文案和读取语义；展示完立即复位。
+jobs_unix_prompt() {
+    if [ -t 0 ] && [ -t 1 ] && jobs_unix_color_ready; then
+        printf '\033[1;31m%s\033[0m' "$1"
+    else
+        printf '%s' "$1"
+    fi
+}
+# 子进程输出和命令日志走同一展示过滤器，保持 stdout 与退出码。
+jobs_unix_log_stream() {
+    jobs_unix_color=0
+    if [ -t 1 ] && jobs_unix_color_ready; then jobs_unix_color=1; fi
+    JOBS_UNIX_LOG_FILE="${LOG_FILE}" LC_ALL=C awk -v color="${jobs_unix_color}" '
+    # URL 范围只在展示文本上识别；不会改写真实请求或输出数据。
+    function urlInit() {
+      urlPattern = "[A-Za-z][A-Za-z0-9+.-]*://[^[:space:]<>\"" sprintf("%c", 39) esc "]+"
+      urlPunctuationCount = split("，|。|；|：|！|？|、|（|）|【|】|《|》|「|」|『|』|“|”|‘|’", urlPunctuation, "\\|")
+    }
+    function urlCount(value, token, total, idx) {
+      total = 0
+      for (idx = 1; idx <= length(value); idx++) if (substr(value, idx, 1) == token) total++
+      return total
+    }
+    function urlTrim(value, idx, at, last) {
+      for (idx = 1; idx <= urlPunctuationCount; idx++) {
+        at = index(value, urlPunctuation[idx])
+        if (at) value = substr(value, 1, at - 1)
+      }
+      while (length(value)) {
+        last = substr(value, length(value), 1)
+        if (index(".,;:!?", last) > 0 || (last == ")" && urlCount(value, ")") > urlCount(value, "(")) ||
+            (last == "]" && urlCount(value, "]") > urlCount(value, "[")) || (last == "}" && urlCount(value, "}") > urlCount(value, "{"))) {
+          value = substr(value, 1, length(value) - 1)
+        } else break
+      }
+      return value
+    }
+    function urlClean(value, preserve, output, token, start, size) {
+      gsub(esc "\\][^" esc sprintf("%c", 7) "]*(" sprintf("%c", 7) "|" esc "\\\\)", "", value)
+      output = ""
+      while (match(value, esc "\\[[0-?]*[ -/]*[@-~]")) {
+        start = RSTART; size = RLENGTH; token = substr(value, start, size)
+        output = output substr(value, 1, start - 1)
+        if (preserve && token ~ /m$/) output = output token
+        value = substr(value, start + size)
+      }
+      return output value
+    }
+    # 保存原 SGR 的有效序列；RGB 中的零值不能误认为整体复位。
+    function urlTrack(tokens, token, code, idx, total, reset, fields) {
+      while (match(tokens, esc "\\[[0-9;:]*m")) {
+        token = substr(tokens, RSTART, RLENGTH)
+        tokens = substr(tokens, RSTART + RLENGTH)
+        code = substr(token, 3, length(token) - 3); reset = (code == "")
+        total = split(code, fields, ";")
+        for (idx = 1; idx <= total; idx++) {
+          if (fields[idx] == "0") reset = 1
+          if ((fields[idx] == "38" || fields[idx] == "48" || fields[idx] == "58") && idx < total) {
+            if (fields[idx + 1] == "2") idx += 4
+            else if (fields[idx + 1] == "5") idx += 2
+          }
+        }
+        if (reset) urlActive = ""
+        urlActive = urlActive token
+      }
+    }
+    # 用可见字符位置映射原 SGR，URL 内已有样式也会重新覆为绿下划线。
+    function urlRender(value, output, visible, rest, key, at, size, token, idx, offset, url, inURL) {
+      value = urlClean(value, color)
+      if (!color) return value
+      for (key in urlStyles) delete urlStyles[key]
+      for (key in urlStarts) delete urlStarts[key]
+      for (key in urlEnds) delete urlEnds[key]
+      visible = ""; rest = value
+      while (match(rest, esc "\\[[0-9;:]*m")) {
+        at = RSTART; size = RLENGTH; token = substr(rest, at, size)
+        visible = visible substr(rest, 1, at - 1)
+        urlStyles[length(visible) + 1] = urlStyles[length(visible) + 1] token
+        rest = substr(rest, at + size)
+      }
+      visible = visible rest; rest = visible; offset = 0
+      while (match(rest, urlPattern)) {
+        at = RSTART; size = RLENGTH; url = urlTrim(substr(rest, at, size))
+        urlStarts[offset + at] = 1; urlEnds[offset + at + length(url) - 1] = 1
+        offset += at + length(url) - 1; rest = substr(visible, offset + 1)
+      }
+      output = ""; inURL = 0
+      for (idx = 1; idx <= length(visible) + 1; idx++) {
+        if (idx in urlStyles) {
+          token = urlStyles[idx]; output = output token; urlTrack(token)
+          if (inURL) output = output esc "[32;4m"
+        }
+        if (idx > length(visible)) break
+        if (idx in urlStarts) { output = output esc "[32;4m"; inURL = 1 }
+        output = output substr(visible, idx, 1)
+        if (idx in urlEnds) { output = output esc "[0m" urlActive; inURL = 0 }
+      }
+      return output
+    }
+    BEGIN {
+      esc = sprintf("%c", 27); urlInit()
+      logFile = ENVIRON["JOBS_UNIX_LOG_FILE"]
+    }
+    {
+      clean = urlClean($0, 0)
+      print clean >> logFile
+      fflush(logFile)
+      print (color ? urlRender($0) : clean)
+      fflush()
+    }
+  '
+}
 # 先解释影响，只有显式写入参数才进入确认。
 show_script_intro_and_wait() {
     printf '%s\n' "Jobs ${PLATFORM} 新系统配置" '用途：按组件补齐本系统开发工具；默认仅预览，不会安装。' '影响：显式安装/卸载会改变系统软件包；不升级全系统，不改默认Shell、代理或防火墙。' "写操作收据及日志：${STATE_ROOT}；Ctrl+C 取消。"
@@ -553,7 +680,7 @@ show_script_intro_and_wait() {
     [ "${intro_write}" = 1 ] || return 0
     [ "${intro_yes}" = 1 ] && return 0
     [ -t 0 ] && [ -t 1 ] || { printf '%s\n' '需要终端确认；自动化须明确传 --yes 和 --components。' >&2; exit 2; }
-    printf '%s' '已了解用途，回车查看本次计划；其它输入取消：'
+    jobs_unix_prompt '已了解用途，回车查看本次计划；其它输入取消：'
     IFS= read -r intro_answer || exit 130
     [ -z "${intro_answer}" ] || exit 0
 }
@@ -740,11 +867,11 @@ log() {
 run_package_command() {
     log "系统软件源操作：$*；下载地址由本机包管理器解析。"
     command_status=$(mktemp "${STATE_ROOT}/logs/.command-status.XXXXXXXX") || fail '无法创建命令退出码记录。'
-    { LC_ALL=C "$@" 2>&1; printf '%s\n' "$?" > "${command_status}"; } | tee -a "${LOG_FILE}"
-    tee_code=$?
+    { LC_ALL=C "$@" 2>&1; printf '%s\n' "$?" > "${command_status}"; } | jobs_unix_log_stream
+    stream_code=$?
     package_code=$(cat "${command_status}") || fail '无法读取命令退出码。'
     rm "${command_status}" || fail '无法清理命令状态。'
-    [ "${tee_code}" = 0 ] || fail '包管理器日志输出失败。'
+    [ "${stream_code}" = 0 ] || fail '包管理器日志输出失败。'
     case "${package_code}" in ''|*[!0-9]*) fail '包管理器退出码无效。' ;; esac
     return "${package_code}"
 }

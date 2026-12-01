@@ -30,6 +30,6 @@
 
 输出 `../dist/WindowsOS/YYYY.MM.DD HH-mm-ss/JobsGitManager/JobsGitManager.exe` 与同目录 ZIP、许可和构建摘要，包含 Python 与图形依赖。验证冻结启动后才发布 `latest-windows.json`，随后打开资源管理器并启动本次 EXE。
 
-构建仅替换本工具旧 `dist/WindowsOS/`，保留MacOS产物；失败保留终端并返回真实退出码，不启动旧包。`--yes` 是显式构建确认；`--no-open` 只供自动QA跳过打开与启动，不跳过包内验证。源码与入口静态检查不等于 Windows 本机打包或实际桌面运行已通过，状态见[资产盘点](../../项目相关报告/Git父子仓管理资产盘点.md#validation)。
+启动器先探测可实际运行的 Python 3.11–3.14，再将参数交给构建脚本。构建仅替换本工具旧 `dist/WindowsOS/`。无参数启动失败时暂停以便读错误，附带参数时直接返回实际退出码。`--yes` 是显式构建确认；`--no-open` 只供自动QA跳过打开与启动，不跳过包内验证。源码与入口静态检查不等于 Windows 本机打包或实际桌面运行已通过，状态见[资产盘点](../../项目相关报告/Git父子仓管理资产盘点.md#validation)。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

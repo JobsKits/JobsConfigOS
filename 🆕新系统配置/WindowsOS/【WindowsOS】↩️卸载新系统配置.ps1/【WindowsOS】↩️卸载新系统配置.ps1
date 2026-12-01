@@ -10,8 +10,9 @@ param([string[]]$Components=@(), [switch]$Confirm, [string]$StateRoot='')
 function Main {
     $entry = Join-Path (Split-Path $PSScriptRoot -Parent) '【WindowsOS】🆕新系统配置.ps1/【WindowsOS】🆕新系统配置.ps1'
     if (-not (Test-Path -LiteralPath $entry -PathType Leaf)) { throw ('缺少本平台受管实施脚本：' + $entry) }
-    & $entry -Mode Uninstall -Components $Components -Confirm:$Confirm -StateRoot $StateRoot # 复用唯一反安装流程与确认。
-    return $LASTEXITCODE
+    $parameters = @{ Mode = 'Uninstall'; Components = $Components; Confirm = $Confirm; StateRoot = $StateRoot }
+    if ($Components.Count -eq 0 -and -not $Confirm) { $parameters.SelectForUninstall = $true }
+    & $entry @parameters # 复用唯一反安装流程与确认。
 }
-try { $result=Main; exit $result }
+try { Main; exit $LASTEXITCODE }
 catch { [Console]::Error.WriteLine('失败：' + $_.Exception.Message); exit 1 }
