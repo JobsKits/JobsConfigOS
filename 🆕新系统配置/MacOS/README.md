@@ -17,7 +17,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-保留原终端十阶段、受管组件后端与隔离测试。
+终端提供十一个可选阶段。终端与管理面板均可通过受管后端安装 [Skills CLI（npm）](./【MacOS】🆕新系统配置.command/README.md#skills-cli)。
 
 **开发入口：** [直接打开Xcode工程](./【MacOS】🧰新系统配置管理.xcodeproj)，选择同名Scheme后 `⌘R`。实际[Swift源码](./安装面板/Sources/EnvironmentManager.swift)与[完整构建说明](./安装面板/README.md)随仓保留；App是构建产物。
 

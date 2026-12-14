@@ -44,6 +44,7 @@ while (( $# )); do
         --prefix) shift; prefix="$1" ;;
         rea-agents@latest) package=rea-agents; executable=rea ;;
         quicktype@latest) package=quicktype; executable=quicktype ;;
+        skills@latest) package=skills; executable=skills ;;
         @colbymchenry/codegraph@latest) package=@colbymchenry/codegraph; executable=codegraph ;;
     esac
     shift
@@ -56,6 +57,11 @@ if [[ "${TEST_CLI_USES_NODE:-0}" == 1 ]]; then
     printf '#!/bin/zsh\nexec node -e '\''process.exit(0)'\''\n' > "$prefix/bin/$executable"
 fi
 chmod u+x "$prefix/bin/$executable"
+if [[ "$package" == skills ]]; then
+    mv "$prefix/bin/skills" "$prefix/lib/node_modules/skills/cli.mjs" || exit 1
+    ln -s ../lib/node_modules/skills/cli.mjs "$prefix/bin/skills" || exit 1
+    ln -s ../lib/node_modules/skills/cli.mjs "$prefix/bin/add-skill" || exit 1
+fi
 [[ "${TEST_NPM_FAIL:-0}" != 1 ]] || exit 7
 """
 
@@ -265,6 +271,50 @@ def test_npm_restore(fixture: Fixture) -> None:
     assert not receipt.exists()
     fixture.run("--uninstall", "rea", "--yes")
     assert profile.read_bytes() == original
+
+
+def test_skills_cli_lifecycle(fixture: Fixture) -> None:
+    original = b"export CUSTOM='keep'"
+    profile = fixture.home / ".zprofile"
+    profile.write_bytes(original)
+    fixture.write_command("add-skill", "#!/bin/zsh\nprint external\n")
+    alias = fixture.bin / "add-skill"
+    alias_bytes = alias.read_bytes()
+    skills_directory = fixture.home / ".agents/skills"
+    skills_directory.mkdir(parents=True)
+    keep = skills_directory / "keep"
+    keep.write_text("user content")
+
+    catalog = fixture.run("--catalog").stdout.splitlines()
+    assert any(row.startswith("skills\tSkills CLI\t") and row.endswith("\tno") for row in catalog)
+    fixture.run("--install", "skills", "--dry-run")
+    calls = fixture.root / "npm.calls"
+    receipt = fixture.state / "receipts/skills.tsv"
+    assert not calls.exists() and not receipt.exists()
+
+    fixture.run("--install", "skills", "--yes")
+    prefix = fixture.home / ".local/share/jobs-system-setup/skills"
+    assert "--engine-strict skills@latest" in calls.read_text()
+    assert "\nkind\tnpm\n" in receipt.read_text()
+    package_alias = prefix / "bin/add-skill"
+    assert not package_alias.exists() and not package_alias.is_symlink()
+    version = subprocess.run(
+        ["/bin/zsh", "-fc", 'source "$1"; skills --version', "fixture", profile],
+        env=fixture.env, text=True,
+        capture_output=True, timeout=10, check=True,
+    )
+    assert version.stdout.strip() == "1.2.3"
+    catalog = fixture.run("--status").stdout.splitlines()
+    assert any(row.startswith("skills\tSkills CLI\t") and row.endswith("\tyes") for row in catalog)
+    original_calls = calls.read_bytes()
+    fixture.run("--install", "skills", "--yes")
+    assert calls.read_bytes() == original_calls
+
+    fixture.run("--uninstall", "skills", "--yes")
+    assert not prefix.exists() and not receipt.exists()
+    assert profile.read_bytes() == original
+    assert alias.read_bytes() == alias_bytes
+    assert keep.read_text() == "user content"
 
 
 def test_absent_and_incremental_profile(fixture: Fixture) -> None:
@@ -1134,6 +1184,7 @@ def main() -> None:
     tests = [
         test_validation_and_query,
         test_npm_restore,
+        test_skills_cli_lifecycle,
         test_absent_and_incremental_profile,
         test_modified_content,
         test_modified_profile,

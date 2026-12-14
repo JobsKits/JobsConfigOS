@@ -78,6 +78,7 @@ initialize_catalog() {
     add_component git-lfs-config 'Git LFS 与传输配置' '保存原 Git 配置后初始化 LFS，反安装仅恢复未被后续修改的配置'
     add_component codegraph 'CodeGraph CLI' '官方 @colbymchenry/codegraph；用户独立 npm 前缀，不建立项目索引'
     add_component quicktype 'quicktype CLI' '用户独立 npm 前缀；不覆盖既有全局 npm 工具'
+    add_component skills 'Skills CLI' '安装 npm 的 skills 命令，用于查找、安装和管理 AI Agent 技能'
     add_component cocoapods 'CocoaPods' '用户独立 GEM_HOME；不改系统 Ruby 或既有 CocoaPods'
     add_component rea 'REA · Reverse Engineer Anything' '默认环境组件；安装官方 rea-agents，MCP、Skill 与分析引擎另按需配置'
     add_component jobs-env 'JobsMacEnvVarConfigs' '转交本仓环境配置后端；按所选完整配置执行，收据由该后端管理'
@@ -756,7 +757,7 @@ file_digest() {
 npm_package_name() {
     case "$1" in
         rea) print -r -- rea-agents ;;
-        quicktype) print -r -- quicktype ;;
+        quicktype|skills) print -r -- "$1" ;;
         codegraph) print -r -- @colbymchenry/codegraph ;;
     esac
 }
@@ -864,8 +865,11 @@ component_status() {
             else
                 "$BREW_BIN" list --cask --versions "$package" >/dev/null 2>&1 && print yes || print no
             fi ;;
-        rea|quicktype|codegraph)
-            if npm_manifest_version "$component" >/dev/null 2>&1; then
+        rea|quicktype|codegraph|skills)
+            current="$(npm_prefix "$component")/bin/$component"
+            if [[ "$component" == skills && -x "$current" ]]; then
+                "$current" --version >/dev/null 2>&1 && print yes || print unknown
+            elif [[ "$component" != skills ]] && npm_manifest_version "$component" >/dev/null 2>&1; then
                 print yes
             elif command -v "$component" >/dev/null 2>&1; then
                 "$component" --version >/dev/null 2>&1 && print yes || print unknown
@@ -973,12 +977,17 @@ install_npm_component() {
 
 pin_npm_runtime() {
     local component="$1" prefix="$2" node_folder="${NODE_BIN:h}" original="$2/bin/.jobs-$1"
+    local alias_entry="$prefix/bin/add-skill" cli_entry="$prefix/bin/$component"
     [[ -x "$prefix/bin/$component" && -n "$NODE_BIN" ]] || return 1
     if [[ -e "$original" || -L "$original" ]]; then
         log_message "运行时包装目标已存在，保留待核对：$original"
         return 1
     fi
-    mv -- "$prefix/bin/$component" "$original" || return 1
+    # skills 包的同入口别名会抢占用户的 add-skill；本组件只公布 skills。
+    if [[ "$component" == skills && -L "$alias_entry" && "${alias_entry:A}" == "${cli_entry:A}" ]]; then
+        /bin/unlink "$alias_entry" || return 1
+    fi
+    mv -- "$cli_entry" "$original" || return 1
     {
         print -r -- '#!/bin/zsh'
         printf 'export PATH=%s:"$PATH"\n' "${(q)node_folder}"
@@ -1369,7 +1378,7 @@ install_component() {
     local component="$1"
     case "$component" in
         brew.*|cask.*|dependency.*) install_brew_component "$component" ;;
-        rea|quicktype|codegraph) install_npm_component "$component" ;;
+        rea|quicktype|codegraph|skills) install_npm_component "$component" ;;
         homebrew) install_homebrew ;;
         oh-my-zsh) install_ohmyzsh ;;
         cocoapods) install_cocoapods ;;

@@ -8,7 +8,7 @@
 <summary>📚 目录（点击展开 / 收起）</summary>
 
 - [🔥 前言](#jobs-toc-heading-1)
-- [一、MacOS 十个可选阶段](#stages)
+- [一、MacOS 十一个可选阶段](#stages)
 - [二、执行流程](#flow)
 - [三、Homebrew 健康门禁](#homebrew)
 - [四、CodeGraph 与 codemap](#codegraph)
@@ -52,7 +52,7 @@
 | 功能入口 | 功能覆盖 | 使用结果 |
 | --- | --- | --- |
 | [多平台新系统配置](./🆕新系统配置/README.md) | MacOS、WindowsOS、Ubuntu、Debian、RockyLinux、Alpine、AlibabaCloudLinux、FreeBSD 分目录 | 原生脚本、按组件配置与反安装；目标系统实机验收见平台说明 |
-| [MacOS 新系统配置](./🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/README.md) | CLT、Xcode 模拟器资源、Oh My Zsh、Homebrew、开发工具、CodeGraph、quicktype、CocoaPods、REA 与 Jobs 环境十个可选阶段 | 保留终端逐阶段确认，输出完成 / 跳过 / 失败摘要 |
+| [MacOS 新系统配置](./🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/README.md) | CLT、Xcode 模拟器资源、Oh My Zsh、Homebrew、开发工具、CodeGraph、quicktype、Skills CLI、CocoaPods、REA 和 Jobs 环境 | 终端逐阶段确认，输出完成 / 跳过 / 失败摘要 |
 | [GUI源码与成品双交付](./项目相关报告/GUI源码与成品交付审计.md) | 2026-11-16两套Mac面板及11-17七平台扩展的源码、工程／构建入口与成品包逐项对应 | [交付目录](./🆕新系统配置/交付产物/GUI源码与成品/README.md)；附版本、SHA256与运行依赖 |
 | [MacOS面板源码与Xcode工程](./🆕新系统配置/MacOS/安装面板/README.md) | 可读Swift源码、原生App target、共享Scheme与资源构建阶段 | 打开工程直接Build／Run；保留独立命令行构建器 |
 | [新系统配置管理面板](./🆕新系统配置/README.md#gui-entrypoints) | 八平台分别提供 GUI 入口，按本平台组件预览／安装／卸载，十语与三主题 | MacOS 双击 `🆕新系统配置/MacOS/【MacOS】🧰新系统配置管理.app`；其它平台见入口表；默认空选，明确确认后执行 |
@@ -146,9 +146,9 @@ zsh './🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/【MacOS
 脚本规范覆盖、验证与待处理项见[脚本统一审查](./项目相关报告/脚本统一审查.md)。
 
 
-WindowsOS 直接运行 PowerShell 文件默认显示只读计划，双击 CMD 进入逐项配置，直接回车跳过该项。其它平台默认显示只读计划。显式安装和反安装仍使用组件与确认参数。WindowsOS 使用原生 PowerShell / WinGet，Linux 和 FreeBSD 使用系统 Shell 与原生包管理器。各平台入口、组件清单、权限、日志与收据位置见[多平台总览](./🆕新系统配置/README.md)；MacOS 的十阶段不代表其它系统也有 Apple 工具或 Jobs 配置能力。
+WindowsOS 直接运行 PowerShell 文件默认显示只读计划，双击 CMD 进入逐项配置，直接回车跳过该项。其它平台默认显示只读计划。显式安装和反安装仍使用组件与确认参数。WindowsOS 使用原生 PowerShell / WinGet，Linux 和 FreeBSD 使用系统 Shell 与原生包管理器。各平台入口、组件清单、权限、日志与收据位置见[多平台总览](./🆕新系统配置/README.md)。
 
-## 一、<span id="stages">MacOS 十个可选阶段</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 一、<span id="stages">MacOS 十一个可选阶段</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 阶段 | 配置项 | 当前行为 |
 | --- | --- | --- |
@@ -159,9 +159,10 @@ WindowsOS 直接运行 PowerShell 文件默认显示只读计划，双击 CMD �
 | 5 | Homebrew 开发工具 | 使用前再次体检，补装源码数组中的 formula / cask，并处理 Git LFS 与原有 Git 全局参数 |
 | 6 | CodeGraph 代码地图 CLI | 调用相邻 `JobsCommand@iOS` 的独立安装器，逐层体检依赖并复检 CLI |
 | 7 | npm / quicktype | 先验证 Node.js 版本与实际执行、npm 版本，再按原有 `sudo npm install -g quicktype` 方式安装 |
-| 8 | gem / CocoaPods | 验证 RubyGems 后，按原有 `sudo gem install cocoapods` 方式安装 |
-| 9 | Jobs 环境配置 | 准备 Jobs 软件仓，运行本仓 `【MacOS】🌍JobsMacEnvVarConfigs` 的安装入口 |
-| 10 | REA 逆向工具 | 安装官方 `rea-agents` 包，严格核对 Node.js/npm；MCP、Skill 注册和分析引擎按需另外配置 |
+| 8 | [Skills CLI（npm）](./🆕新系统配置/MacOS/【MacOS】🆕新系统配置.command/README.md#skills-cli) | 从 npm 安装 `skills` 命令，检测 Node.js 和 npm，并校验安装结果 |
+| 9 | gem / CocoaPods | 验证 RubyGems 后，按原有 `sudo gem install cocoapods` 方式安装 |
+| 10 | Jobs 环境配置 | 准备 Jobs 软件仓，运行本仓 `【MacOS】🌍JobsMacEnvVarConfigs` 的安装入口 |
+| 11 | REA 逆向工具 | 安装官方 `rea-agents` 包，严格核对 Node.js/npm；MCP、Skill 注册和分析引擎按需另外配置 |
 
 手动下载页面另行询问；确认后才打开 [**Visual Studio Code**](https://code.visualstudio.com)、[**Android Studio**](https://developer.android.com/studio?hl=zh-c) 与 [**Python**](https://www.python.org) 官网。阶段失败会记入摘要，后续独立阶段仍可以选择；最后返回非零退出码，不把失败标记成完成。
 
@@ -172,7 +173,7 @@ flowchart TD
     A["显示固定内置自述"] --> B{"回车确认进入选择"}
     B -->|"Ctrl+C 或无交互输入"| Z["退出"]
     B -->|"确认"| C["初始化日志和 macOS 运行环境"]
-    C --> D["按顺序询问十个阶段"]
+    C --> D["按顺序询问各可选阶段"]
     D --> E{"本阶段是否输入任意字符"}
     E -->|"直接回车"| F["记录跳过"]
     E -->|"执行"| G["检查本阶段依赖"]

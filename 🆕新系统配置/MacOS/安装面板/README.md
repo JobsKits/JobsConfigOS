@@ -56,7 +56,9 @@
 
 安装确认包含当前任务必要依赖的自动补齐与修复授权。后端先定位缺失／损坏层，沿当前选择的依赖链定向处理，刷新当前进程环境并复检，通过后自动续行。健康依赖复用；网络获取失败持续退避重试且可取消，确定的权限、认证、磁盘或配置冲突会明确停止下游。目录读取、计划预览及卸载不触发自动修复，也不升级无关工具。
 
-[**Homebrew**](https://brew.sh/) 缺失时，直接选择它，或选择 REA、quicktype、CodeGraph、CocoaPods、Git LFS 配置等可能需要它的组件，安装确认框都会提供“若需要 Homebrew”的位置选择。当前用户目录路线明确传参；系统路线保留原终端权限入口。后端仅在当前任务确实缺少可用来源时消费这项许可；已有健康运行时不因此另装 Homebrew。
+[**Homebrew**](https://brew.sh/) 缺失时，直接选择它，或选择 REA、quicktype、Skills CLI、CodeGraph、CocoaPods、Git LFS 配置等可能需要它的组件，安装确认框都会提供“若需要 Homebrew”的位置选择。当前用户目录路线明确传参；系统路线保留原终端权限入口。后端仅在当前任务确实缺少可用来源时消费这项许可；已有健康运行时不因此另装 Homebrew。
+
+搜索 `npm` 或 `npx` 可找到 `Node.js (npm / npx)` 和 `Skills CLI (npm / npx)`。前者提供 Node.js 自带的 `npm` 与 `npx`。需要 `skills` 命令时，勾选 `Skills CLI (npm / npx)`，点击“安装所选组件”，确认后等待结果，再打开新的 zsh 终端运行 `skills --version`。 [Skills CLI 使用说明](../【MacOS】🆕新系统配置.command/README.md#skills-cli)
 
 [**REA**](https://github.com/morluto/rea) 组件安装官方 `rea-agents` npm 运行时；客户端 MCP／Skill 注册和原生分析引擎按需配置，界面不把它们计作已完成安装。
 

@@ -36,7 +36,7 @@
 
 | 平台 | GUI 启动文件 | 入口说明 | 配置能力 | 原生工具 |
 | --- | --- | --- | --- | --- |
-| [**MacOS**](https://www.apple.com/macos/) | [打开管理 App](./MacOS/【MacOS】🧰新系统配置管理.app) | [MacOS/README.md](./MacOS/README.md) | 原有十阶段、组件管理面板与受管卸载 | zsh / Homebrew |
+| [**MacOS**](https://www.apple.com/macos/) | [打开管理 App](./MacOS/【MacOS】🧰新系统配置管理.app) | [MacOS/README.md](./MacOS/README.md) | 终端逐项配置、组件管理面板与受管卸载 | zsh / Homebrew |
 | [**WindowsOS**](https://www.microsoft.com/windows) | [打开管理 EXE](./WindowsOS/【WindowsOS】🧰新系统配置管理.ps1/JobsSystemSetupManager.exe) | [WindowsOS/README.md](./WindowsOS/README.md) | 原生 PowerShell 与双击 CMD 入口 | PowerShell / WinGet |
 | [**Ubuntu**](https://ubuntu.com/) | [运行管理 SH](./Ubuntu/【Ubuntu】🧰新系统配置管理.sh/【Ubuntu】🧰新系统配置管理.sh) | [Ubuntu/README.md](./Ubuntu/README.md) | 基础开发工具按组件配置 | sh / apt-get |
 | [**Debian**](https://www.debian.org/) | [运行管理 SH](./Debian/【Debian】🧰新系统配置管理.sh/【Debian】🧰新系统配置管理.sh) | [Debian/README.md](./Debian/README.md) | 基础开发工具按组件配置 | sh / apt-get |
@@ -116,6 +116,7 @@ Windows 面板使用系统 [**WinForms**](https://learn.microsoft.com/dotnet/des
 | 系统工具链 | CLT、Xcode 和 iOS 平台 | 只提供本系统适用工具，不运行 Apple 专属命令 |
 | Jobs 配置 | 保留本仓环境子模块与软件仓调用 | 不套用 MacOS 的 zsh 配置、Hammerspoon 或软件仓 |
 | CodeGraph / quicktype / REA | 保留既有受管 npm 能力 | 未提供的平台能力不计作已支持；以平台清单为准 |
+| [Skills CLI（npm）](./MacOS/【MacOS】🆕新系统配置.command/README.md#skills-cli) | 终端与管理面板可选安装 `skills` 命令 | — |
 | 图形管理面板 | `MacOS/` 内独立 App，源码构建随当前脚本刷新 | 各平台有独立 GUI 入口，共用本平台 CLI；见上方入口表与资产盘点 |
 | 反安装 | 保留既有收据、指纹和共享依赖保护 | 仅撤回本工具新装且核验仍匹配的显式组件（Unix按版本，Windows另核对完整指纹）；包管理器自动依赖保留 |
 

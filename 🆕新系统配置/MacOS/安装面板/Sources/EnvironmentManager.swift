@@ -82,7 +82,7 @@ enum HomebrewConsent {
               catalog.first(where: { $0.identifier == "homebrew" })?.installed != "yes" else {
             return false
         }
-        let runtimeTargets = Set(["homebrew", "rea", "quicktype", "codegraph", "cocoapods", "git-lfs-config"])
+        let runtimeTargets = Set(["homebrew", "rea", "quicktype", "skills", "codegraph", "cocoapods", "git-lfs-config"])
         return selected.contains { component in
             return runtimeTargets.contains(component.identifier) ||
                 component.identifier.hasPrefix("brew.") || component.identifier.hasPrefix("cask.") ||
@@ -788,6 +788,12 @@ final class EnvironmentPanel: NSObject,
     }
 
     private func friendlyName(_ component: Component) -> String {
+        if component.identifier == "brew.node" {
+            return "Node.js (npm / npx)"
+        }
+        if component.identifier == "skills" {
+            return "Skills CLI (npm / npx)"
+        }
         let names = ["clt": "Developer Command Line Tools", "ios-platform": "iOS platform", "oh-my-zsh": "Oh My Zsh", "homebrew": "Homebrew", "git-lfs-config": "Git LFS configuration", "codegraph": "CodeGraph", "quicktype": "Quicktype", "cocoapods": "CocoaPods", "rea": "REA", "jobs-env": "Jobs shell environment", "jobs-software": "Jobs software collection", "env-core": "Environment variables", "shell-behavior": "Shell behavior", "user-mounts": "User mounts", "local-custom": "Local custom configuration", "shell-entry": "Shell entry points", "runtime-support": "Command runtime support"]
         if let key = names[component.identifier] {
             return t(key)
@@ -802,6 +808,9 @@ final class EnvironmentPanel: NSObject,
     }
 
     private func description(_ component: Component) -> String {
+        if component.identifier == "skills" {
+            return t("Command-line tool to find, install, and manage agent skills")
+        }
         if strings.resolved.hasPrefix("zh") {
             let value = component.details
             return strings.resolved == "zh-Hant" ? value.applyingTransform(StringTransform("Hans-Hant"), reverse: false) ?? value : value
@@ -1631,6 +1640,18 @@ final class EnvironmentPanel: NSObject,
         guard selection.isEmpty, !run.isEnabled else {
             throw PanelError.message("Empty selection allowed an action")
         }
+        if configuration.kind == "system" {
+            components = try readComponentCatalog(backend: backend)
+            for query in ["npm", "npx", "skills"] {
+                search.stringValue = query
+                applyFilter()
+                let expected: Set<String> = query == "skills" ? ["skills"] : ["brew.node", "skills"]
+                guard expected.isSubset(of: visible.map(\.identifier)) else {
+                    throw PanelError.message("Search failed to match CLI components: " + query)
+                }
+            }
+            print("PASS: bundled catalog search for npm, npx and skills")
+        }
         follow.state = .off
         appendLog("Native log: 中文\n", kind: "success")
         let originalLog = logText.string
@@ -1664,6 +1685,24 @@ final class EnvironmentPanel: NSObject,
     }
 }
 
+private func readComponentCatalog(backend: URL) throws -> [Component] {
+    let process = Process()
+    let pipe = Pipe()
+    process.executableURL = URL(fileURLWithPath: "/bin/zsh")
+    process.arguments = [backend.path, "--catalog"]
+    process.standardInput = FileHandle.nullDevice
+    process.standardOutput = pipe
+    process.standardError = pipe
+    try process.run()
+    let data = pipe.fileHandleForReading.readDataToEndOfFile()
+    process.waitUntilExit()
+    let output = String(decoding: data, as: UTF8.self)
+    guard process.terminationStatus == 0 else {
+        throw PanelError.message(output)
+    }
+    return try Component.parse(output)
+}
+
 func selfTest(resources: URL, configuration: PanelConfiguration) throws {
     let strings = try PanelStrings(resourceRoot: resources, domain: "com.jobs.environmentmanager.selftest." + UUID().uuidString)
     let keys = Set(strings.entries["en"]?.keys.map { $0 } ?? [])
@@ -1679,7 +1718,7 @@ func selfTest(resources: URL, configuration: PanelConfiguration) throws {
     let missingBrew = Component(identifier: "homebrew", name: "Homebrew", details: "", installed: "no")
     let healthyBrew = Component(identifier: "homebrew", name: "Homebrew", details: "", installed: "yes")
     let installationCatalog = catalog + [missingBrew]
-    for identifier in ["homebrew", "brew.node", "cask.flutter", "dependency.node@24", "rea", "quicktype", "codegraph", "cocoapods", "git-lfs-config"] {
+    for identifier in ["homebrew", "brew.node", "cask.flutter", "dependency.node@24", "rea", "quicktype", "skills", "codegraph", "cocoapods", "git-lfs-config"] {
         let target = Component(identifier: identifier, name: identifier, details: "", installed: "no")
         guard HomebrewConsent.requiresLocation(kind: "system", uninstall: false, selected: [target], catalog: installationCatalog),
               !HomebrewConsent.requiresLocation(kind: "system", uninstall: false, selected: [target], catalog: catalog + [healthyBrew]),
@@ -1734,20 +1773,7 @@ enum JobsEnvironmentManagerApplication {
                 if arguments == ["--diagnose"] {
                     print("Resources: " + resources.path)
                     print("Backend: " + resources.appendingPathComponent(configuration.backend).path)
-                    let process = Process()
-                    let pipe = Pipe()
-                    process.executableURL = URL(fileURLWithPath: "/bin/zsh")
-                    process.arguments = [resources.appendingPathComponent(configuration.backend).path, "--catalog"]
-                    process.standardInput = FileHandle.nullDevice
-                    process.standardOutput = pipe
-                    process.standardError = pipe
-                    try process.run()
-                    let data = pipe.fileHandleForReading.readDataToEndOfFile()
-                    process.waitUntilExit()
-                    guard process.terminationStatus == 0 else {
-                        throw PanelError.message(String(decoding: data, as: UTF8.self))
-                    }
-                    let components = try Component.parse(String(decoding: data, as: UTF8.self))
+                    let components = try readComponentCatalog(backend: resources.appendingPathComponent(configuration.backend))
                     print("Catalog components: \(components.count); read-only inspection passed")
                 }
             } else if arguments == ["--smoke-test-native"] {

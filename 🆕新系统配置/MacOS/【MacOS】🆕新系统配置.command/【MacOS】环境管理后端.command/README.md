@@ -26,7 +26,7 @@
 
 ## 一、<span id="components">组件与边界</span>
 
-基础清单有 42 项：4 项基础环境、24 项 [**Homebrew**](https://brew.sh/) formula、7 项 cask、Git LFS 配置、CodeGraph、quicktype、CocoaPods、REA、Jobs 环境配置和 Jobs 软件仓。python 与 python3 指向同一 formula，面板合为一项；go-task/tap/go-task 使用稳定 ID brew.go-task。所选任务自动新装的依赖会以 dependency.公式名 动态加入清单，因而实际总数可以增加；这些依赖支持从面板单独选择反安装。
+基础清单有 43 项，包括 4 项基础环境、24 项 [**Homebrew**](https://brew.sh/) formula、7 项 cask，以及 Git LFS 配置、CodeGraph、quicktype、Skills CLI、CocoaPods、REA、Jobs 环境配置和 Jobs 软件仓。`python` 与 `python3` 指向同一 formula，面板合为一项；`go-task/tap/go-task` 使用稳定 ID `brew.go-task`。所选任务自动新装的依赖会以 `dependency.公式名` 动态加入清单，因而实际总数可以增加；这些依赖支持从面板单独选择反安装。
 
 视频播放器是 [**IINA**](https://iina.io/download/)，组件 ID 为 `cask.iina`。
 
@@ -38,12 +38,14 @@
 | formula / cask | 体检 Homebrew 后补装缺项，记录前后包清单、具体版本和安装内容摘要 | 只卸载本工具新装且未变的所选包；formula 有其它已安装消费者时保留；不执行 autoremove |
 | oh-my-zsh | 官方安装器，保持现有 .zshrc 和登录 Shell | 只撤回有本工具收据、完整内容未变的框架目录 |
 | Git LFS / Git 参数 | 先备份原 .gitconfig，再初始化 LFS 与原有传输参数 | 当前配置完全匹配本次写入时恢复原副本；用户后续改动则保留并报未完成 |
-| REA / quicktype / CodeGraph | 官方 npm 包，分别使用用户独立前缀，严格校验发布包 engines | 核对独立目录的文件、链接、空目录与模式摘要后撤回；精确移除本工具 PATH 块 |
+| REA / quicktype / CodeGraph / Skills CLI | 官方 npm 包，分别使用用户独立前缀，严格校验发布包 engines | 核对独立目录的文件、链接、空目录与模式摘要后撤回；精确移除本工具 PATH 块 |
 | CocoaPods | 独立 GEM_HOME 与自包含 pod 包装，不修改系统 Ruby | 同上；原有 CocoaPods 不自动接管 |
 | Jobs 环境配置 | 调用相邻环境配置后端的 all 组件 | 由该后端按自己的清单与备份执行；失败状态向上透传 |
 | Jobs 软件仓 | 只克隆缺失目录，已有目录不覆盖、不拉取 | 仅本工具新建、提交与完整内容均未变且工作区干净时撤回 |
 
-基础工具和共享依赖的保留项会明确报告，不会将保留旧环境显示为“全部卸载成功”。既有 CLI、框架或软件仓目标不能只凭存在就宣称可复用；安装写流程沿任务必需依赖链自动发现、检测、定向补齐或修复、刷新当前环境并真实复检。人工修改的受管前缀、归属不明的非健康目录、框架入口语法失败和无效 Git 仓库均保留并报冲突。原终端安装器的前九阶段保持原行为；旧安装没有本工具的收据，不能凭当前目录存在就推定归属。
+基础工具和共享依赖的保留项会明确报告，不会将保留旧环境显示为“全部卸载成功”。既有 CLI、框架或软件仓目标不能只凭存在就宣称可复用；安装写流程沿任务必需依赖链自动发现、检测、定向补齐或修复、刷新当前环境并真实复检。人工修改的受管前缀、归属不明的非健康目录、框架入口语法失败和无效 Git 仓库均保留并报冲突。旧安装没有本工具的收据，不能凭当前目录存在就推定归属。
+
+`skills` 安装 [Vercel 的 `skills` npm 包](https://www.npmjs.com/package/skills)。受管副本位于 `~/.local/share/jobs-system-setup/skills`，在新 zsh 登录终端中提供 `skills` 命令。CLI 的安装与卸载只处理工具本身；用户用它管理的智能体技能仍由用户和相应的技能管理流程负责。
 
 ## 二、<span id="protocol">调用协议</span>
 

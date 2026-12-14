@@ -1,7 +1,7 @@
 #!/bin/zsh
 # 脚本自述：
 # - 脚本名称：【MacOS】🆕新系统配置.command
-# - 核心用途：按需配置新 Mac 开发环境，并可安装 CodeGraph 代码地图工具。
+# - 核心用途：按需配置新 Mac 开发环境，可安装 CodeGraph 和 Skills CLI。
 # - 影响范围：选中的阶段可能安装软件、修改用户环境、配置 Git 或下载 Xcode 平台。
 # - 运行提示：先阅读自述并按回车确认；每个阶段回车跳过、输入任意字符执行，缓存删除另需 YES。
 # shell: zsh
@@ -800,6 +800,61 @@ jobs_prompt_format() {
   '
 }
 # read 的命令替换会使 stdout 成为管道，按输入与提示所在 stderr 判断终端。
+# 把终端左键作为导航动作，已输入的内容不能落入执行确认。
+# 退页后等当前按键队列安静，再显示上一页，避免旧回车确认新页面。
+jobs_config_drain_input() {
+    [[ -t 0 || -t 2 ]] || return 0
+    local pending_key='' started=$SECONDS
+    while IFS= read -r -s -k 1 -t 0.15 pending_key 2>/dev/null; do
+        [[ "$pending_key" != $'\003' && "$pending_key" != $'\004' ]] || return 130
+        (( SECONDS - started < 2 )) || return 130
+    done
+    return 0
+}
+
+# 终端的普通、应用光标和带修饰键的左方向键共用返回动作。
+jobs_config_bind_left() {
+    local keymap="$1" widget="$2" modifier
+    bindkey -M "$keymap" $'\e[D' "$widget" &&
+        bindkey -M "$keymap" $'\eOD' "$widget" &&
+        bindkey -M "$keymap" $'\e\e[D' "$widget" &&
+        bindkey -M "$keymap" $'\e\eOD' "$widget" || return 1
+    for modifier in {2..8}; do
+        bindkey -M "$keymap" $'\e[1;'"$modifier"D "$widget" || return 1
+    done
+}
+
+jobs_config_back_widget() {
+  config_back_requested=1
+  BUFFER=""
+  zle accept-line
+}
+
+jobs_read_config_answer() {
+  local prompt="${1//\%/%%}" keymap=jobs-config-answer
+  local config_back_requested=0 result_code=0 KEYTIMEOUT=30
+  if [[ ! -t 0 ]]; then
+    IFS= read -r "answer?$1"
+    return $?
+  fi
+  if jobs_prompt_color_ready; then
+    prompt=$'%{\033[1;31m%}'"$prompt"$'%{\033[0m%}'
+  fi
+  zle -N jobs_config_back_widget || return 1
+  bindkey -N "$keymap" emacs || return 1
+  jobs_config_bind_left "$keymap" jobs_config_back_widget &&
+    bindkey -M "$keymap" '^I' self-insert &&
+    vared -e -M "$keymap" -m "$keymap" -p "$prompt" answer || result_code=$?
+  bindkey -D "$keymap"
+  zle -D jobs_config_back_widget
+  if (( config_back_requested )); then
+    jobs_config_drain_input || return $?
+    return 10
+  fi
+  [[ "$answer" != *$'\e'* ]] || return 130
+  return "$result_code"
+}
+
 jobs_prompt_render() {
   local jobs_prompt_color=0
   if [ -t 0 ] && [ -t 2 ] && jobs_prompt_color_ready; then jobs_prompt_color=1; fi
@@ -1328,7 +1383,7 @@ underline_echo() { log $'\033[4m'"$1"$'\033[0m'; }
 # =========================
 # 全局配置
 # =========================
-readonly TOTAL_STAGES=10
+readonly TOTAL_STAGES=11
 CURRENT_STAGE=0
 HOMEBREW_HEALTH_FAILED=0
 typeset -a FAILED_STAGES=()
@@ -1404,9 +1459,11 @@ ask_any_to_run() {
 }
 # 缓存删除等破坏性动作必须精确输入 YES。
 confirm_yes() {
-    local answer=""
+    local answer="" result_code=0
     warn_echo "$1"
-    read -r "answer?$(jobs_prompt_render '请输入全大写 YES（区分大小写） 后回车执行；其它输入取消：')" || return 1
+    jobs_read_config_answer '请输入全大写 YES 后回车执行；其它输入保留；← 返回本阶段选择：' || result_code=$?
+    (( result_code == 10 )) && return 10
+    (( result_code == 0 )) || return 130
     [[ "$answer" == YES ]]
 }
 # 输出阶段进度
@@ -1472,17 +1529,26 @@ run_interactive_script() {
 run_optional_stage() {
     local stage_function="$1" stage_name="$2" exit_code=0
     progress_step "$stage_name"
-    if ! ask_any_to_run "执行 ${stage_name} 阶段"; then
-        SKIPPED_STAGES+=("$stage_name")
-        info_echo "已跳过：$stage_name"
+    while true; do
+        if ! ask_any_to_run "执行 ${stage_name} 阶段"; then
+            SKIPPED_STAGES+=("$stage_name")
+            info_echo "已跳过：$stage_name"
+            return 0
+        fi
+        exit_code=0
+        if [[ "$stage_function" == stage_xcode_simulator_assets ]]; then
+            "$stage_function" || exit_code=$?
+            (( exit_code == 10 )) && continue
+            (( exit_code == 130 )) && return 130
+        else
+            "$stage_function" || exit_code=$?
+        fi
+        if (( exit_code != 0 )); then
+            FAILED_STAGES+=("$stage_name")
+            error_echo "阶段失败：$stage_name（退出码 $exit_code）；后续独立阶段仍可选择。"
+        fi
         return 0
-    fi
-    "$stage_function" || exit_code=$?
-    if (( exit_code != 0 )); then
-        FAILED_STAGES+=("$stage_name")
-        error_echo "阶段失败：$stage_name（退出码 $exit_code）；后续独立阶段仍可选择。"
-    fi
-    return 0
+    done
 }
 # 检查命令是否存在
 require_command() {
@@ -1566,8 +1632,10 @@ show_script_intro_and_wait() {
     print -r -- '【MacOS】🆕新系统配置.command' | jobs_intro_style title
     print -r -- '核心用途：按需准备新 Mac 开发环境，并可安装 CodeGraph 与 REA 命令行工具。' | jobs_intro_style body
     print -r -- '1、CLT；2、Xcode 模拟器；3、oh-my-zsh；4、Homebrew；5、开发工具。' | jobs_intro_style body
-    print -r -- '6、CodeGraph；7、npm / quicktype；8、gem / CocoaPods；9、Jobs 环境配置。' | jobs_intro_style body
-    print -r -- '10、REA 逆向分析工具：安装官方 rea-agents；MCP、Skill 与分析引擎按需另行接入。' | jobs_intro_style body
+    print -r -- '6、CodeGraph；7、npm / quicktype；8、Skills CLI（npm）；9、gem / CocoaPods。' | jobs_intro_style body
+    print -r -- '10、Jobs 环境配置；11、REA 逆向分析工具。' | jobs_intro_style body
+    print -r -- 'Skills CLI 安装通用 npm 命令；装好后可用 skills --help 查看用法。' | jobs_intro_style body
+    print -r -- 'Skills CLI 会复用健康的 Node.js/npm；需要新装 Homebrew 时使用当前用户目录。' | jobs_intro_style body
     print -r -- '运行策略：每个阶段直接回车跳过，输入任意字符后回车执行；缓存删除另需输入 YES。' | jobs_intro_style body | jobs_prompt_filter
     print -r -- '影响范围：选中的阶段会安装软件、修改用户配置、Git 全局设置或下载 Xcode 平台。' | jobs_intro_style body
     print -r -- 'Homebrew 使用前执行体检，doctor 失败时阻止后续 Brew 安装；更新列表单独确认，不全量升级或清理。' | jobs_intro_style body
@@ -1604,13 +1672,16 @@ stage_xcode_simulator_assets() {
         error_echo "Xcode 尚不可用，请安装并用 xcode-select 选定完整 Xcode。"
         return 1
     fi
-    if confirm_yes "是否删除 Xcode 与 CoreSimulator 缓存？缓存可重新生成，删除后首次启动可能变慢。"; then
+    local result_code=0
+    confirm_yes "是否删除 Xcode 与 CoreSimulator 缓存？缓存可重新生成，删除后首次启动可能变慢。" || result_code=$?
+    (( result_code == 10 || result_code == 130 )) && return "$result_code"
+    if (( result_code == 0 )); then
         run_cmd "删除 Xcode 缓存" /bin/rm -r -f -- "$HOME/Library/Caches/com.apple.dt.Xcode" || return 1
         run_cmd "删除 CoreSimulator 缓存" /bin/rm -r -f -- "$HOME/Library/Developer/CoreSimulator/Caches" || return 1
     else
         info_echo "保留 Xcode 与 CoreSimulator 缓存"
     fi
-    run_cmd "下载 iOS 模拟器平台" xcodebuild -downloadPlatform iOS -verbose
+    run_cmd "下载 iOS 模拟器平台" xcodebuild -downloadPlatform iOS -verbose || return 1
 }
 # =========================
 # 阶段 3：ohmyzsh
@@ -1846,8 +1917,17 @@ stage_npm() {
 
     run_cmd "全局安装 quicktype" sudo npm install -g quicktype
 }
+# 阶段 8：与图形面板共用 npm 工具安装和卸载记录。
+stage_skills() {
+    local backend="$SCRIPT_DIR/【MacOS】环境管理后端.command/【MacOS】环境管理后端.command"
+    if [[ ! -f "$backend" ]]; then
+        error_echo "未找到 Skills CLI 受管安装后端：$backend"
+        return 1
+    fi
+    run_cmd '安装 / 复检 Skills CLI' /bin/zsh "$backend" --install skills --brew-location user --yes
+}
 # =========================
-# 阶段 8：gem
+# 阶段 9：gem
 # =========================
 # 验证 RubyGems 后安装 CocoaPods。
 stage_gem() {
@@ -1870,7 +1950,7 @@ stage_rea() {
     run_cmd "安装 / 复检 REA" /bin/zsh "$backend" --install rea --yes
 }
 # =========================
-# 阶段 9：Jobs
+# 阶段 10：Jobs
 # 下载仓库并执行 install.command
 # =========================
 # 克隆缺失仓库；已有脏工作区保持原样，干净工作区只允许快进更新。
@@ -1987,12 +2067,13 @@ main() {
   initialize_script_runtime # 确认 macOS 并集中初始化 Shell 运行选项。
   initialize_execution_log # 确认后才初始化本次执行日志。
   run_optional_stage stage_clt 'Command Line Tools（CLT）' # 按需安装 CLT 并处理 Xcode 协议。
-  run_optional_stage stage_xcode_simulator_assets 'Xcode 模拟器配件' # 按需清理缓存并下载 iOS 平台。
+  run_optional_stage stage_xcode_simulator_assets 'Xcode 模拟器配件' || return $? # 按需清理缓存并下载 iOS 平台。
   run_optional_stage stage_oh_my_zsh 'oh-my-zsh' # 按需安装终端配置框架。
   run_optional_stage stage_homebrew 'Homebrew' # 安装或复用 Homebrew，并在使用前体检。
   run_optional_stage stage_brew_packages 'Homebrew 开发工具' # 体检通过后按需补装开发工具。
   run_optional_stage stage_codegraph 'CodeGraph 代码地图 CLI' # 调用相邻仓库中的独立安装器。
   run_optional_stage stage_npm 'npm / quicktype' # 按需安装原有 npm 工具。
+  run_optional_stage stage_skills 'Skills CLI（npm）' # 通过受管后端安装通用 npm skills 命令。
   run_optional_stage stage_gem 'gem / CocoaPods' # 按需安装原有 Ruby 工具。
   run_optional_stage stage_jobs 'Jobs 环境配置' # 准备软件仓并同步当前仓库的终端配置。
   run_optional_stage stage_rea 'REA 逆向分析工具' # 安装官方工具包，保留 MCP / Skill / 引擎独立选择。
