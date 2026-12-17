@@ -1,5 +1,7 @@
 # WindowsOS 新系统配置
 
+![Platform Windows](https://img.shields.io/badge/platform-Windows-2563eb)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->

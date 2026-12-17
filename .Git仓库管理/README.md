@@ -1,5 +1,7 @@
 # Git 父／子仓管理
 
+![Tool Git](https://img.shields.io/badge/tool-Git-0369a1) ![Language Python](https://img.shields.io/badge/language-Python-0f766e)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->

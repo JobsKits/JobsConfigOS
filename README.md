@@ -1,5 +1,7 @@
 # Jobs 多平台新系统配置
 
+![Setup Development Environment](https://img.shields.io/badge/setup-Development%20Environment-0369a1)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->
@@ -57,7 +59,7 @@
 | [MacOS面板源码与Xcode工程](./🆕新系统配置/MacOS/安装面板/README.md) | 可读Swift源码、原生App target、共享Scheme与资源构建阶段 | 打开工程直接Build／Run；保留独立命令行构建器 |
 | [新系统配置管理面板](./🆕新系统配置/README.md#gui-entrypoints) | 八平台分别提供 GUI 入口，按本平台组件预览／安装／卸载，十语与三主题 | MacOS 双击 `🆕新系统配置/MacOS/【MacOS】🧰新系统配置管理.app`；其它平台见入口表；默认空选，明确确认后执行 |
 | [终端环境管理面板](./【MacOS】🌍JobsMacEnvVarConfigs/安装面板/README.md) | 环境模块与短命令自定义安装／卸载、覆盖前备份与受管恢复 | 双击子仓 `安装面板/【MacOS】🌍环境配置管理.app`；原终端安装入口继续保留 |
-| [终端环境与命令](./【MacOS】🌍JobsMacEnvVarConfigs/README.md) | Shell 环境声明、短命令注册、Flutter / iOS 辅助、文件与媒体工具、开发工具维护 | 部署用户环境并注册命令；[命令目录](./【MacOS】🌍JobsMacEnvVarConfigs/scripts/README.md)逐项说明用途；`update` 的[桌面右键入口](../OS@Extension/MacOS@Extension/【MacOS】JobsEnvironmentUpdater/README.md)通过 Finder 面板独立安装 |
+| [终端环境与命令](./【MacOS】🌍JobsMacEnvVarConfigs/README.md) | Shell 环境声明、短命令注册、Flutter / iOS 辅助、文件与媒体工具、开发工具维护 | 部署用户环境并注册命令；[命令目录](./【MacOS】🌍JobsMacEnvVarConfigs/scripts/README.md)逐项说明用途；`update` 的[桌面右键入口](../OS@Extension/MacOS@Extension/【MacOS】更新开发环境（update）/README.md)通过 Finder 面板独立安装 |
 | [编辑器配置](./【MacOS】⚙️VScodeConfigs/README.md) | VS Code 配置及按项目类型组织的开发设置 | 按对应子目录选择配置和部署入口 |
 | [代码片段](./【MacOS】🍎JobsCodeSnippets/README.md) | Xcode 自定义代码片段的保存与安装 | 将片段部署到当前用户的 Xcode 代码片段目录 |
 | [快捷键](./【MacOS】🔨JobsConfigHotKeyByHammerspoon/README.md) | Hammerspoon 热键、应用与隐私相关快捷操作 | 安装配置、授权后按快捷键触发对应动作 |

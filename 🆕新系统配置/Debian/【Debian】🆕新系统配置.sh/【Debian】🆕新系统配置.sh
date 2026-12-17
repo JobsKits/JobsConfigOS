@@ -643,6 +643,16 @@ jobs_unix_log_stream() {
         urlStarts[offset + at] = 1; urlEnds[offset + at + length(url) - 1] = 1
         offset += at + length(url) - 1; rest = substr(visible, offset + 1)
       }
+      for (key in exitStarts) delete exitStarts[key]
+      for (key in exitEnds) delete exitEnds[key]
+      rest = visible; offset = 0
+      while (match(rest, /(退出码|退出状态码|[Ee]xit [Cc]ode|命令返回)[[:space:]:=：为]*-?[0-9]+/)) {
+        at = RSTART; size = RLENGTH; token = substr(rest, at, size)
+        match(token, /-?[0-9]+$/); token = substr(token, RSTART)
+        offset += at + size - 1
+        exitStarts[offset - length(token) + 1] = (token + 0 == 0 ? "[1;32m" : "[1;31m")
+        exitEnds[offset] = 1; rest = substr(visible, offset + 1)
+      }
       output = ""; inURL = 0
       for (idx = 1; idx <= length(visible) + 1; idx++) {
         if (idx in urlStyles) {
@@ -651,7 +661,9 @@ jobs_unix_log_stream() {
         }
         if (idx > length(visible)) break
         if (idx in urlStarts) { output = output esc "[32;4m"; inURL = 1 }
+        if (!inURL && idx in exitStarts) output = output esc exitStarts[idx]
         output = output substr(visible, idx, 1)
+        if (!inURL && idx in exitEnds) output = output esc "[0m" urlActive
         if (idx in urlEnds) { output = output esc "[0m" urlActive; inURL = 0 }
       }
       return output
@@ -855,7 +867,16 @@ finish_runtime() {
         rm -f "${STATE_ROOT}/operation.lock/pid"
         rmdir "${STATE_ROOT}/operation.lock" || printf '%s\n' '警告：锁目录未能清理，请核对。' >&2
     fi
-    [ -z "${LOG_FILE}" ] || printf '退出码：%s；日志：%s\n' "${finish_code}" "${LOG_FILE}" >&2
+    jobs_visible_result="${finish_code}"
+    if [ -t 2 ] && [ -z "${NO_COLOR+x}" ] && [ "${TERM:-dumb}" != dumb ] &&
+       [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+       ! env | LC_ALL=C /usr/bin/grep -iqE '^(SOURCETREE|SOURCE_TREE)'; then
+      case "$jobs_visible_result" in
+        0) jobs_visible_result="$(printf '\033[1;32m0\033[0m')" ;;
+        *) jobs_visible_result="$(printf '\033[1;31m%s\033[0m' "$jobs_visible_result")" ;;
+      esac
+    fi
+    [ -z "${LOG_FILE}" ] || printf '退出码：%s；日志：%s\n' "${jobs_visible_result}" "${LOG_FILE}" >&2
     exit "${finish_code}"
 }
 # 日志只保存纯文本，不记录环境和源认证信息。

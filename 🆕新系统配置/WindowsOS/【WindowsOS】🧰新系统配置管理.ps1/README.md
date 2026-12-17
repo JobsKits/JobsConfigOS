@@ -1,5 +1,7 @@
 # WindowsOS 新系统配置管理面板
 
+![Platform Windows](https://img.shields.io/badge/platform-Windows-2563eb) ![Shell PowerShell](https://img.shields.io/badge/shell-PowerShell-0369a1)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->

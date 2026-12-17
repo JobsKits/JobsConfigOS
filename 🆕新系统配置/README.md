@@ -1,5 +1,7 @@
 # Jobs 新系统配置（多平台）
 
+![Type System Setup](https://img.shields.io/badge/type-System%20Setup-475569)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->
