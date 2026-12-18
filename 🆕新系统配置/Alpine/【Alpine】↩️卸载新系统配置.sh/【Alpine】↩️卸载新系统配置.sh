@@ -9,7 +9,13 @@ BACKEND=''
 
 # 快捷入口只作说明；真正写入仍由后端展示计划并确认。
 show_intro() {
-    printf '%s\n' 'Jobs Alpine 卸载新系统配置' '用途：卸载本工具有完整且版本匹配收据的指定直接包；原有或共享对象按后端规则保留。' '无参仅显示帮助；日志与收据复用同平台后端状态目录；Ctrl+C取消。'
+    intro_format='%s\n'
+    if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "$TERM" != dumb ] && [ -z "${NO_COLOR+x}" ] &&
+       [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+       ! env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)' ; then
+        intro_format='\033[0;32m%s\033[0m\n'
+    fi
+    printf "$intro_format" 'Jobs Alpine 卸载新系统配置' '用途：卸载本工具有完整且版本匹配收据的指定直接包；原有或共享对象按后端规则保留。' '无参仅显示帮助；日志与收据复用同平台后端状态目录；Ctrl+C取消。'
 }
 # 锁定卸载动作，不能用透传参数切换成安装或预览。
 validate_arguments() {

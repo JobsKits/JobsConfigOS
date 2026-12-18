@@ -683,7 +683,11 @@ jobs_unix_log_stream() {
 }
 # 先解释影响，只有显式写入参数才进入确认。
 show_script_intro_and_wait() {
-    printf '%s\n' "Jobs ${PLATFORM} 新系统配置" '用途：按组件补齐本系统开发工具；默认仅预览，不会安装。' '影响：显式安装/卸载会改变系统软件包；不升级全系统，不改默认Shell、代理或防火墙。' "写操作收据及日志：${STATE_ROOT}；Ctrl+C 取消。"
+    intro_format='%s\n'
+    if [ -t 1 ] && jobs_unix_color_ready; then
+        intro_format='\033[0;32m%s\033[0m\n'
+    fi
+    printf "$intro_format" "Jobs ${PLATFORM} 新系统配置" '用途：按组件补齐本系统开发工具；默认仅预览，不会安装。' '影响：显式安装/卸载会改变系统软件包；不升级全系统，不改默认Shell、代理或防火墙。' "写操作收据及日志：${STATE_ROOT}；Ctrl+C 取消。"
     intro_write=0
     intro_yes=0
     for intro_arg in "$@"; do
@@ -692,9 +696,11 @@ show_script_intro_and_wait() {
     [ "${intro_write}" = 1 ] || return 0
     [ "${intro_yes}" = 1 ] && return 0
     [ -t 0 ] && [ -t 1 ] || { printf '%s\n' '需要终端确认；自动化须明确传 --yes 和 --components。' >&2; exit 2; }
-    jobs_unix_prompt '已了解用途，回车查看本次计划；其它输入取消：'
-    IFS= read -r intro_answer || exit 130
-    [ -z "${intro_answer}" ] || exit 0
+    while :; do
+        jobs_unix_prompt '按回车继续，Ctrl+C 取消：'
+        IFS= read -r intro_answer || exit 130
+        [ -z "$intro_answer" ] && break
+    done
 }
 # 校验单一动作与显式组件，拒绝未知、空项和参数冲突。
 parse_arguments() {

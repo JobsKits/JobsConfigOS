@@ -849,7 +849,7 @@ jobs_terminal_style_bootstrap "$0" "$@"
 # =========================
 # 日志与彩色输出
 # =========================
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题绿色加粗，正文绿色常规字重；非彩色终端输出纯文本。
 # >>> Jobs Homebrew install choice >>>
 # 输出安装诊断，避免混入返回的命令路径。
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
@@ -1667,9 +1667,7 @@ jobs_brew_install_or_fail() {
 # 渲染内置自述；非彩色终端使用纯文本。
 jobs_intro_style() {
   local intro_color=0
-  if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
-     [ -z "${NO_COLOR+x}" ] && [ "${PLAIN_OUTPUT:-0}" != 1 ] &&
-     [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]; then
+  if [ -t 1 ] && jobs_prompt_color_ready; then
     intro_color=1
   fi
   /usr/bin/awk -v color="$intro_color" -v role="${1:-body}" '
@@ -1683,9 +1681,9 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
-  ' | jobs_prompt_filter
+  ' | jobs_url_stream
 }
 SCRIPT_DIR=""
 SCRIPT_PATH=""
@@ -1977,22 +1975,16 @@ prepare_intro_context() {
 # 显示固定内置说明；确认前不写日志或执行安装。
 show_script_intro_and_wait() {
     prepare_intro_context
-    print -r -- '============================== 脚本内置自述 ==============================' | jobs_intro_style title
-    print -r -- '【MacOS】🆕新系统配置.command' | jobs_intro_style title
-    print -r -- '核心用途：按需准备新 Mac 开发环境，并可安装 CodeGraph 与 REA 命令行工具。' | jobs_intro_style body
-    print -r -- '1、CLT；2、Xcode 模拟器；3、oh-my-zsh；4、Homebrew；5、开发工具。' | jobs_intro_style body
-    print -r -- '6、CodeGraph；7、npm / quicktype；8、Skills CLI（npm）；9、gem / CocoaPods。' | jobs_intro_style body
-    print -r -- '10、Jobs 环境配置；11、REA 逆向分析工具。' | jobs_intro_style body
-    print -r -- 'Skills CLI 安装通用 npm 命令；装好后可用 skills --help 查看用法。' | jobs_intro_style body
-    print -r -- 'Skills CLI 会复用健康的 Node.js/npm；需要新装 Homebrew 时使用当前用户目录。' | jobs_intro_style body
-    print -r -- '运行策略：每个阶段直接回车跳过，输入任意字符后回车执行；缓存删除另需输入 YES。' | jobs_intro_style body | jobs_prompt_filter
-    print -r -- '影响范围：选中的阶段会安装软件、修改用户配置、Git 全局设置或下载 Xcode 平台。' | jobs_intro_style body
-    print -r -- 'Homebrew 使用前执行体检，doctor 失败时阻止后续 Brew 安装；更新列表单独确认，不全量升级或清理。' | jobs_intro_style body
-    print -r -- 'CodeGraph 阶段只安装 CLI，不会自动给仓库建立 .codegraph 或修改 Codex 配置。' | jobs_intro_style body
-    print -r -- '部分阶段可能请求管理员密码、弹出系统安装窗口或访问 GitHub。按 Ctrl+C 可随时取消。' | jobs_intro_style body
-    print -r -- "日志文件：${LOG_FILE}" | jobs_intro_style body
-    print -r -- '============================================================================' | jobs_intro_style title
-    pause_for_enter "$(jobs_prompt_render '👉 已了解用途和影响，按回车进入阶段选择，或按 Ctrl+C 取消：')" || exit 1
+    print -r -- '新系统配置 · macOS' | jobs_intro_style title
+    print -r -- '分阶段安装开发工具、Xcode 组件及 Jobs 配置，可能请求管理员密码并修改 Git 全局设置。' | jobs_intro_style body
+    print -r -- '每阶段回车跳过，非空输入执行。缓存删除另需输入全大写 YES。' | jobs_intro_style body
+    print -r -- "日志：${LOG_FILE}" | jobs_intro_style body
+    [[ -t 0 ]] || return 130
+    local jobs_intro_answer=''
+    while true; do
+      IFS= read -r "jobs_intro_answer?按回车继续，Ctrl+C 取消：" || return 130
+      [[ -z "$jobs_intro_answer" ]] && break
+    done
 }
 # =========================
 # 阶段 1：Command Line Tools（CLT）

@@ -532,8 +532,8 @@ BACKEND=""
 typeset -a CHOSEN=()
 
 intro_line() {
-    local role="$1" text="$2" color='0;34'
-    [[ "$role" != title ]] || color='1;31'
+    local role="$1" text="$2" color='0;32'
+    [[ "$role" != title ]] || color='1;32'
     if [[ -t 1 && -n "${TERM:-}" && "${TERM:-}" != dumb && -z "${NO_COLOR+x}" ]]; then
         printf '\033[%sm%s\033[0m\n' "$color" "$text"
     else
@@ -548,11 +548,13 @@ show_script_intro_and_wait() {
     intro_line body '核心用途：多选需要反安装的开发环境组件，先看计划再执行。'
     intro_line body '影响范围：本工具安装清单内且内容未变的组件；共享依赖、旧安装和修改后的配置保留。'
     intro_line body '日志：执行后显示本轮私有日志；完整收据与备份位于当前用户 Application Support。'
-    intro_line body '按回车了解并进入选择；Ctrl+C 取消。此步不授权删除。'
+    intro_line body '首屏只进入组件选择，预览计划后再确认删除。'
     [[ -t 0 && -t 1 ]] || { print -u2 -r -- '请在可交互终端运行；自动化请调用后端并明确传入组件 ID 与 --yes。'; return 2; }
-    local answer=""
-    IFS= read -r 'answer?➤ ' || return 130
-    [[ -z "$answer" ]] || return 130
+    local jobs_intro_answer=''
+    while true; do
+      IFS= read -r "jobs_intro_answer?按回车继续，Ctrl+C 取消：" || return 130
+      [[ -z "$jobs_intro_answer" ]] && break
+    done
 }
 
 check_environment() {

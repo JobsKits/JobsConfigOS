@@ -299,18 +299,16 @@ $script:WorkRoot = $null
 $script:WinGet = $null
 # 展示本入口的用途、默认值与影响范围，不读取外部文档。
 function Show-ScriptIntro {
-    Write-Host 'Jobs Windows 新系统配置'
-    Write-Host '双击进入 Guided，逐项补装或修复；直接调用默认 Plan，只输出静态清单。'
-    Write-Host 'Install 补装缺失组件、修复已登记但不可用的组件；健康安装直接复用。'
-    Write-Host 'Uninstall 仅撤回有本工具收据、版本与完整安装目录指纹一致的新增组件。'
-    Write-Host '原有工具、未知归属、目录已变化的工具和 WinGet 自动依赖保留。'
-    Write-Host '实际写入会接受所选包及 winget 源许可，可能请求 UAC；不自动重启。'
-    Write-Host '不安装 Xcode / CLT / Hammerspoon / JobsMacEnvVarConfigs；不更换默认 Shell。'
-    if ($Mode -eq 'Guided') {
-        Write-Host '先按回车进入选择；每项直接回车跳过，输入任意字符后回车执行。Ctrl+C 可取消。'
-    }
-    if ($SelectForUninstall) {
-        Write-Host '先多选反安装组件，查看计划后再确认。Esc 或 Ctrl+C 可取消。'
+    $intro = @(
+        'Jobs Windows 新系统配置 · 默认仅预览。'
+        '按组件补装或修复，卸载仅处理收据、版本和目录指纹一致的新增组件。'
+        '写入将接受所选包及 WinGet 源许可，可能请求 UAC。Ctrl+C 可取消。'
+        if ($Mode -eq 'Guided') { '进入组件选择后，回车跳过当前项，非空输入执行。' }
+        if ($SelectForUninstall) { '多选反安装组件后，先预览计划再确认。' }
+    )
+    $color = ![Console]::IsOutputRedirected -and !(Test-Path Env:NO_COLOR) -and $env:TERM -ne 'dumb' -and $env:PLAIN_OUTPUT -ne '1'
+    foreach ($line in $intro) {
+        if ($color) { Write-Host $line -ForegroundColor Green } else { Write-Host $line }
     }
 }
 # 校验组件 ID 并构造显式清单；写模式不接受空选。
@@ -688,8 +686,10 @@ function Select-UninstallComponents {
     if ($Host.Name -ne 'ConsoleHost' -or [Console]::IsInputRedirected -or [Console]::IsOutputRedirected) {
         throw '交互反安装需要终端。自动化请显式指定组件与确认。'
     }
-    $answer = Read-ConsoleAnswer '已了解用途和影响，按回车选择反安装组件，输入其它内容取消：'
-    if ($null -eq $answer -or $answer -ne '') { return }
+    do {
+        $answer = Read-ConsoleAnswer '按回车继续，Ctrl+C 取消：'
+        if ($null -eq $answer) { return }
+    } while ($answer.Length -gt 0)
     $fzf = Get-Command fzf.exe -CommandType Application -ErrorAction SilentlyContinue
     if (-not $fzf) {
         throw '未找到 fzf.exe。请先准备 fzf，或通过管理面板及 -Components 选择组件。'
@@ -727,11 +727,10 @@ function Invoke-GuidedInstall {
     if ($Host.Name -ne 'ConsoleHost' -or [Console]::IsInputRedirected -or [Console]::IsOutputRedirected) {
         throw 'Guided 需要交互终端。自动化可使用 -Mode Plan 或显式指定组件和确认。'
     }
-    $answer = Read-ConsoleAnswer '已了解用途和影响，按回车进入组件选择，输入其它内容取消：'
-    if ($null -eq $answer -or $answer -ne '') {
-        Write-Host '已取消。'
-        return
-    }
+    do {
+        $answer = Read-ConsoleAnswer '按回车继续，Ctrl+C 取消：'
+        if ($null -eq $answer) { return }
+    } while ($answer.Length -gt 0)
     $completed = [System.Collections.Generic.List[string]]::new()
     $skipped = [System.Collections.Generic.List[string]]::new()
     $failed = [System.Collections.Generic.List[string]]::new()

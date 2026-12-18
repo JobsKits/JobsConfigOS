@@ -10,7 +10,13 @@ GUI=''
 ENTRY_ACTION=launch
 # 展示用途与影响，不产生系统写入。
 show_intro() {
-    printf '%s\n' "Jobs ${PLATFORM} 新系统配置管理" '启动不安装工具、不改代理、默认Shell或系统服务；关闭忙碌窗口会最小化并保全任务。' '界面默认空选，先预览计划，再点击安装或卸载；系统授权只在执行时请求。'
+    intro_format='%s\n'
+    if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "$TERM" != dumb ] && [ -z "${NO_COLOR+x}" ] &&
+       [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+       ! env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)' ; then
+        intro_format='\033[0;32m%s\033[0m\n'
+    fi
+    printf "$intro_format" "Jobs ${PLATFORM} 新系统配置管理" '启动不安装工具、不改代理、默认Shell或系统服务；关闭忙碌窗口会最小化并保全任务。' '界面默认空选，先预览计划，再点击安装或卸载；系统授权只在执行时请求。'
 }
 # 按脚本自身位置定位共享GUI，不依赖工作目录。
 resolve_resources() {

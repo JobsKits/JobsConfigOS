@@ -292,10 +292,15 @@ RESULT_CODE=0
 # 只读参数在 stdout 保持纯 TSV，其余说明与业务统一写入日志。
 show_intro() {
     [[ "$ACTION" == catalog || "$ACTION" == status ]] && return 0
-    print -r -- '新系统组件安装与反安装'
-    print -r -- '用途：执行已选组件，并沿所选依赖链自动补齐、定向修复和复检；不自动接受系统协议。'
-    print -r -- '写操作需要 --yes；--dry-run 仅显示计划。Ctrl+C 取消后可按收据重试。'
-    print -r -- '日志：写事务开始后显示独立日志路径；查询和计划不创建日志。'
+    local jobs_intro_format='%s\n'
+    if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+          "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]] &&
+       ! env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
+        jobs_intro_format='\033[0;32m%s\033[0m\n'
+    fi
+    printf "$jobs_intro_format"  '新系统组件安装与反安装' \
+        '执行已选组件，按需补齐并复检依赖。写操作需要 --yes，--dry-run 仅显示计划。' \
+        '写入时显示独立日志路径。Ctrl+C 取消后可按收据重试。'
 }
 
 # 以自身目录定位资源，禁止依赖启动工作目录。
