@@ -67,11 +67,29 @@ function render() {
   window.setupPlan={os:system,manager,shell,list:checked.map(el=>el.parentNode.textContent)}
   document.dispatchEvent(new CustomEvent('setup-plan',{detail:window.setupPlan}))
 }
+const header = $('header')
+const stops = $('aside')
+const [up, down] = stops.querySelectorAll('a')
 function jump() {
-  const overflow = root.scrollHeight-innerHeight
-  $('aside a[href="#top"]').hidden = overflow<=1 || scrollY<=1
-  $('aside a[href="#end"]').hidden = scrollY>=overflow-1
+  const end = root.scrollHeight - root.clientHeight
+  const focused = document.activeElement
+  stops.hidden = end <= 1
+  up.hidden = root.scrollTop <= 1
+  down.hidden = root.scrollTop >= end - 1
+  if (!stops.hidden && focused === up && up.hidden) down.focus({preventScroll:true})
+  if (!stops.hidden && focused === down && down.hidden) up.focus({preventScroll:true})
 }
+stops.addEventListener('click', event => {
+  const link = event.target.closest('a')
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  window.scrollTo({top:link === up ? 0 : root.scrollHeight, behavior:'instant'})
+  jump()
+})
+// 导航换行或切换语言后，分组吸顶和页内跳转共用实际高度。
+new ResizeObserver(() => {
+  root.style.setProperty('--nav-height', header.offsetHeight+'px')
+}).observe(header)
 
 platforms.forEach(button=>{
   os.add(new Option(button.textContent))

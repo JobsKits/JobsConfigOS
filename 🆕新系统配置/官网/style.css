@@ -3,7 +3,7 @@
   --link: #006860; --field: #095957; --banner: #073f41; --sun: #ffce67;
   color-scheme: light;
   font: 16px/1.65 "Avenir Next", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  background: var(--paper); color: var(--text); scroll-behavior: smooth;
+  background: var(--paper); color: var(--text); scroll-behavior: smooth; scroll-padding-top:var(--nav-height,81px);
 }
 :root[data-dark] {
   --paper:#0e1f24; --text: #eaf6f6; --muted:#afc6c8; --surface:#193238; --line:#334b53;
@@ -18,7 +18,7 @@ a:hover { text-decoration:underline; text-underline-offset:.25em }
 :focus-visible { outline:3px solid #ea6827; outline-offset:4px }
 button,select { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:6px 10px }
 .wrap { width:min(1160px,90%); margin-inline:auto }
-header { background:var(--banner); color:white }
+header { position:sticky; top:0; z-index:4; background:var(--banner); color:white }
 .head,.brand,nav,.bar,.settings,.actions,#platforms,#components { display:flex; align-items:center; gap:16px }
 .head,.bar { justify-content:space-between }
 .head { padding:20px 0; border-bottom:1px solid #ffffff32; flex-wrap:wrap }
@@ -58,8 +58,14 @@ canvas:not([hidden]) + img,figure:has(canvas[hidden]) figcaption { visibility:hi
 figcaption { color:#c7e6df; font-size:.87rem; margin-top:5px }
 figcaption span:first-child { font-size:1.2em; margin-right:5px }
 section { padding:58px 0; border-bottom:1px solid var(--line) }
+section > h2 {
+  position:sticky; top:var(--nav-height,81px); z-index:1;
+  background:var(--paper); padding-block:10px; margin-top:-10px; overflow-wrap:anywhere;
+}
+section :focus-visible { scroll-margin-top:6rem }
 h2 { font-size:clamp(1.8rem,3vw,2.4rem); letter-spacing:-.03em; line-height:1.35; margin-bottom:23px }
-#plan { display:grid; grid-template-columns: .9fr 1.1fr; gap:6%; align-items:center }
+#plan { display:grid; grid-template-columns: .9fr 1.1fr; column-gap:6%; align-items:start }
+#plan h2 { grid-column:1/-1 }
 .bar { flex-wrap:wrap; gap:10px }
 .plan-left .bar { justify-content:flex-start; gap:18px }
 #os { font-weight:650; padding-right:22px; min-height:44px }
@@ -87,7 +93,7 @@ dd { overflow-wrap:anywhere }
 dt { font-weight:650 }
 footer { padding:32px 0 50px }
 aside { position:fixed; right:max(10px,env(safe-area-inset-right)); bottom:max(15px,env(safe-area-inset-bottom)); z-index:2 }
-aside a { display:grid; place-items:center; width:42px; height:42px; margin:6px 0; border:1px solid var(--line); border-radius:50%; background:var(--surface); box-shadow:0 2px 8px #1233; font-size:1.2rem }
+aside a { display:grid; place-items:center; width:44px; height:44px; margin:6px 0; border:1px solid var(--line); border-radius:50%; background:var(--surface); box-shadow:0 2px 8px #1233; font-size:1.2rem }
 :root[data-theme=glass] { background:linear-gradient(130deg,var(--surface),var(--paper),var(--line)) fixed }
 :root[data-theme=glass] :is(.settings label,aside a,#os) { backdrop-filter:blur(12px); background-color:color-mix(in srgb,var(--surface) 50%,transparent) }
 :root[data-theme=glass] .settings label { color:var(--text); background-color:var(--surface) }
@@ -119,6 +125,10 @@ aside a { display:grid; place-items:center; width:42px; height:42px; margin:6px 
   .start { padding:12px 16px }
   .actions { gap:20px }
   .settings label { width:36px; height:36px }
+}
+@media(max-height:500px){
+  .head { gap:6px; padding-block:6px }
+  nav { flex-wrap:nowrap; white-space:nowrap; overflow-x:auto; padding-block:8px }
 }
 @media(prefers-reduced-motion:reduce){
   :root { scroll-behavior:auto }
