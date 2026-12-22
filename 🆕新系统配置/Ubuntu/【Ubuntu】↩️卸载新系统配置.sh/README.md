@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：15（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [专用卸载入口](./【Ubuntu】↩️卸载新系统配置.sh)只转交同平台配置脚本的 `--uninstall`；无参数只显示帮助。复制时保留完整的 `Ubuntu/` 目录，入口按自身位置找后端，不依赖启动工作目录。[平台说明](../README.md)；[配置后端与收据规则](../【Ubuntu】🆕新系统配置.sh/README.md)。
 
 ## 一、<span id="usage">运行与参数</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
@@ -31,7 +33,7 @@ sh './【Ubuntu】↩️卸载新系统配置.sh' --list
 sudo sh './【Ubuntu】↩️卸载新系统配置.sh' --components git,curl --yes
 ```
 
-`--components git,curl` 或 `--components=git,curl` 显式指定组件；可用ID由 `--list` 查询。不传 `--yes` 时由后端先要求终端回车、再展示计划并用健康的 [**fzf**](https://github.com/junegunn/fzf) 确认，默认取消。无终端或无 fzf 时不自动执行；已审阅范围的自动化调用才使用 `--yes`。仅传 `--yes` 仍因缺少组件而失败，不默认全选。
+`--components git,curl` 或 `--components=git,curl` 显式指定组件；可用ID由 `--list` 查询。不传 `--yes` 时由后端先要求终端回车、再展示计划并用健康的 [**fzf**](https://github.com/junegunn/fzf) 确认，按空格执行，回车、Esc 或 Ctrl+C 取消。无终端或无 fzf 时不自动执行；已审阅范围的自动化调用才使用 `--yes`。仅传 `--yes` 仍因缺少组件而失败，不默认全选。
 
 `--help` 和 `--list` 必须单独使用。拒绝 `--install`、`--plan`、`--uninstall`、`--repair` 和未知参数，不能通过追加动作切换用途。需要只读健康预览时使用平台配置脚本的 `--plan --components git,curl`；该预览不证明卸载收据已符合条件。
 
@@ -43,7 +45,7 @@ sudo sh './【Ubuntu】↩️卸载新系统配置.sh' --components git,curl --y
 
 ## 三、<span id="verification">验证边界</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-已执行系统 `sh -n`、复制到中文/空格路径并从其它工作目录运行的隔离验证，覆盖动作覆盖拒绝、参数完整性、后端缺失及退出码；收据卸载使用假系统和假包数据库验证。未卸载本机软件，未在 Ubuntu 原生系统执行。测试与原生限制见[Unix隔离测试](../Tests/UnixLifecycleTests.mjs/README.md)。
+已执行系统 `sh -n`、复制到中文/空格路径并从其它工作目录运行的隔离验证，覆盖动作覆盖拒绝、参数完整性、后端缺失及退出码；收据卸载使用假系统和假包数据库验证。未卸载本机软件，未在 Ubuntu 原生系统执行。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>
 

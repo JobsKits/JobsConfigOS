@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="新系统配置为 MacOS、WindowsOS、Linux 和 FreeBSD 提供开发工具管理面板、终端计划与受管卸载。">
+  <title>新系统配置 · JobsConfigOS</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./Words.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./Scene.runtime.js"></script>
+</head>
+<body id="top">
+  <header>
+    <div class="wrap head">
+      <a href="#top" class="brand"><b aria-hidden="true">&gt;_</b> JobsConfigOS</a>
+      <nav>
+        <a href="#plan" data-word="plan">配置预览</a>
+        <a href="#guide" data-word="guide">使用指南</a>
+        <a href="#storage" data-word="storage">数据库与版本</a>
+      </nav>
+      <div class="settings">
+        <label><span aria-hidden="true">◐</span>
+          <select id="theme" data-label="theme" aria-label="主题">
+            <option value="auto" data-word="auto">跟随系统</option>
+            <option value="light" data-word="light">白天</option>
+            <option value="dark" data-word="dark">黑夜</option>
+            <option value="glass" data-word="glass">液态玻璃</option>
+          </select>
+        </label>
+        <label><span aria-hidden="true">文/A</span>
+          <select id="lang" data-label="lang" aria-label="语言">
+            <option value="auto" data-word="auto">跟随系统</option>
+            <option value="zh">🇨🇳 简体中文</option>
+            <option value="tw">🇨🇳 繁體中文</option>
+            <option value="bo">🇨🇳 བོད་ཡིག</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="ru">🇷🇺 Русский</option>
+            <option value="ko">🇰🇷 한국어</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <h1 data-word="title">新系统配置</h1>
+          <p data-word="intro">为新电脑配齐开发工具。选择系统，预览安装计划，再到本机用图形面板或终端逐项确认。</p>
+          <div id="platforms" role="group" aria-label="操作系统" data-label="platform">
+            <button aria-pressed="true">MacOS</button>
+            <button>WindowsOS</button>
+            <button>Ubuntu</button>
+            <button>Debian</button>
+            <button>RockyLinux</button>
+            <button>Alpine</button>
+            <button>AlibabaCloudLinux</button>
+            <button>FreeBSD</button>
+          </div>
+          <div class="actions">
+            <a href="#plan" class="start"><span data-word="start">预览配置</span> ↓</a>
+            <a href="https://github.com/JobsKits/JobsConfigOS/tree/main/🆕新系统配置" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+        <figure>
+          <div class="scene">
+            <canvas id="machine" hidden tabindex="0" aria-label="拖动或用方向键旋转，Home 复位" data-label="spin"></canvas>
+            <img src="./Preview.png" alt="JobsConfigOS" width="1254" height="936">
+          </div>
+          <figcaption><span aria-hidden="true">↔</span> <span data-word="spin">拖动或用方向键旋转，Home 复位</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <section id="plan" class="wrap">
+      <div class="plan-left">
+        <h2 data-word="plan">配置预览</h2>
+        <div class="bar">
+          <select id="os" aria-label="操作系统" data-label="platform"></select>
+          <span id="manager">Homebrew</span>
+        </div>
+        <div id="components">
+          <label><input type="checkbox" value="git-lfs" checked>Git LFS</label>
+          <label><input type="checkbox" value="node" checked>Node.js</label>
+          <label><input type="checkbox" value="python">Python</label>
+          <label><input type="checkbox" value="fzf">fzf</label>
+        </div>
+        <a id="source" href="https://github.com/JobsKits/JobsConfigOS/tree/main/🆕新系统配置/MacOS" target="_blank" rel="noopener noreferrer"><span data-word="catalog">完整组件与平台说明</span> ↗</a>
+      </div>
+      <div class="preview">
+        <div class="terminal">
+          <div class="bar"><strong id="shell">zsh</strong><button id="copy" data-word="copy">复制命令</button></div>
+          <code id="command" aria-live="polite"></code>
+        </div>
+        <p><span data-word="info">在对应系统的项目目录下运行。命令仅预览所选组件，网页不执行安装。</span> <code id="cwd">🆕新系统配置/MacOS/</code></p>
+      </div>
+    </section>
+    <section id="guide" class="wrap">
+      <h2 data-word="guide">使用指南</h2>
+      <ol>
+        <li><h3><a id="gui" href="https://github.com/JobsKits/JobsConfigOS/tree/main/🆕新系统配置/MacOS/安装面板" target="_blank" rel="noopener noreferrer"><span data-word="gui">打开面板</span> ↗</a></h3><p id="requirements"></p></li>
+        <li><h3 data-word="confirm">确认安装</h3><p data-word="review">保留完整平台目录。勾选所需组件，核对计划和权限后确认安装。</p></li>
+        <li><h3><a id="undo" href="https://github.com/JobsKits/JobsConfigOS/tree/main/🆕新系统配置/MacOS/【MacOS】↩️卸载新系统配置.command" target="_blank" rel="noopener noreferrer"><span data-word="remove">受管卸载</span> ↗</a></h3><p data-word="limits">先核对安装收据。已有软件、共享依赖和归属不明的组件会保留。</p></li>
+      </ol>
+      <noscript><a href="https://github.com/JobsKits/JobsConfigOS/tree/main/🆕新系统配置" target="_blank" rel="noopener noreferrer">八个平台的安装及卸载入口 ↗</a></noscript>
+    </section>
+    <section id="storage" class="wrap">
+      <h2 data-word="storage">数据库与版本</h2>
+      <p data-word="state">管理器使用本地收据和日志，不依赖独立业务数据库。软件包版本由目标系统的软件源决定。</p>
+      <dl>
+        <div><dt>MacOS</dt><dd>Application Support / JobsSystemSetup</dd><dd>TSV · format 1</dd></div>
+        <div><dt>WindowsOS</dt><dd>LocalAppData / JobsSystemBootstrap / WindowsOS</dd><dd>JSON · Schema 1</dd></div>
+        <div><dt>Linux / FreeBSD</dt><dd>/var/lib/ · /var/db/ → jobs-new-system</dd><dd>jobs-new-system-v1</dd></div>
+        <div><dt>Web</dt><dd data-word="prefs">浏览器只保存主题和语言，预览选择保留到离开页面。</dd><dd>localStorage · Three.js 0.180.0</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer id="end"><div class="wrap bar">
+    <a href="https://jobskits.github.io/" target="_blank" rel="noopener noreferrer">JobsKits ↗</a>
+    <a href="https://github.com/JobsKits/JobsConfigOS" target="_blank" rel="noopener noreferrer">JobsConfigOS ↗</a>
+  </div></footer>
+  <aside>
+    <a href="#top" data-label="top" aria-label="回到顶部" hidden>↑</a>
+    <a href="#end" data-label="end" aria-label="到底部" hidden>↓</a>
+  </aside>
+</body>
+</html>

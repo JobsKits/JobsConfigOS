@@ -747,7 +747,7 @@ packages_for() {
 show_help_or_list() {
     case "${MODE}" in
         help)
-            printf '%s\n' '用法：sh 本脚本 [--plan|--list|--install|--uninstall] [--components git,curl] [--yes] [--repair]' '默认 --plan；--list 展示包映射；安装只补缺或定向修复所选不健康组件；--repair为兼容参数。' '写操作需要root；无fzf的新系统可显式 --yes；不加--yes时使用默认取消的fzf确认。' '卸载只处理新装且版本未变的收据包；无归属、版本变化或依赖受影响时保留并返回非零。'
+            printf '%s\n' '用法：sh 本脚本 [--plan|--list|--install|--uninstall] [--components git,curl] [--yes] [--repair]' '默认 --plan；--list 展示包映射；安装只补缺或定向修复所选不健康组件；--repair为兼容参数。' '写操作需要root；无fzf的新系统可显式 --yes；不加--yes时在fzf中按空格确认，回车或Esc取消。' '卸载只处理新装且版本未变的收据包；无归属、版本变化或依赖受影响时保留并返回非零。'
             exit 0 ;;
         list)
             printf 'ID\t系统软件包\n'
@@ -829,14 +829,15 @@ show_plan() {
     done
     printf '%s\n' '来源：当前系统已配置并受包管理器校验的软件源（下载地址由包管理器解析）；不会改源。' '安装可能保留新增依赖；卸载只撤回明确归属的直接包，不等同恢复整个系统。'
 }
-# 无显式自动化授权时，确认菜单默认取消，选择器故障不执行。
+# 无显式自动化授权时，仅空格确认，选择器故障不执行。
 confirm_write() {
     [ "${MODE}" = install ] || [ "${MODE}" = uninstall ] || exit 0
     [ "${YES}" = 1 ] && return 0
     [ -t 0 ] && [ -t 1 ] || fail '写操作需要交互确认或显式 --yes。'
     command -v fzf >/dev/null 2>&1 && fzf --version >/dev/null 2>&1 || fail '新系统缺少健康fzf；审阅计划后可显式用 --yes 执行所选组件。'
-    confirm_choice=$(printf '%s\n' '取消本轮' '执行本次系统包操作' | FZF_DEFAULT_COMMAND='' FZF_DEFAULT_OPTS='' FZF_DEFAULT_OPTS_FILE='' fzf --no-multi --bind='up:up,down:down,tab:down,shift-tab:up,esc:abort' --header='↑/↓ 或 Tab 选择，回车确认；默认取消') || exit 130
-    [ "${confirm_choice}" = '执行本次系统包操作' ] || exit 0
+    confirm_choice=$(printf '%s\n' '执行本次系统包操作' | FZF_DEFAULT_COMMAND='' FZF_DEFAULT_OPTS='' FZF_DEFAULT_OPTS_FILE='' fzf --no-multi --print-query --expect=space --bind='enter:abort,esc:abort,ctrl-c:abort' --header='空格确认执行；回车 / Esc / Ctrl+C 取消') || exit 130
+    # 查询尚未刷新时，空格也不能误确认旧候选。
+    [ "${confirm_choice}" = "$(printf '\nspace\n执行本次系统包操作')" ] || exit 130
 }
 # 检查状态目录原点与权限，拒绝链接和其它用户可写目录。
 safe_state_directory() {

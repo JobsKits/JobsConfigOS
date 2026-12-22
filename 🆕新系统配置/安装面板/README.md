@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：26（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 六个平台的共享 [**Tcl/Tk**](https://www.tcl-lang.org/) 管理器；[MacOS](../MacOS/安装面板/README.md) 与 WindowsOS 使用各自原生 GUI。界面直接调用各平台现有脚本，目录来自当前 `--list`，不复制安装/卸载实现或生成假组件状态。
 
 ## 一、<span id="entries">平台入口</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -50,12 +52,6 @@
 
 ## 三、<span id="verification">验证</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-在本目录执行模型回归：
-
-```sh
-tclsh './Tests/UnixManagerTests.tcl/UnixManagerTests.tcl'
-```
-
-模型测试依赖开发环境已有 Tcl 8.6+ 与 sh，不需要 Tk/显示服务器；使用中文空格临时目录及假后端，不调用系统软件包管理器。[测试说明](./Tests/UnixManagerTests.tcl/README.md)记录覆盖范围。另有[原生控件测试](./Tests/UnixNativeUiTests.tcl/README.md)：本机现有 Tk 9.1.0 的36项有界假 worker/控件事件检查通过，保留可复跑脚本。目标系统的桌面渲染、鼠标/屏幕阅读器、字体、系统授权和真实包事务均须实机验收；模型通过不等同六平台桌面通过。
+模型测试依赖开发环境已有 Tcl 8.6+ 与 sh，不需要 Tk/显示服务器；使用中文空格临时目录及假后端，不调用系统软件包管理器。本机 Tk 9.1.0 的 36 项模拟任务和控件事件检查通过。目标系统的桌面渲染、鼠标/屏幕阅读器、字体、系统授权和真实包事务均须实机验收；模型通过不等同六平台桌面通过。
 
 <a id="🔚" href="#前言">我是有底线的➤点我回到首页</a>

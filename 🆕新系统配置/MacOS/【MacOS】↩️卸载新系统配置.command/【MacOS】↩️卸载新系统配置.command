@@ -507,6 +507,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -541,6 +543,16 @@ intro_line() {
     fi
 }
 
+# read 的提示写到 stderr，读取前复位，重定向时只保留原文。
+jobs_prompt_render() {
+  if [[ -t 0 && -t 2 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+        "${PLAIN_OUTPUT:-0}" != 1 && "${JOBS_PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]] &&
+     ! /usr/bin/env | LC_ALL=C /usr/bin/grep -iE '^(SOURCETREE|SOURCE_TREE)' >/dev/null; then
+    printf '\033[1;31m%s\033[0m' "$1"
+  else
+    printf '%s' "$1"
+  fi
+}
 show_script_intro_and_wait() {
     SCRIPT_DIR="${SCRIPT_PATH:h}"
     BACKEND="$SCRIPT_DIR/../【MacOS】🆕新系统配置.command/【MacOS】环境管理后端.command/【MacOS】环境管理后端.command"
@@ -552,7 +564,7 @@ show_script_intro_and_wait() {
     [[ -t 0 && -t 1 ]] || { print -u2 -r -- '请在可交互终端运行；自动化请调用后端并明确传入组件 ID 与 --yes。'; return 2; }
     local jobs_intro_answer=''
     while true; do
-      IFS= read -r "jobs_intro_answer?按回车继续，Ctrl+C 取消：" || return 130
+      IFS= read -r "jobs_intro_answer?$(jobs_prompt_render '按回车继续，Ctrl+C 取消：')" || return 130
       [[ -z "$jobs_intro_answer" ]] && break
     done
 }
@@ -572,9 +584,9 @@ select_components() {
     catalog="$(/bin/zsh "$BACKEND" --catalog)" || return 1
     while true; do
         selection="$({
-            printf '__cancel\t取消本轮\n__all\t全选全部组件（执行前仍需确认）\n__clear\t清空选择并重新选择\n'
+            printf '__all\t全选全部组件（执行前仍需确认）\n__clear\t清空选择并重新选择\n'
             printf '%s\n' "$catalog"
-        } | FZF_DEFAULT_OPTS='' fzf --multi --no-sort --layout=reverse --delimiter=$'\t' --with-nth=2.. \
+        } | FZF_DEFAULT_OPTS='' FZF_DEFAULT_OPTS_FILE='' fzf --multi --no-sort --layout=reverse --delimiter=$'\t' --with-nth=2.. \
             --prompt='反安装组件 > ' \
             --header='↑/↓ 或 Tab 移动；回车勾选/取消；空格确认；Esc 取消；空选不执行' \
             --footer='选择仅形成计划；旧安装和共享组件会保留并报告。' \
@@ -584,9 +596,7 @@ select_components() {
         (( code == 0 )) || return 130
         [[ -n "$selection" ]] || return 130
         CHOSEN=()
-        if [[ "$selection" == *'__cancel'* ]]; then
-            return 130
-        elif [[ "$selection" == *'__clear'* ]]; then
+        if [[ "$selection" == *'__clear'* ]]; then
             continue
         elif [[ "$selection" == *'__all'* ]]; then
             while IFS=$'\t' read -r component line; do
@@ -606,14 +616,13 @@ preview_and_confirm() {
     /bin/zsh "$BACKEND" --uninstall "${CHOSEN[@]}" --dry-run || return 1
     print -r -- '风险：仅撤回已验证归属的所选组件；正在使用的软件应先自行退出。'
     local answer="" key=""
-    answer="$(printf '%s\n' '取消本轮' '执行所选组件的反安装' |
-        FZF_DEFAULT_OPTS='' fzf --no-sort --layout=reverse --expect=left --prompt='最终确认 > ' \
-        --header='默认取消；↑/↓ 或 Tab 选择，空格确认；← 返回组件选择' \
-        --bind='up:up,down:down,tab:down,btab:up,enter:ignore,space:accept,esc:abort')" || return 130
-    key="${answer%%$'\n'*}"
-    [[ "$key" != left ]] || return 10
-    answer="${answer#*$'\n'}"
-    [[ "$answer" == '执行所选组件的反安装' ]] || return 130
+    answer="$(printf '%s\n' '执行所选组件的反安装' |
+        FZF_DEFAULT_OPTS='' FZF_DEFAULT_OPTS_FILE='' fzf --no-multi --no-sort --layout=reverse --print-query --expect=space,left --prompt='最终确认 > ' \
+        --header='空格确认反安装；← 返回组件选择；回车 / Esc / Ctrl+C 取消' \
+        --bind='enter:abort,esc:abort,ctrl-c:abort')" || return 130
+    key="${answer#*$'\n'}"
+    [[ "${key%%$'\n'*}" != left ]] || return 10
+    [[ "$answer" == $'\nspace\n执行所选组件的反安装' ]] || return 130
 }
 
 choose_and_confirm() {

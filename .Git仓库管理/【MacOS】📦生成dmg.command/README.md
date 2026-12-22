@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：11（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 此入口在 [**MacOS**](https://www.apple.com/macos/) 本机从完整 [**Python**](https://www.python.org) 源码生成应用与分发包。核心构建逻辑见[构建器说明](../JobsGitManager/scripts/build.py/README.md)。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

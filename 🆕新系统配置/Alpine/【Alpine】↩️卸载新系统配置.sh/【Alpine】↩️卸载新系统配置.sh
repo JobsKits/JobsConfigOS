@@ -41,7 +41,7 @@ validate_arguments() {
 }
 # 帮助本身不需要后端或目标系统，避免误运行产生写入。
 show_help() {
-    printf '%s\n' '用法：sh 本入口 --components git,curl [--yes]' '只读：sh 本入口 --help 或 --list；两者必须单独使用。' '无参数只显示帮助；卸载必须明确组件，绝不默认全选。' '不传--yes时由后端要求终端回车和默认取消的fzf确认；--yes表示审阅后授权指定组件卸载。' '本入口拒绝--install、--plan、--uninstall、--repair及未知参数；预览请使用同平台配置脚本。'
+    printf '%s\n' '用法：sh 本入口 --components git,curl [--yes]' '只读：sh 本入口 --help 或 --list；两者必须单独使用。' '无参数只显示帮助；卸载必须明确组件，绝不默认全选。' '不传--yes时由后端要求终端回车和fzf空格确认，最终确认时按回车或Esc取消；--yes表示审阅后授权指定组件卸载。' '本入口拒绝--install、--plan、--uninstall、--repair及未知参数；预览请使用同平台配置脚本。'
 }
 # 从入口自身定位唯一实施脚本，保留完整平台目录即可迁移。
 resolve_backend() {

@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：20（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 平台：MacOS。交付类型：`native-app`。`source.zip` 包含当前源码及必要构建/运行资源，`product.zip` 包含最终运行内容；两者分开交付。每个ZIP旁有独立SHA256，`manifest.json`保存逐文件来源快照摘要，解压后不得拆散原有相对结构。
 
 ## 一、<span id="entries">源码、构建与启动</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>

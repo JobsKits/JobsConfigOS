@@ -297,6 +297,22 @@ $script:LogFile = $null
 $script:LockStream = $null
 $script:WorkRoot = $null
 $script:WinGet = $null
+# 仅交互控制台着色，保留重定向、纯文本和 Sourcetree 的原始输出。
+function Test-JobsConfigColor {
+    if ($Host.Name -ne 'ConsoleHost' -or [Console]::IsInputRedirected -or [Console]::IsOutputRedirected -or
+        (Test-Path Env:NO_COLOR) -or $env:PLAIN_OUTPUT -eq '1' -or $env:TERM -eq 'dumb' -or
+        ($env:OS -ne 'Windows_NT' -and !$env:TERM) -or $env:IS_SOURCETREE_RUNTIME -eq '1' -or $Events) { return $false }
+    return -not ([Environment]::GetEnvironmentVariables().Keys -match '^SOURCE_?TREE')
+}
+# 仅渲染提示，输入仍由调用方读取；旧宿主使用原生红色。
+function Write-JobsConfigPrompt([string]$Text) {
+    if (!(Test-JobsConfigColor)) { [Console]::Write($Text); return }
+    if ($Host.UI.PSObject.Properties['SupportsVirtualTerminal'] -and $Host.UI.SupportsVirtualTerminal) {
+        [Console]::Write([string][char]27 + '[1;31m' + $Text + [char]27 + '[0m')
+    } else {
+        Write-Host $Text -ForegroundColor Red -NoNewline
+    }
+}
 # 展示本入口的用途、默认值与影响范围，不读取外部文档。
 function Show-ScriptIntro {
     $intro = @(
@@ -306,7 +322,7 @@ function Show-ScriptIntro {
         if ($Mode -eq 'Guided') { '进入组件选择后，回车跳过当前项，非空输入执行。' }
         if ($SelectForUninstall) { '多选反安装组件后，先预览计划再确认。' }
     )
-    $color = ![Console]::IsOutputRedirected -and !(Test-Path Env:NO_COLOR) -and $env:TERM -ne 'dumb' -and $env:PLAIN_OUTPUT -ne '1'
+    $color = Test-JobsConfigColor
     foreach ($line in $intro) {
         if ($color) { Write-Host $line -ForegroundColor Green } else { Write-Host $line }
     }
@@ -347,9 +363,10 @@ function Confirm-ScriptAction {
     }
     $index = 0
     Write-Host ('操作：' + $Mode + '；组件：' + (($script:Selected | ForEach-Object { $_.Id }) -join ', '))
-    Write-Host '← / → / Tab 切换，回车确认；默认取消，Esc 取消。'
+    Write-JobsConfigPrompt '← / → / Tab 切换，回车确认；默认取消，Esc 取消。'
+    [Console]::WriteLine()
     while ($true) {
-        [Console]::Write("`r" + $(if ($index -eq 0) { '[取消]  执行所选操作  ' } else { ' 取消  [执行所选操作]' }))
+        Write-JobsConfigPrompt ("`r" + $(if ($index -eq 0) { '[取消]  执行所选操作  ' } else { ' 取消  [执行所选操作]' }))
         $key = [Console]::ReadKey($true)
         if ($key.Key -eq 'Escape') { [Console]::WriteLine(); return $false }
         if ($key.Key -eq 'Enter') { [Console]::WriteLine(); return ($index -eq 1) }
@@ -392,9 +409,10 @@ function Initialize-WriteContext {
 }
 # 同步控制台与纯文本日志，不把 ANSI 控制码写入磁盘。
 function Write-RunMessage {
-    param([string]$Message)
+    param([string]$Message, [string]$Color)
     $plain = [regex]::Replace($Message, "\x1B\[[0-?]*[ -/]*[@-~]", '')
-    Write-Host $plain
+    if ($Color -and (Test-JobsConfigColor)) { Write-Host $plain -ForegroundColor $Color }
+    else { Write-Host $plain }
     if ($script:LogFile) { [IO.File]::AppendAllText($script:LogFile, $plain + [Environment]::NewLine, (New-Object Text.UTF8Encoding($false))) }
 }
 # 调用既有 WinGet 并保留真实退出码，不执行下载脚本来安装包管理器。
@@ -594,7 +612,7 @@ function Invoke-PackageWrite {
         }
         $attempt++
         $delay = [Math]::Min(30, $attempt * 3)
-        Write-RunMessage ('网络获取失败，第 ' + $attempt + ' 次；' + $delay + ' 秒后重试，Ctrl+C 结束。')
+        Write-RunMessage ('网络获取失败，第 ' + $attempt + ' 次；' + $delay + ' 秒后重试，Ctrl+C 结束。') -Color Yellow
         Wait-PackageRetry $delay
     }
 }
@@ -603,7 +621,7 @@ function Install-Component {
     param($Component)
     $inventory = Get-PackageInventory
     $healthy = Test-ComponentHealth $Component
-    if ($healthy) { Write-RunMessage ('复用健康工具：' + $Component.Id + '；保留既有归属。'); $script:ComponentResult='reused'; return }
+    if ($healthy) { Write-RunMessage ('复用健康工具：' + $Component.Id + '；保留既有归属。') -Color Green; $script:ComponentResult='reused'; return }
     if ($inventory.ContainsKey($Component.Package)) {
         Write-RunMessage ('修复既有但不可用的工具：' + $Component.Id + '；不取得反安装归属。')
         Invoke-PackageWrite $Component 'repair'
@@ -623,9 +641,9 @@ function Install-Component {
     $receipt.Version = $after[$Component.Package]
     $receipt.Status = 'InstalledManualUndo'
     try { $receipt.Fingerprint = Get-ComponentFingerprint $Component; $receipt.Status = 'Installed' }
-    catch { Write-RunMessage ('已安装，但保留手工卸载边界：' + $Component.Id + '；' + $_.Exception.Message) }
+    catch { Write-RunMessage ('已安装，但保留手工卸载边界：' + $Component.Id + '；' + $_.Exception.Message) -Color Yellow }
     Save-Receipt $Component $receipt
-    Write-RunMessage ('已验证安装：' + $Component.Id + '，版本 ' + $receipt.Version + '；收据状态 ' + $receipt.Status)
+    Write-RunMessage ('已验证安装：' + $Component.Id + '，版本 ' + $receipt.Version + '；收据状态 ' + $receipt.Status) -Color Green
 }
 # 仅撤回新增且完整指纹不变的软件；原有、共享自动依赖和模糊状态保留。
 function Uninstall-Component {
@@ -643,7 +661,7 @@ function Uninstall-Component {
     if ($after.ContainsKey($Component.Package)) { throw ('卸载后仍有包登记：' + $Component.Id) }
     $receipt.Status = 'Removed'
     Save-Receipt $Component $receipt
-    Write-RunMessage ('已撤回新增组件：' + $Component.Id + '；包管理器自动依赖与用户配置保留。')
+    Write-RunMessage ('已撤回新增组件：' + $Component.Id + '；包管理器自动依赖与用户配置保留。') -Color Green
 }
 # 可选机器事件不替代原日志；真实业务异常仍交给原入口返回非零退出码。
 function Write-ComponentEvent {
@@ -678,7 +696,7 @@ function Invoke-SelectedOperation {
 # 保留空行与输入结束的区别，后者不能授权或继续剩余阶段。
 function Read-ConsoleAnswer {
     param([string]$Prompt)
-    Write-Host $Prompt -NoNewline
+    Write-JobsConfigPrompt $Prompt
     return [Console]::ReadLine()
 }
 # 从原有组件清单多选，只生成计划。真正写入由 Main 的确认及后端收据门禁负责。
@@ -737,7 +755,7 @@ function Invoke-GuidedInstall {
     $inputEnded = $false
     foreach ($component in $script:Selected) {
         $label = $component.Name + '（' + $component.Id + '，' + $component.Package + '）'
-        Write-RunMessage ('阶段：' + $label)
+        Write-RunMessage ('阶段：' + $label) -Color Red
         $answer = Read-ConsoleAnswer '回车跳过，输入任意字符后回车执行：'
         if ($null -eq $answer) {
             $inputEnded = $true
@@ -746,7 +764,7 @@ function Invoke-GuidedInstall {
         }
         if ($answer -eq '') {
             $skipped.Add($component.Id)
-            Write-RunMessage ('已跳过：' + $component.Id)
+            Write-RunMessage ('已跳过：' + $component.Id) -Color Yellow
             continue
         }
         if (-not $script:LockStream) {
@@ -759,7 +777,7 @@ function Invoke-GuidedInstall {
             $completed.Add($component.Id)
         } catch {
             $failed.Add($component.Id)
-            Write-RunMessage ('阶段失败：' + $component.Id + '；' + $_.Exception.Message + '。可继续选择后续阶段。')
+            Write-RunMessage ('阶段失败：' + $component.Id + '；' + $_.Exception.Message + '。可继续选择后续阶段。') -Color Red
         }
     }
     Write-RunMessage ('完成 ' + $completed.Count + ' 项，跳过 ' + $skipped.Count + ' 项，失败 ' + $failed.Count + ' 项。')
@@ -798,7 +816,7 @@ if ($MyInvocation.InvocationName -ne '.') {
         Main
         exit 0
     } catch [OperationCanceledException] {
-        Write-RunMessage $_.Exception.Message
+        Write-RunMessage $_.Exception.Message -Color Red
         exit 130
     } catch {
         [Console]::Error.WriteLine('失败：' + $_.Exception.Message)

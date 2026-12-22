@@ -20,7 +20,11 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：35（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本目录提供 [**Ubuntu**](https://ubuntu.com/) 原生 Shell 开发环境配置，默认只读预览。**最低支持系统版本尚未完成原生验证并锁定**；目标为仍受维护的对应发行版 x64/ARM64，具备系统 `sh`、健康的 `apt-get / dpkg` 和可用软件源。MacOS 上隔离测试不代表目标系统已验收。
+
+## 一、<span id="usage">运行方式</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 入口：[【Ubuntu】🆕新系统配置.sh](./【Ubuntu】🆕新系统配置.sh/【Ubuntu】🆕新系统配置.sh)；[脚本详细说明](./【Ubuntu】🆕新系统配置.sh/README.md)；[平台总览](../README.md)。
 
@@ -28,8 +32,6 @@
 
 
 图形管理入口：[【Ubuntu】🧰新系统配置管理.sh](./【Ubuntu】🧰新系统配置管理.sh/README.md)。提供默认空选的组件管理、计划与后台日志、十语三主题；需要 Tcl/Tk 8.6+ 和桌面显示，无桌面时继续使用下方 CLI。
-
-## 一、<span id="usage">运行方式</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 在本目录执行；复制完整平台目录后可从任意工作目录调用，专用卸载入口需保留同平台配置脚本包：
 
@@ -40,7 +42,7 @@ sudo sh './【Ubuntu】🆕新系统配置.sh/【Ubuntu】🆕新系统配置.sh
 sudo sh './【Ubuntu】↩️卸载新系统配置.sh/【Ubuntu】↩️卸载新系统配置.sh' --components git,curl --yes
 ```
 
-省略动作等同 `--plan`；预览未指定组件时展示全部9项，不形成安装选择。写操作必须显式 `--components`。省略 `--yes` 时先看自述和计划，再用健康的 [**fzf**](https://github.com/junegunn/fzf) 确认，默认取消；无 fzf 的新机器可审阅计划后明确 `--yes`。取消、EOF、无交互未授权和选择器失败均不执行包写入。
+省略动作等同 `--plan`；预览未指定组件时展示全部9项，不形成安装选择。写操作必须显式 `--components`。省略 `--yes` 时先看自述和计划，再用健康的 [**fzf**](https://github.com/junegunn/fzf) 确认，按空格执行，回车、Esc 或 Ctrl+C 取消；无 fzf 的新机器可审阅计划后明确 `--yes`。取消、EOF、无交互未授权和选择器失败均不执行包写入。
 
 ## 二、<span id="components">组件与平台适配</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -74,7 +76,7 @@ sudo sh './【Ubuntu】↩️卸载新系统配置.sh/【Ubuntu】↩️卸载�
 
 ## 四、<span id="verification">核验与官方依据</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-已执行系统 `sh -n` 与六平台假系统/包数据库隔离回归，覆盖默认预览、防误触、安装重复/失败、版本与归属保护、共享依赖、互斥及顺带直接包收据。未安装本机软件，未在 Ubuntu 原生系统运行；软件仓可用性、权限、真实修复/卸载和终端配色待验。完整测试见[Unix隔离测试](Tests/UnixLifecycleTests.mjs/README.md)。
+已执行系统 `sh -n` 与六平台假系统/包数据库隔离回归，覆盖默认预览、防误触、安装重复/失败、版本与归属保护、共享依赖、互斥及顺带直接包收据。未安装本机软件，未在 Ubuntu 原生系统运行；软件仓可用性、权限、真实修复/卸载和终端配色待验。
 
 包名和行为参考[官方包/管理资料](https://packages.ubuntu.com/noble/build-essential)、[官方管理手册](https://manpages.ubuntu.com/manpages/noble/en/man8/apt-get.8.html)（2026-11-17查阅），本机实际候选包为最终依据。Linux 仅读取 /etc/os-release 的 ID=ubuntu，不执行文件内容。入口内嵌现行POSIX终端保护，未知/不支持终端及 NO_COLOR 使用纯文本，不修改共享终端Profile；真实目标终端未验。
 

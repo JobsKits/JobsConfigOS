@@ -20,11 +20,15 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-本目录是 [**C#**](https://learn.microsoft.com/dotnet/csharp/) 启动器源码工程，生成真实的 Windows GUI 子系统 PE 可执行文件 `JobsSystemSetupManager.exe`，使用 [**.NET Framework 4.7.2**](https://learn.microsoft.com/dotnet/framework/install/on-windows-and-server) 与 AnyCPU 托管 IL。它负责打开既有管理面板，**不是单文件自包含应用，也不是 Native AOT**。
+> 当前总行数：75（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-源码与成品共用原生 [**Windows PowerShell 5.1**](https://learn.microsoft.com/powershell/scripting/windows-powershell/overview)／WinForms 面板，不复制或重写 GUI 与组件生命周期。双击 EXE 只启动面板，不传安装、卸载或写入授权参数。
+本目录是 [**C#**](https://learn.microsoft.com/dotnet/csharp/) 启动器源码工程，生成真实的 Windows GUI 子系统 PE 可执行文件 `JobsSystemSetupManager.exe`，使用 [**.NET Framework 4.7.2**](https://learn.microsoft.com/dotnet/framework/install/on-windows-and-server) 与 AnyCPU 托管 IL。
 
 ## 一、<span id="files">源码与运行依赖</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+它负责打开既有管理面板，**不是单文件自包含应用，也不是 Native AOT**。
+
+源码与成品共用原生 [**Windows PowerShell 5.1**](https://learn.microsoft.com/powershell/scripting/windows-powershell/overview)／WinForms 面板，不复制或重写 GUI 与组件生命周期。双击 EXE 只启动面板，不传安装、卸载或写入授权参数。
 
 | 文件 | 职责 |
 | --- | --- |

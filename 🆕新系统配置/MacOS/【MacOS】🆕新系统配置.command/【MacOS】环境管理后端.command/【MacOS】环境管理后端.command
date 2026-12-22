@@ -293,9 +293,7 @@ RESULT_CODE=0
 show_intro() {
     [[ "$ACTION" == catalog || "$ACTION" == status ]] && return 0
     local jobs_intro_format='%s\n'
-    if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
-          "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]] &&
-       ! env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
+    if [[ -t 1 && ${JOBS_SETUP_COLOR:-0} == 1 ]]; then
         jobs_intro_format='\033[0;32m%s\033[0m\n'
     fi
     printf "$jobs_intro_format"  '新系统组件安装与反安装' \
@@ -311,6 +309,13 @@ initialize_paths() {
     STATE_DIR="$HOME/Library/Application Support/JobsSystemSetup"
     LOG_FILE=""
     export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
+    # 子进程强制纯文本前保留调用方能力，实际显示时再判断输出流。
+    JOBS_SETUP_COLOR=0
+    if [[ -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+          "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]] &&
+       ! env | LC_ALL=C /usr/bin/grep -iE '^(SOURCETREE|SOURCE_TREE)' >/dev/null; then
+        JOBS_SETUP_COLOR=1
+    fi
     export NO_COLOR=1 CI=1 GIT_TERMINAL_PROMPT=0
 }
 
@@ -401,7 +406,14 @@ parse_arguments() {
 }
 
 log_message() {
-    print -r -- "$1"
+    if [[ -t 1 && ${JOBS_SETUP_COLOR:-0} == 1 && "$ACTION" != catalog && "$ACTION" != status &&
+          "$1" =~ '^(.*退出码[：: ]+)(-?[0-9]+)(.*)$' ]]; then
+        local tone=31
+        [[ "$match[2]" != 0 ]] || tone=32
+        printf '%s\033[1;%sm%s\033[0m%s\n' "$match[1]" "$tone" "$match[2]" "$match[3]"
+    else
+        print -r -- "$1"
+    fi
     [[ -z "$LOCK_DIR" ]] || print -r -- "$1" >> "$LOG_FILE"
 }
 

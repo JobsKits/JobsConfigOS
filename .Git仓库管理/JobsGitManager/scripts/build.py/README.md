@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：18（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [build.py](./build.py) 按脚本实际位置解析内层工程和外层交付目录，使用 [**PyInstaller**](https://pyinstaller.org/) 打包当前 [**Python**](https://www.python.org) GUI；与启动时的工作目录无关。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、入口、确认与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

@@ -20,7 +20,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-使用 [**Windows PowerShell**](https://learn.microsoft.com/powershell/scripting/windows-powershell/overview) 和已有 [**WinGet**](https://learn.microsoft.com/windows/package-manager/winget/)按需准备开发工具。最低系统为 Windows 10 1809（build 17763）64 位；包管理器要求 WinGet 1.8 或以上。Windows 11 ARM64 由包清单选择兼容制品，具体包可能有更高系统要求；尚未完成 Windows 实机安装与反安装验收。
+> 当前总行数：27（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+使用 [**Windows PowerShell**](https://learn.microsoft.com/powershell/scripting/windows-powershell/overview) 和已有 [**WinGet**](https://learn.microsoft.com/windows/package-manager/winget/)按需准备开发工具。
+
+## 一、<span id="coverage">平台能力与边界</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+最低系统为 Windows 10 1809（build 17763）64 位；包管理器要求 WinGet 1.8 或以上。Windows 11 ARM64 由包清单选择兼容制品，具体包可能有更高系统要求；尚未完成 Windows 实机安装与反安装验收。
 
 | 入口 | 用途 |
 | --- | --- |
@@ -28,9 +34,6 @@
 | [反安装快捷入口](./【WindowsOS】↩️卸载新系统配置.ps1/README.md) | 双击用 fzf 多选并预览，确认后转交同一收据与指纹检查流程 |
 | [原生管理面板](./【WindowsOS】🧰新系统配置管理.ps1/README.md) | 真实 EXE 或 CMD 双击打开 WinForms；多选、计划、受管执行、停止后续安装、日志、三主题十语与后台托盘 |
 | [EXE 源码构建工程](./【WindowsOS】🧰新系统配置管理.ps1/Launcher/README.md) | C#／net472／AnyCPU，附官方参考包锁、可复现构建说明与成品回执 |
-| [隔离回归](./Tests/README.md) | 使用函数替身和临时目录，验证生命周期与失败边界 |
-
-## 一、<span id="coverage">平台能力与边界</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
 - 提供基础开发工具、版本管理辅助、终端工具及通用媒体工具；实际组件 ID 与 WinGet 包 ID 见[完整清单](./【WindowsOS】🆕新系统配置.ps1/README.md#components)。源码清单为 20 项（统计口径：唯一组件 ID；依据实施脚本 Catalog；核对日期：2026-11-17）。
 - 原有健康工具直接复用；缺失时通过现有包源补装；WinGet 已登记但无法执行的工具定向调用 `repair` 后复检，不因此认领原有软件。Node.js 组件同时体检 Node 与 npm；新安装选择 LTS 包，已有健康版本不强制升级。Python 要求 3.13，Java 要求 17。

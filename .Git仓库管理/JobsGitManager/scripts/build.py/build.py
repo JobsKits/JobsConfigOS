@@ -26,18 +26,36 @@ APP_NAME = "JobsGitManager"
 DEPENDENCIES = ["PySide6-Essentials==6.12.0", "pyinstaller==6.22.3"]
 
 
+# 颜色只写到当前交互终端，不改变日志、重定向或机器输出。
+def terminal_text(text, color, *, file=None):
+    stream = sys.stdout if file is None else file
+    if (not sys.stdin or not sys.stdin.isatty() or not stream or not stream.isatty()
+            or "NO_COLOR" in os.environ or os.environ.get("PLAIN_OUTPUT") == "1"
+            or os.environ.get("IS_SOURCETREE_RUNTIME") == "1"
+            or any(key.upper().startswith(("SOURCETREE", "SOURCE_TREE")) for key in os.environ)
+            or os.environ.get("TERM") == "dumb" or (os.name != "nt" and not os.environ.get("TERM"))):
+        return text
+    if os.name == "nt":
+        import ctypes
+        import msvcrt
+        mode = ctypes.c_ulong()
+        handle = ctypes.c_void_p(msvcrt.get_osfhandle(stream.fileno()))
+        if not ctypes.windll.kernel32.GetConsoleMode(handle, ctypes.byref(mode)) or not mode.value & 4:
+            return text
+    return "\n".join(f"\x1b[{color}m{line}\x1b[0m" if line else "" for line in text.split("\n"))
+
+
 def confirm(yes):
     """Explain effects before modifying dependencies or old artifacts."""
-    print("Jobs Git 仓库管理｜本机打包", flush=True)
-    print(f"目标：{platform.system()} {platform.machine()}；源码：{PROJECT}", flush=True)
-    print(f"影响：替换本工具旧产物 {DIST}；缺少依赖时准备独立构建环境。", flush=True)
-    print("不下载子仓、不暂存、不提交、不推送；成功后打开产物目录并启动App。", flush=True)
+    print(terminal_text("Jobs Git 仓库管理｜本机打包", "1;32"), flush=True)
+    print(terminal_text(f"目标：{platform.system()} {platform.machine()}；源码：{PROJECT}", "0;32"), flush=True)
+    print(terminal_text(f"影响：替换本工具旧产物 {DIST}；缺少依赖时准备独立构建环境。", "0;32"), flush=True)
+    print(terminal_text("不下载子仓、不暂存、不提交、不推送；成功后打开产物目录并启动App。", "0;32"), flush=True)
     if yes:
         return
     if not sys.stdin.isatty():
         raise RuntimeError("需要交互确认；自动化明确传入 --yes。")
-    styled = sys.stdout.isatty() and "NO_COLOR" not in os.environ
-    prompt = ("\033[1;36m是否开始构建\033[0m？[\033[1;32m回车继续\033[0m / \033[1;31m其它输入取消\033[0m]：" if styled else "是否开始构建？[回车继续 / 其它输入取消]：")
+    prompt = terminal_text("是否开始构建？[回车继续 / 其它输入取消]：", "1;31")
     try:
         if input(prompt) != "":
             raise SystemExit(0)
@@ -215,7 +233,7 @@ def main(argv=None):
         app, executable = build(output, work)
         record = smoke(executable, work)
         archive = publish(output, app, record)
-    print(f"完成：{app}\n分发包：{archive}")
+    print(terminal_text(f"完成：{app}\n分发包：{archive}", "1;32"))
     if not args.no_open:
         open_result(output, app)
     return 0
@@ -225,5 +243,5 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except (Exception, KeyboardInterrupt) as error:
-        print(f"构建未完成：{error}", file=sys.stderr)
+        print(terminal_text(f"构建未完成：{error}", "1;31", file=sys.stderr), file=sys.stderr)
         raise SystemExit(1)

@@ -1,6 +1,9 @@
+# Git 仓库管理面板的这份规则适用于当前源码目录，避免把打包环境和本机产物带入版本库。
 JobsGitManager/.build-venv/
+# Python 运行时生成字节码缓存，打包工具生成 egg-info 包信息。
 **/__pycache__/
 **/*.egg-info/
+# dist 存放打包产物，两个 latest 清单分别记录 macOS 和 Windows 版本。
 dist/
 latest-macos.json
 latest-windows.json

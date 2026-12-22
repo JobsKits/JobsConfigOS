@@ -115,12 +115,31 @@ class DeliverySpec:
     pending: List[str] = field(default_factory=list)
 
 
+# 颜色只写到当前交互终端，不改变日志、重定向或机器输出。
+def terminal_text(text, color, *, file=None):
+    stream = sys.stdout if file is None else file
+    if (not sys.stdin or not sys.stdin.isatty() or not stream or not stream.isatty()
+            or "NO_COLOR" in os.environ or os.environ.get("PLAIN_OUTPUT") == "1"
+            or os.environ.get("IS_SOURCETREE_RUNTIME") == "1"
+            or any(key.upper().startswith(("SOURCETREE", "SOURCE_TREE")) for key in os.environ)
+            or os.environ.get("TERM") == "dumb" or (os.name != "nt" and not os.environ.get("TERM"))):
+        return text
+    if os.name == "nt":
+        import ctypes
+        import msvcrt
+        mode = ctypes.c_ulong()
+        handle = ctypes.c_void_p(msvcrt.get_osfhandle(stream.fileno()))
+        if not ctypes.windll.kernel32.GetConsoleMode(handle, ctypes.byref(mode)) or not mode.value & 4:
+            return text
+    return "\n".join(f"\x1b[{color}m{line}\x1b[0m" if line else "" for line in text.split("\n"))
+
+
 # 展示固定自述，实际打包只接受明确 --yes 参数。
 def show_intro() -> None:
-    print("Jobs GUI 源码与成品交付打包器")
-    print("范围：新系统与环境配置两套 Mac GUI，以及 WindowsOS 和六套 Unix GUI。")
-    print("默认 --plan 只读；--yes 才写独立新版本目录，不覆盖旧包。")
-    print("只读取指定源码/真实产物，不构建或安装系统工具；失败保留日志和临时现场。")
+    print(terminal_text("Jobs GUI 源码与成品交付打包器", "1;32"))
+    print(terminal_text("范围：新系统与环境配置两套 Mac GUI，以及 WindowsOS 和六套 Unix GUI。", "0;32"))
+    print(terminal_text("默认 --plan 只读；--yes 才写独立新版本目录，不覆盖旧包。", "0;32"))
+    print(terminal_text("只读取指定源码/真实产物，不构建或安装系统工具；失败保留日志和临时现场。", "0;32"))
 
 
 # 定位自身所在的 JobsConfigOS，保留显式测试/迁移根路径。
@@ -658,17 +677,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     plans, errors = inspect_specs(specs)
     print(json.dumps({"mode": "package" if arguments.yes else "plan", "output": str(output), "packages": plans, "errors": errors}, ensure_ascii=False, indent=2))
     if errors:
-        print("输入核验未通过；没有生成或发布交付包。", file=sys.stderr)
+        print(terminal_text("输入核验未通过；没有生成或发布交付包。", "1;31", file=sys.stderr), file=sys.stderr)
         return 2
     if not arguments.yes:
-        print("只读计划通过；实际归档需显式 --yes。")
+        print(terminal_text("只读计划通过；实际归档需显式 --yes。", "1;32"))
         return 0
     LOGGER.setLevel(logging.INFO)
     stream = logging.StreamHandler()
     stream.setFormatter(logging.Formatter("%(levelname)s %(message)s"))
     LOGGER.addHandler(stream)
     target = package_all(root, output, specs, plans)
-    print("已生成并核验9套源码与成品：" + str(target))
+    print(terminal_text("已生成并核验9套源码与成品：" + str(target), "1;32"))
     return 0
 
 
@@ -676,8 +695,8 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except (PackagingError, OSError, ValueError, plistlib.InvalidFileException, zipfile.BadZipFile) as error:
-        print("错误：" + str(error), file=sys.stderr)
+        print(terminal_text("错误：" + str(error), "1;31", file=sys.stderr), file=sys.stderr)
         raise SystemExit(1)
     except KeyboardInterrupt:
-        print("已取消；未发布的暂存现场保留。", file=sys.stderr)
+        print(terminal_text("已取消；未发布的暂存现场保留。", "1;33", file=sys.stderr), file=sys.stderr)
         raise SystemExit(130)

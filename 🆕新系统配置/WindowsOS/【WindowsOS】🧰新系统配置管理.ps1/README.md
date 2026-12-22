@@ -22,6 +22,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：31（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 使用系统自带的 [**Windows PowerShell 5.1**](https://learn.microsoft.com/powershell/scripting/windows-powershell/overview) 与 [**WinForms**](https://learn.microsoft.com/dotnet/desktop/winforms/overview/) 提供原生管理界面；安装、健康检查、修复和受管卸载均转交同平台既有实施脚本。默认空选，打开面板不调用 WinGet、不安装、不卸载。
 
 ## 一、<span id="entry">打开与选择</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -61,7 +63,6 @@ powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File './【WindowsOS】�
 
 ```powershell
 & './【WindowsOS】🧰新系统配置管理.ps1/【WindowsOS】🧰新系统配置管理.ps1' -Check
-& './Tests/WindowsPanel.Tests.ps1/WindowsPanel.Tests.ps1'
 ```
 
 2026-11-17：PowerShell 解析、20 项当前目录、103 键十语完整性、后端事件失败与顺序、默认兼容、后台假进程 UTF-8／尾输出／非零退出码等 23 项隔离断言通过；既有 45 项生命周期隔离回归通过。源码整体复制到中文空格路径后，从其它工作目录检查通过。

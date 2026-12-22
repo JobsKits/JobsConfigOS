@@ -21,6 +21,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：55（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [实施脚本](./【WindowsOS】🆕新系统配置.ps1)使用系统 [**Windows PowerShell 5.1**](https://learn.microsoft.com/powershell/scripting/windows-powershell/overview)；[双击入口](./【WindowsOS】🆕新系统配置.cmd)负责定位解释器与实施脚本。无参数调用进入 `Guided` 并在结束后等待按键，有参数调用直接透传参数及退出码。单独运行 PowerShell 文件默认 `Plan`，只输出静态清单，不联网、不调用包管理器、不创建收据、日志或锁。实际写入要求 Windows 10 1809 64 位及 [**WinGet 1.8+**](https://learn.microsoft.com/windows/package-manager/winget/)。
 
 ## 一、<span id="components">组件清单</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -93,7 +95,7 @@
 
 ## 五、<span id="verification">验证与交付范围</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-已在 macOS 的 PowerShell 7 运行时执行[隔离生命周期回归](../Tests/README.md)，覆盖默认只读、取消、失败、收据、内容与版本变化、坏 JSON、并发锁和保守反安装；实际 WinGet、注册表、UAC、Windows PowerShell 5.1 与 CMD 透传仍待 Windows 实机验证。源码按 5.1 语法编写，中文 `.ps1` 使用 UTF-8 BOM；Parser 与本地隔离回归通过不能代替上述实机结果。
+已在 macOS 的 PowerShell 7 运行时执行隔离生命周期回归，覆盖默认只读、取消、失败、收据、内容与版本变化、坏 JSON、并发锁和保守反安装；实际 WinGet、注册表、UAC、Windows PowerShell 5.1 与 CMD 透传仍待 Windows 实机验证。源码按 5.1 语法编写，中文 `.ps1` 使用 UTF-8 BOM；Parser 与本地隔离回归通过不能代替上述实机结果。
 
 管理面板可以显式传入 `-Events`，在原日志之外读取 `@@JOBS_EVENT@@` 前缀的单行 JSON：`schema=1`、`id`、`operation`、`state`。状态为 `running / completed / reused / skipped / failed`，缺省不输出事件。显式执行首项失败时返回非零并停止后续，未开始项不发成功事件。面板在安装中传入本轮 `-StopRequestFile`。重试等待或下一个组件开始前发现标记则返回 130；当前组件已完成时先核验并保存收据，重试中的组件会发出 `stopped` 事件。它只增加结果通道，不改变授权、收据和卸载条件。
 

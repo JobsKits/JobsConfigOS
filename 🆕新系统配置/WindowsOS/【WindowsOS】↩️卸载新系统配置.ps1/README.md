@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：11（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [反安装脚本](./【WindowsOS】↩️卸载新系统配置.ps1)为同平台[唯一受管实施脚本](../【WindowsOS】🆕新系统配置.ps1/README.md#lifecycle)的薄入口，固定转交 `Uninstall`。使用原生 [**Windows PowerShell 5.1**](https://learn.microsoft.com/powershell/scripting/windows-powershell/overview)，不复制清单或绕过收据检查。
 
 ## 一、<span id="run">运行、参数与影响</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>

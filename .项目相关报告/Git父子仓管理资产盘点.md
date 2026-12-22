@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：23（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本报告记录 JobsConfigOS 的 Git 父／子仓管理面板及其隐藏源码目录的当前入口、行为和验证边界。日常使用只需运行仓根可见的两个平台启动器；源码保留用于溯源、构建和维护。
 
 ## 一、<span id="inventory">资产与入口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

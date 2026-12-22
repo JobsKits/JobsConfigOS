@@ -1,3 +1,5 @@
+# 新系统配置管理的 Xcode 工程只共享项目设置，以下规则排除个人操作记录。
 xcuserdata/
 project.xcworkspace/xcuserdata/
+# 窗口布局和编辑器恢复状态由 Xcode 按用户保存。
 *.xcuserstate
