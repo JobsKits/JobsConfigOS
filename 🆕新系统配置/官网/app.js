@@ -14,7 +14,7 @@ const managers = {
 let labels, resetCopy
 function applyTheme() {
   root.dataset.theme=theme.value
-  root.toggleAttribute('data-dark',theme.value==='dark' || (theme.value!=='light' && media.matches))
+  root.toggleAttribute('data-dark',theme.value==='dark' || (theme.value==='auto' && media.matches))
 }
 function translate() {
   const locale = language.value === 'auto' ? navigator.languages : [language.value]
@@ -98,7 +98,12 @@ platforms.forEach(button=>{
 for (const menu of [theme,language]) {
   const key = 'JobsConfigOS.'+menu.id
   try { menu.value=localStorage.getItem(key)||'auto' } catch {}
-  if (!menu.value) menu.value='auto'
+  if (!menu.value) {
+    menu.value='auto'
+    if (menu===theme) {
+      try { localStorage.setItem(key,menu.value) } catch {}
+    }
+  }
   menu.onchange=()=>{
     try { localStorage.setItem(key,menu.value) } catch {}
     applyTheme()
